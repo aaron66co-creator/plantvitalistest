@@ -19635,8 +19635,8 @@ const CONSENT_TEXT={he:"קראתי ואני מאשר/ת: אני בן/בת 18 ו�
 const APP_INTRO={he:["בונה לך תפריט שבועי שלם — עם מתכונים ורשימת קניות — שמכוון ליעדי הקלוריות, החלבון, הוויטמינים והמינרלים שלך.","ישראלית: מזונות ומנות מקומיים, נתוני מזון ממשרד הבריאות, ויעדים לפי ההמלצות שהוא מאמץ.","לטבעונים, לצמחונים, ולמי שאוכל הכל ורוצה לשלב יותר ארוחות צמחיות — בקצב שלו."],
   en:["Builds you a complete weekly menu — with recipes and a shopping list — aimed at your calorie, protein, vitamin and mineral targets.","Israeli: local foods and dishes, Ministry of Health food data, and targets by the recommendations it adopts.","For vegans, vegetarians, and people who eat everything and want more plant-based meals — at their own pace."]};
 // 🔬 גרסת המחקר (לבקשת המשתמש): מסך הפתיחה, ההצהרה והאזהרות — למשתתפי מחקר
-const RESEARCH_INTRO_ITEMS={he:["כלי במסגרת המחקר — לא תחליף לטיפול רפואי. ממשיכים את הטיפול הרפואי והתרופות כרגיל.","ההשתתפות לפי טופס ההסכמה שחתמת עליו מול צוות המחקר.","הרגשה לא טובה, שינוי בתרופות, הריון או אבחנה חדשה — לפנות לרופא/ה ולצוות המחקר.","הנתונים נשמרים רק במכשיר שלך."],
-  en:["A tool within the study — not a substitute for medical care. Continue your medical treatment and medications as usual.","Participation is according to the consent form you signed with the research team.","Feeling unwell, a change in medications, pregnancy or a new diagnosis — contact your doctor and the research team.","Your data is stored only on your device."]};
+const RESEARCH_INTRO_ITEMS={he:["⚠️ האפליקציה בשלב בדיקה ועשויות להיות בה טעויות. חסוי — אין להעתיק, לצלם או להעביר לאחרים.","כלי במסגרת המחקר — לא תחליף לטיפול רפואי. ממשיכים את הטיפול הרפואי והתרופות כרגיל.","ההשתתפות לפי טופס ההסכמה שחתמת עליו מול צוות המחקר.","הרגשה לא טובה, שינוי בתרופות, הריון או אבחנה חדשה — לפנות לרופא/ה ולצוות המחקר.","הנתונים נשמרים רק במכשיר שלך."],
+  en:["⚠️ The app is in testing and may contain errors. Confidential — do not copy, screenshot or pass on to others.","A tool within the study — not a substitute for medical care. Continue your medical treatment and medications as usual.","Participation is according to the consent form you signed with the research team.","Feeling unwell, a change in medications, pregnancy or a new diagnosis — contact your doctor and the research team.","Your data is stored only on your device."]};
 if (IS_RESEARCH) {
   CONSENT_TEXT.he="קראתי ואני מאשר/ת: אני בן/בת 18 ומעלה ומשתתף/ת במחקר לאחר שחתמתי על טופס הסכמה. ידוע לי שהאפליקציה היא כלי במסגרת המחקר ואינה תחליף לייעוץ או לטיפול רפואי, ושאמשיך את הטיפול הרפואי שלי כרגיל.";
   CONSENT_TEXT.en="I have read and I confirm: I am 18 or older and take part in the study after signing a consent form. I understand the app is a tool within the study and not a substitute for medical advice or care, and that I will continue my medical treatment as usual.";
@@ -19713,7 +19713,7 @@ if (IS_VEG) { try {
 // מצב מחקר — הטקסטים (פרק במדריך, שאלה בשאלות ותשובות) רק בגרסת המחקר; שם גם שורת הגרסה ב״על האפליקציה״
 if (!IS_RESEARCH) { try { ["he","en"].forEach(L=>{ const D=INFO_DEFAULTS[L]; if (D&&typeof D.userGuide==="string") D.userGuide=D.userGuide.split("\n\n").filter(b=>!/^🔬 /.test(b)).join("\n\n");
     (FAQ[L]||[]).forEach(g=>{ g.q=(g.q||[]).filter(x=>!/מחקר|study/i.test(x.q)); }); }); } catch(e){} }
-else { try { INFO_DEFAULTS.he.about=(INFO_DEFAULTS.he.about||"")+`\n\n🔬 גרסת מחקר ${RESEARCH_VERSION} — גרסה יציבה למשתתפי מחקר; מתעדכנת רק בשחרור מתועד.`; INFO_DEFAULTS.en.about=(INFO_DEFAULTS.en.about||"")+`\n\n🔬 Research version ${RESEARCH_VERSION} — a stable version for study participants; updated only in a documented release.`; } catch(e){} }
+else { try { INFO_DEFAULTS.he.about=(INFO_DEFAULTS.he.about||"")+`\n\n🔬 גרסת מחקר ${RESEARCH_VERSION} — גרסה יציבה למשתתפי מחקר; מתעדכנת רק בשחרור מתועד. הגרסה בשלב בדיקה — חסויה ולא להפצה.`; INFO_DEFAULTS.en.about=(INFO_DEFAULTS.en.about||"")+`\n\n🔬 Research version ${RESEARCH_VERSION} — a stable version for study participants; updated only in a documented release. This version is in testing — confidential, not for distribution.`; } catch(e){} }
 const ONBOARD_STEPS_SHORT=[0,3,4,6,8,1].map((i,n)=>{ const st=ONBOARD_STEPS[i], t=x=>x.title.replace(/^\d+\.\s*/,"");
   return {...st,he:{title:`${n+1}. ${t(st.he)}`,desc:ONBOARD_SHORT_TEXT[n][0]},en:{title:`${n+1}. ${t(st.en)}`,desc:ONBOARD_SHORT_TEXT[n][1]}}; });
 function OnboardTour({lang,onDone,setTab,setDayPlanMode,setDayPlanOpen,setInfoMenuOpen,steps:STEPS=ONBOARD_STEPS}){
@@ -20638,7 +20638,7 @@ function buildRecipesPrintHTML(list, lang){ const he=lang==="he";
     return `<div class="box"><h2>${escH(r.name)}</h2><div class="muted">${servLabel(r.servings,he?"he":"en")} · ${he?"למנה":"per serving"}: ${Math.round(n.kcal||0)} ${he?"קק\"ל":"kcal"} · ${he?"חלבון":"protein"} ${Math.round(n.protein||0)} ${he?"גר'":"g"}</div>
 <h3>${he?"רכיבים":"Ingredients"}</h3><ul>${(r.ings||[]).map(i=>`<li>${escH(itemTextOf(i.fk,i.g,lang))}</li>`).join("")}</ul>
 ${r.instructions?`<h3>${he?"הכנה":"Preparation"}</h3><p>${escH(r.instructions)}</p>`:""}</div>`; }).join("");
-  return `<!doctype html><html dir="${he?"rtl":"ltr"}"><head><meta charset="utf-8"><title>PlantVitalis</title><style>${PRINT_CSS}</style></head><body><h1>${he?"המתכונים שלי":"My recipes"}</h1><div class="muted">PlantVitalis · ${list.length} ${he?"מתכונים":"recipes"}</div>${body}</body></html>`; }
+  return `<!doctype html><html dir="${he?"rtl":"ltr"}"><head><meta charset="utf-8"><title>PlantVitalis</title><style>${PRINT_CSS}</style></head><body><h1>${he?"המתכונים שלי":"My recipes"}</h1><div class="muted">PlantVitalis · ${list.length} ${he?"מתכונים":"recipes"}</div>${body}${researchDocMark(he)}</body></html>`; }
 function buildWeekMenuPrintHTML(week, lang){ const he=lang==="he";
   const DAYS=he?["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"]:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const ML={breakfast:he?"🌅 בוקר":"🌅 Breakfast",snack:he?"🍎 ביניים":"🍎 Snack",lunch:he?"☀️ צהריים":"☀️ Lunch",dinner:he?"🌙 ערב":"🌙 Dinner"};
@@ -20647,7 +20647,7 @@ function buildWeekMenuPrintHTML(week, lang){ const he=lang==="he";
     return `<div class="box"><h2>${he?"יום":""} ${DAYS[d]} <span class="muted">· ${k} ${he?"קק\"ל":"kcal"}</span></h2>${MEAL_DISPLAY.map(mk=>{ const its=day[mk]||[]; if(!its.length) return "";
       const note=(mk==="lunch"||mk==="dinner")?cookNoteOf(week,d,lang,mk):null; const nfk=note?cookNoteFkOf(week,d,mk):null; // ההערה ליד המנה עצמה
       return `<h3>${ML[mk]}</h3><ul>${its.map(x=>`<li>${escH(itemTextOf(x.fk,x.g,lang))}${OMEGA_SEED_TBSP_G[x.fk]!=null||SALAD_ADDON_FKS.has(x.fk)?addonWord(x.fk,he?"he":"en"):""}${note&&x.fk===nfk?` <span class="muted">${escH(note)}</span>`:""}</li>`).join("")}</ul>`; }).join("")}</div>`; }).join("");
-  return `<!doctype html><html dir="${he?"rtl":"ltr"}"><head><meta charset="utf-8"><title>PlantVitalis</title><style>${PRINT_CSS}</style></head><body><h1>${he?"תפריט השבוע":"This week's menu"}</h1><div class="muted">PlantVitalis</div>${body||`<p class="muted">${he?"עוד לא נבנה תפריט לשבוע הזה.":"No menu has been built for this week yet."}</p>`}</body></html>`; }
+  return `<!doctype html><html dir="${he?"rtl":"ltr"}"><head><meta charset="utf-8"><title>PlantVitalis</title><style>${PRINT_CSS}</style></head><body><h1>${he?"תפריט השבוע":"This week's menu"}</h1><div class="muted">PlantVitalis</div>${body||`<p class="muted">${he?"עוד לא נבנה תפריט לשבוע הזה.":"No menu has been built for this week yet."}</p>`}${researchDocMark(he)}</body></html>`; }
 // מתכונים מאתמול (לבקשת המשתמש — פחות בישול): כל מתכון שהופיע ביום הקודם מסומן "♻️ מאתמול" — אין צורך לבשל שוב
 function prevDayRecipeSet(week, dayIdx){ if (!week||planPos(dayIdx)===0) return null; const pd=week[`d${(dayIdx+6)%7}`]; if (!pd) return null; /* היום הראשון בתפריט — בלי "מאתמול" */
   return new Set(MEAL_KEYS.flatMap(mk=>pd[mk]||[]).map(x=>x&&x.fk).filter(fk=>TEMP_FDB[fk]?._isRecipe&&recipeCatOfFk(fk)!=="משקאות")); }
@@ -22272,6 +22272,7 @@ ${n?(isCur?(foodsHtml?`<h2>${he?"מה נאכל בפועל":"What was actually ea
  "Food data: the Israeli Ministry of Health Tzameret database, with USDA for gaps; cooking losses of vitamins and minerals per USDA tables.",
  "Full methods — in the app's Knowledge library (ℹ️ Info → 📚 Knowledge library)."]).map(x=>`<p>• ${esc(x)}</p>`).join("")}</div>
 <div class="foot">${he?"הערכים מחושבים מתוך מאגר המזון של האפליקציה (בעיקר מאגר משרד הבריאות ו-USDA) לפי מה שהמשתמש/ת תיעד/ה ביומן, ולכן הם הערכה. יעדי הברזל והאבץ מותאמים לתזונה צמחית (IOM: ברזל ×1.8, אבץ ×1.5). הספיגה בפועל לא נמדדת. B12 וויטמין D תלויים בתוסף. הדוח אינו מסמך רפואי ואינו מחליף הערכה קלינית.":"Values are computed from the app's food database (mainly the Israeli Ministry of Health database and USDA) based on what the user logged, so they are estimates. Iron and zinc targets are adjusted for vegetarian diets (IOM: iron ×1.8, zinc ×1.5). Actual absorption is not measured. B12 and vitamin D depend on supplements. This report is not a medical document and does not replace clinical assessment."}</div>
+${researchDocMark(he)}
 </body></html>`;
 }
 // מודול 6 — דו"ח לרופא/ה לתקופת המחקר (לבקשת המשתמש): עמוד אחד מאז ההצטרפות — המרשם, משקל ומותניים, היענות לתיעוד,
@@ -22338,7 +22339,7 @@ function buildRxPeriodReportHTML({lang,profile,target}){
 ${glpHtml}<h2>${he?"לפי שבוע":"By week"}</h2><table><thead><tr><th>${he?"שבוע":"Week"}</th><th class="num">${he?"ימים מתועדים":"Logged days"}</th><th class="num">${he?"קק\"ל":"kcal"}</th><th class="num">${he?"חלבון (גר')":"Protein (g)"}</th><th class="num">${he?"שומן רווי":"Sat. fat"}</th><th class="num">${he?"נתרן (מ\"ג)":"Sodium (mg)"}</th>${rx.diet==="omni"?`<th class="num">${he?"ארוחות צמחיות":"Plant meals"}</th>`:""}<th class="num">${he?"משקל":"Weight"}</th></tr></thead><tbody>${weeks.join("")}</tbody></table>
 <p class="muted">${he?"\"+\" — ימים \"לפי התפריט\" שנכללו בממוצעי השבוע.":"\"+\" — \"as planned\" days included in the week's averages."}</p>
 <div class="foot">${notes.map(s=>`<p>• ${esc(s)}</p>`).join("")}</div>
-</body></html>`;
+${researchDocMark(he)}</body></html>`;
 }
 function PractitionerReportModal({lang,html,weekLabel,onClose,title,desc,fileBase}){
   const he=lang==="he"; const isDesktop=useIsDesktop(); const frameRef=useRef(null); const [msg,setMsg]=useState("");
@@ -27016,7 +27017,7 @@ function AppInner(){
     </div>); };
   return(
     <div style={{minHeight:"100vh",width:"100%",boxSizing:"border-box",background:"#FBF8F3",color:"#1E3A2B",fontFamily:"Segoe UI,system-ui,sans-serif",maxWidth:contentMaxWidth,margin:"0 auto",paddingBottom:isDesktop?24:100,paddingInline:isDesktop?24:0,transition:"max-width .15s ease"}}>
-      {IS_RESEARCH&&<div data-role-strip="participant" dir={lang==="he"?"rtl":"ltr"} style={{background:"#1E5631",color:"#FFFFFF",fontSize:12.5,fontWeight:700,padding:"4px 12px",borderRadius:isDesktop?"0 0 10px 10px":0,textAlign:"center"}}>{/* סימון תפקיד (לבקשת המשתמש): בהדגמה בשיתוף מסך רואים תמיד מי "מדבר" — מערכת אחת, שתי כניסות */}📱 {lang==="he"?"מסך המשתתף/ת":"Participant screen"}{profile?.rx?.__ok?` · ${profile.rx.study} · ${profile.rx.pid}`:""}</div>}
+      {IS_RESEARCH&&<div data-role-strip="participant" dir={lang==="he"?"rtl":"ltr"} style={{background:"#1E5631",color:"#FFFFFF",fontSize:12.5,fontWeight:700,padding:"4px 12px",borderRadius:isDesktop?"0 0 10px 10px":0,textAlign:"center"}}>{/* סימון תפקיד (לבקשת המשתמש): בהדגמה בשיתוף מסך רואים תמיד מי "מדבר" — מערכת אחת, שתי כניסות */}📱 {lang==="he"?"מסך המשתתף/ת":"Participant screen"}{profile?.rx?.__ok?` · ${profile.rx.study} · ${profile.rx.pid}`:""}<div data-research-testing style={{fontSize:11,fontWeight:600,opacity:0.92}}>🧪 {lang==="he"?"גרסה בבדיקה — לא לשימוש קליני · חסוי · לא להפצה":"Version in testing — not for clinical use · confidential · not for distribution"}</div></div>}
       <style>{`[data-tap="r"]{position:relative}[data-tap]::after{content:"";position:absolute;top:-5px;bottom:-5px;left:-4px;right:-4px}[data-wiz]::placeholder{font-size:14px;font-weight:500;color:#B5AFA3}.pv-time::-webkit-calendar-picker-indicator{margin:0;padding:0;width:10px;height:10px}.pv-time::-webkit-datetime-edit{padding:0}.pv-time::-webkit-datetime-edit-fields-wrapper{padding:0}.pv-full{zoom:1.12}.pv-full [style*="color: rgb(107, 124, 114)"],.pv-full [style*="color: rgb(90, 107, 95)"]{color:#34443b!important}@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}input[type=number]::-webkit-inner-spin-button{opacity:1}html,body{margin:0;padding:0;width:100%;display:block!important;place-items:initial!important}#root{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:initial!important}.profile-num-input::placeholder{color:#B8B0A2!important;font-weight:400!important;opacity:1}`}</style>
 
       {/* Header */}
@@ -27577,6 +27578,9 @@ function DemoLockedModal({lang,onClose}){ const he=lang==="he";
     </div></div>;
 }
 const DEMO_WM = "url(\"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><text x="150" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1E3A2B" fill-opacity="0.09" transform="rotate(-28 150 100)">PlantVitalis · לבחינה מקצועית · חסוי · לא להפצה</text></svg>')+"\")";
+// גרסת המחקר (לבקשת המשתמש): חותמת מים, "לא להפצה" והודעה שהאפליקציה בבדיקה — במסך המשתתף, במסך הצוות ובדפים המודפסים
+const RESEARCH_WM = "url(\"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="210"><text x="160" y="105" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1E3A2B" fill-opacity="0.09" transform="rotate(-28 160 105)">PlantVitalis · גרסת מחקר בבדיקה · חסוי · לא להפצה</text></svg>')+"\")";
+function researchDocMark(he){ if (!IS_RESEARCH) return ""; return `<style>body{background-image:${RESEARCH_WM}!important;background-repeat:repeat!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><p style="margin-top:14px;font-size:11px;color:#a6440f;font-weight:700;text-align:center">${he?"🧪 גרסת מחקר בבדיקה — חסוי, לא להפצה":"🧪 Research version in testing — confidential, not for distribution"}</p>`; }
 function DemoTerms({onOk}){ const[ok,setOk]=useState(false);
   const pts=["האפליקציה, התכנים, המתכונים, הנתונים ושיטות החישוב הם קניינו של בעל האפליקציה ומוגנים בזכויות יוצרים.",
     "הגישה ניתנת לצורך התרשמות בלבד, ולתקופת ההדגמה בלבד.",
@@ -27651,7 +27655,7 @@ function StaffRxScreen(){ const he=true; const KEYK="pv_rx_staff_key";
   const lab=t=><div style={{fontSize:13,fontWeight:700,margin:"8px 0 3px"}}>{t}</div>;
   const chip=(on,txt,fn,dis)=><button key={txt} onClick={fn} disabled={dis} style={{padding:"6px 10px",borderRadius:16,border:on?"2px solid #2e7d32":"1px solid #D9D3C5",background:on?"#E8F3EA":"#FFFFFF",fontSize:13,cursor:dis?"default":"pointer",opacity:dis?0.5:1,margin:"0 0 6px 6px"}}>{txt}</button>;
   return <div dir="rtl" data-staff-rx style={{minHeight:"100vh",background:"#F5F2EB",color:"#1E3A2B",fontFamily:"system-ui,sans-serif",padding:"16px",boxSizing:"border-box"}}>
-    <div data-role-strip="staff" style={{maxWidth:560,margin:"-16px auto 12px",background:"#15507a",color:"#FFFFFF",fontSize:13,fontWeight:700,padding:"6px 12px",borderRadius:"0 0 10px 10px",lineHeight:1.45}}>🩺 מסך הצוות — כאן קובעים את המרשם. המשתתף/ת מקבל/ת קישור או QR ופותח/ת אותו בטלפון.</div>
+    <div data-role-strip="staff" style={{maxWidth:560,margin:"-16px auto 12px",background:"#15507a",color:"#FFFFFF",fontSize:13,fontWeight:700,padding:"6px 12px",borderRadius:"0 0 10px 10px",lineHeight:1.45}}>🩺 מסך הצוות — כאן קובעים את המרשם. המשתתף/ת מקבל/ת קישור או QR ופותח/ת אותו בטלפון.<div data-research-testing style={{fontSize:11.5,fontWeight:600,opacity:0.92}}>🧪 גרסה בבדיקה — לא לשימוש קליני · חסוי · לא להפצה</div></div>
     <div style={{maxWidth:560,margin:"0 auto"}}>
       <div style={{fontSize:20,fontWeight:800}}>🔬 PlantVitalis — מרשם מחקר (צוות)</div><div style={{fontSize:12,color:"#6B7C72"}}>גרסת מחקר {RESEARCH_VERSION}</div>
       <div style={{fontSize:13,color:"#4A5A50",margin:"4px 0 12px",lineHeight:1.5}}>המרשם קובע למשתתף יעדים, סוג תזונה ומצבים רפואיים, וחתום במפתח של צוות המחקר — המשתתף לא יכול לשנות אותו. אינסולין, סולפונילאוריאה, מחלת כליות, הריון, מדלל דם והפרעת אכילה — מחוץ לפרוטוקול: האפליקציה ממשיכה לחסום אותם.</div>
@@ -27697,5 +27701,6 @@ function StaffRxScreen(){ const he=true; const KEYK="pv_rx_staff_key";
 export default function App(){
   const staff=IS_RESEARCH&&(()=>{ try{ return new URLSearchParams(window.location.search).has("staff"); }catch{ return false; } })(); // 🔬 מסך הצוות — רק בגרסת המחקר
   const app=<PasswordGate>{staff?<StaffRxScreen/>:<AppInner/>}</PasswordGate>;
+  if (IS_RESEARCH) return <>{app}<div data-research-wm aria-hidden="true" style={{position:"fixed",inset:0,zIndex:1999,pointerEvents:"none",backgroundImage:RESEARCH_WM,backgroundRepeat:"repeat",WebkitPrintColorAdjust:"exact",printColorAdjust:"exact"}}/></>;
   return IS_DEMO2?<DemoGate>{app}</DemoGate>:app;
 }
