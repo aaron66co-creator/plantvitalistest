@@ -20,7 +20,7 @@ async function run(mobile) {
   const exe = ["/opt/pw-browsers/chromium"].find(() => true);
   const b = await pw.chromium.launch(process.env.PLAYWRIGHT_BROWSERS_PATH ? { executablePath: exe } : {}).catch(() => pw.chromium.launch());
   const ctx = await b.newContext(mobile ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1366, height: 900 } });
-  await ctx.addInitScript(() => { try { if (!sessionStorage.getItem("__smoke")) { sessionStorage.setItem("__smoke", "1"); localStorage.setItem("wfpb_fresh_start_v", "1"); localStorage.setItem("pv_demo_terms_v1", "t"); sessionStorage.setItem("wfpb_unlocked_v1", "1"); sessionStorage.setItem("wfpb_session_active", "1"); } } catch {} });
+  await ctx.addInitScript(() => { try { if (!sessionStorage.getItem("__smoke")) { sessionStorage.setItem("__smoke", "1"); localStorage.setItem("wfpb_fresh_start_v", "1"); localStorage.setItem("pv_demo_terms_v1", "t"); sessionStorage.setItem("wfpb_unlocked_v1", "1"); sessionStorage.setItem("wfpb_session_active", "1"); sessionStorage.setItem("pv_demo_access_s", JSON.stringify({ name: "smoke", code: "SMOKE" })); } } catch {} });
   const p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(e.message));
   const tag = mobile ? "טלפון" : "מחשב"; const step = async (name, fn) => { try { await fn(); await p.waitForTimeout(350);
       await vegScan();

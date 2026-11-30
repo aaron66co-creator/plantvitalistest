@@ -27578,6 +27578,35 @@ function DemoLockedModal({lang,onClose}){ const he=lang==="he";
     </div></div>;
 }
 const DEMO_WM = "url(\"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><text x="150" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1E3A2B" fill-opacity="0.09" transform="rotate(-28 150 100)">PlantVitalis · לבחינה מקצועית · חסוי · לא להפצה</text></svg>')+"\")";
+// חותמת מים אישית (לבקשת המשתמש): שם וקוד הנכנס/ת — צילום מסך שדלף מראה מי צילם
+const demoWmOf=(name,code)=>{ if (!name) return DEMO_WM; const x=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[c]);
+  return "url(\"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240"><g font-family="system-ui,sans-serif" font-weight="700" fill="#1E3A2B" fill-opacity="0.09" text-anchor="middle" transform="rotate(-28 190 120)"><text x="190" y="112" font-size="15">PlantVitalis · לבחינה מקצועית · חסוי · לא להפצה</text><text x="190" y="134" font-size="14">${x(name)} · ${x(code)}</text></g></svg>`)+"\")"; };
+// ===== כניסה עם שם וקוד אישי (demo2, לבקשת המשתמש): הקודים ויומן הכניסות בגיליון Google של בעל האפליקציה (scripts/demo-access.gs).
+// ריק — demo2 ממשיך עם הסיסמה המשותפת. כל פתיחה חדשה נבדקת מול הגיליון (קוד שבוטל — נחסם בפתיחה הבאה); רענון דף באותה פתיחה — לא
+const DEMO_ACCESS_URL = "";
+const DEMO_ACCESS_SESSION="pv_demo_access_s", DEMO_ACCESS_LAST="pv_demo_access_last";
+function DemoAccessGate({onOk}){ const last=(()=>{ try{ return JSON.parse(localStorage.getItem(DEMO_ACCESS_LAST)||"{}"); }catch{ return {}; } })();
+  const[name,setName]=useState(last.name||""); const[code,setCode]=useState(last.code||""); const[busy,setBusy]=useState(false); const[err,setErr]=useState("");
+  const go=async()=>{ const n=name.trim(), c=code.replace(/\s+/g,"").toUpperCase(); if (!n||!c||busy) return; setBusy(true); setErr("");
+    try{ const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),15000);
+      const r=await fetch(DEMO_ACCESS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:n,code:c,ua:(navigator.userAgent||"").replace(/^Mozilla\/5\.0 /,"").slice(0,60)}),signal:ctl.signal}); clearTimeout(tm);
+      const j=await r.json();
+      if (j&&j.ok){ const a={name:n,code:c,who:j.name||n}; try{ sessionStorage.setItem(DEMO_ACCESS_SESSION,JSON.stringify(a)); localStorage.setItem(DEMO_ACCESS_LAST,JSON.stringify({name:n,code:c})); }catch{} onOk(a); return; }
+      setErr(({unknown:"הקוד לא נמצא. בדקו שהוקלד נכון.",inactive:"הקוד לא פעיל — פנו לבעל האפליקציה.",expired:"תוקף הקוד הסתיים — פנו לבעל האפליקציה.",locked:"יותר מדי ניסיונות. נסו שוב מחר או פנו לבעל האפליקציה.",missing:"יש למלא שם וקוד."})[j&&j.reason]||"הכניסה נדחתה — פנו לבעל האפליקציה.");
+    }catch(e){ setErr("אין חיבור לשרת הכניסה — בדקו את האינטרנט ונסו שוב."); }
+    setBusy(false); };
+  const inp={width:"100%",boxSizing:"border-box",padding:"11px 12px",borderRadius:10,border:"1px solid #CFC8B8",fontSize:16,marginTop:4,background:"#FFFFFF",color:"#1E3A2B"};
+  return <div dir="rtl" data-demo-access style={{minHeight:"100vh",background:"#F5F2EB",color:"#1E3A2B",fontFamily:"system-ui,sans-serif",padding:"28px 16px",boxSizing:"border-box",display:"flex",justifyContent:"center"}}>
+    <div style={{maxWidth:420,width:"100%"}}>
+      <div style={{fontSize:40,textAlign:"center"}}>🔑</div>
+      <div style={{fontSize:21,fontWeight:800,textAlign:"center",marginTop:6}}>כניסה להדגמה</div>
+      <div style={{fontSize:14.5,color:"#4A5A50",textAlign:"center",marginTop:6,lineHeight:1.5}}>הכניסה אישית. הקוד נמסר לך על ידי בעל האפליקציה — אין להעבירו לאחרים.</div>
+      <label style={{display:"block",fontSize:15,fontWeight:700,marginTop:18}}>שם מלא<input data-demo-access-name value={name} onChange={e=>setName(e.target.value)} autoComplete="name" style={inp}/></label>
+      <label style={{display:"block",fontSize:15,fontWeight:700,marginTop:12}}>קוד אישי<input data-demo-access-code value={code} onChange={e=>setCode(e.target.value)} onKeyDown={e=>{ if (e.key==="Enter") go(); }} autoCapitalize="characters" autoComplete="off" dir="ltr" style={{...inp,letterSpacing:2,textAlign:"center"}}/></label>
+      {err&&<div data-demo-access-err style={{marginTop:12,background:"#FDECEA",border:"1px solid #e6a39c",borderRadius:10,padding:"9px 12px",fontSize:14.5,color:"#8a1f11"}}>{err}</div>}
+      <button data-demo-access-go disabled={busy||!name.trim()||!code.trim()} onClick={go} style={{marginTop:16,width:"100%",background:(busy||!name.trim()||!code.trim())?"#B9C2BC":"#1E3A2B",color:"#FFFFFF",border:"none",borderRadius:12,padding:"13px 0",fontSize:16,fontWeight:800,cursor:"pointer"}}>{busy?"בודק…":"כניסה"}</button>
+      <div style={{fontSize:12.5,color:"#6B7C72",textAlign:"center",marginTop:10,lineHeight:1.5}}>השם והקוד נשמרים ביומן הכניסות של בעל האפליקציה. השם מופיע בחותמת המים במסך.</div>
+    </div></div>; }
 // גרסת המחקר (לבקשת המשתמש): חותמת מים, "לא להפצה" והודעה שהאפליקציה בבדיקה — במסך המשתתף, במסך הצוות ובדפים המודפסים
 const RESEARCH_WM = "url(\"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="210"><text x="160" y="105" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1E3A2B" fill-opacity="0.09" transform="rotate(-28 160 105)">PlantVitalis · גרסת מחקר בבדיקה · חסוי · לא להפצה</text></svg>')+"\")";
 function researchDocMark(he){ if (!IS_RESEARCH) return ""; return `<style>body{background-image:${RESEARCH_WM}!important;background-repeat:repeat!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><p style="margin-top:14px;font-size:11px;color:#a6440f;font-weight:700;text-align:center">${he?"🧪 גרסת מחקר בבדיקה — חסוי, לא להפצה":"🧪 Research version in testing — confidential, not for distribution"}</p>`; }
@@ -27603,6 +27632,7 @@ function DemoGate({children}){
   const start=Date.parse(DEMO_START), end=start+DEMO_MINUTES*60000;
   const[off,setOff]=useState(0); const[now,setNow]=useState(Date.now());
   const[terms,setTerms]=useState(()=>{ try{ return !!localStorage.getItem(DEMO_TERMS_KEY); }catch{ return false; } });
+  const[acc,setAcc]=useState(()=>{ try{ return JSON.parse(sessionStorage.getItem(DEMO_ACCESS_SESSION)||"null"); }catch{ return null; } });
   useEffect(()=>{ let dead=false;
     fetch(window.location.origin+"/?demo_t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(r=>{ const d=Date.parse(r.headers.get("Date")||""); if(!dead&&d) setOff(d-Date.now()); }).catch(()=>{});
     const iv=setInterval(()=>setNow(Date.now()),15000); return ()=>{ dead=true; clearInterval(iv); }; },[]);
@@ -27614,7 +27644,8 @@ function DemoGate({children}){
   if (t>=end) return screen("🌿","תקופת ההדגמה הסתיימה — תודה","תודה שהתנסיתם באפליקציה.");
   const left=Math.max(1,Math.ceil((end-t)/60000));
   if (!terms) return <DemoTerms onOk={()=>{ try{ localStorage.setItem(DEMO_TERMS_KEY,new Date().toISOString()); }catch{} setTerms(true); }}/>;
-  return <>{children}<div data-demo-wm aria-hidden="true" style={{position:"fixed",inset:0,zIndex:1999,pointerEvents:"none",backgroundImage:DEMO_WM,backgroundRepeat:"repeat"}}/><div data-demo-bar style={{position:"fixed",top:0,left:0,right:0,zIndex:2000,background:"#8C6D53",color:"#FFFFFF",fontSize:11.5,fontWeight:700,textAlign:"center",padding:"2px 0",pointerEvents:"none",direction:"rtl"}}>גרסת הדגמה · {left>90?`נותרו כ־${Math.round(left/60)} שעות`:`נותרו ${left} דקות`}</div></>;
+  if (DEMO_ACCESS_URL&&!acc) return <DemoAccessGate onOk={setAcc}/>;
+  return <>{children}<div data-demo-wm aria-hidden="true" style={{position:"fixed",inset:0,zIndex:1999,pointerEvents:"none",backgroundImage:acc?demoWmOf(acc.who||acc.name,acc.code):DEMO_WM,backgroundRepeat:"repeat"}}/><div data-demo-bar style={{position:"fixed",top:0,left:0,right:0,zIndex:2000,background:"#8C6D53",color:"#FFFFFF",fontSize:11.5,fontWeight:700,textAlign:"center",padding:"2px 0",pointerEvents:"none",direction:"rtl"}}>גרסת הדגמה{acc?` · ${acc.who||acc.name}`:""} · {left>90?`נותרו כ־${Math.round(left/60)} שעות`:`נותרו ${left} דקות`}</div></>;
 }
 // מסך הצוות — פתיחת קבצי משתתפים (.pvx): פענוח במפתח הפרטי שבמכשיר, ואיחוד לקובץ CSV אחד (כותרת אחת)
 function StaffDecrypt({keyJ}){ const[res,setRes]=useState(null);
@@ -27700,7 +27731,7 @@ function StaffRxScreen(){ const he=true; const KEYK="pv_rx_staff_key";
     </div></div>; }
 export default function App(){
   const staff=IS_RESEARCH&&(()=>{ try{ return new URLSearchParams(window.location.search).has("staff"); }catch{ return false; } })(); // 🔬 מסך הצוות — רק בגרסת המחקר
-  const app=<PasswordGate>{staff?<StaffRxScreen/>:<AppInner/>}</PasswordGate>;
+  const inner=staff?<StaffRxScreen/>:<AppInner/>; const app=(IS_DEMO2&&DEMO_ACCESS_URL)?inner:<PasswordGate>{inner}</PasswordGate>; /* demo2 עם קודים אישיים — הקוד מחליף את הסיסמה המשותפת */
   if (IS_RESEARCH) return <>{app}<div data-research-wm aria-hidden="true" style={{position:"fixed",inset:0,zIndex:1999,pointerEvents:"none",backgroundImage:RESEARCH_WM,backgroundRepeat:"repeat",WebkitPrintColorAdjust:"exact",printColorAdjust:"exact"}}/></>;
   return IS_DEMO2?<DemoGate>{app}</DemoGate>:app;
 }
