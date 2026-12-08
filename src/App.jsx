@@ -21525,6 +21525,11 @@ function FoodLogMealRow({mealKey,status,items,plannedItems,onMarkPlanned,onFree,
         <span style={{fontSize:13,color:"#1E3A2B",fontWeight:700}}>{icons[mealKey]} {lang==="he"?names[mealKey].he:names[mealKey].en}</span>
         <span style={{fontSize:11,display:"flex",alignItems:"center",gap:6}}>{statusChip}<span style={{color:"#8C6D53"}}>{expanded?"▲":"▼"}</span></span>
       </button>
+      {/* מה נספר בארוחה (לבקשת המשתמש: "לא רואה ביומן תוכן, אכלתי לפי המתוכנן") — המנות המתוכננות (או מה שתועד), בלי לפתוח */}
+      {!expanded&&(()=>{ const src=status==="logged"&&items.length?items:((status==="asPlanned"||(assume&&status==="unset"))&&hasPlanned?plannedItems:null); if (!src) return null;
+        const shown=src.filter(it=>it&&it.fk&&it.fk!=="saltIodized"&&(FDB[it.fk]||TEMP_FDB[it.fk])&&(FDB[it.fk]?.cat!=="תבלינים")&&(itemKcal(it.fk,it.g||0)>=8||TEMP_FDB[it.fk]?._isRecipe));
+        if (!shown.length) return null; const k=Math.round(src.reduce((a,it)=>a+itemKcal(it.fk,(it.g||0)*(1-(it.leftoverPct||0)/100)),0)/10)*10;
+        return <div data-log-planned style={{padding:"0 14px 10px",marginTop:-4,fontSize:12.5,color:"#4A5A50",lineHeight:1.5,display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden"}}><span style={{color:"#8C6D53",fontWeight:700}}>~{k.toLocaleString("en-US")} {lang==="he"?"קק״ל":"kcal"} · </span>{[...new Set(shown.map(it=>foodName(it.fk,lang)))].join(" · ")}</div>; })()}
       {/* תצוגה פשוטה שלב ב': לחיצה אחת "אכלתי כמתוכנן"; "שיניתי משהו" פותח את העריכה המלאה (הוספה/הסרה/שאריות/ארוחה חופשית) */}
       {ownAuto&&!expanded&&<div style={{display:"flex",gap:6,alignItems:"center",padding:"0 14px 12px"}}>
         <div style={{flex:2,fontSize:12,color:"#4A5A50",lineHeight:1.45}}>{lang==="he"?"ארוחה שאינה צמחית — נספרת כמו ״ארוחה חופשית״, לא כחוסר.":"Not plant-based — counted like a 'free meal', not as a shortfall."}</div>
