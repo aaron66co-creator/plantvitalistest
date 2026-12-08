@@ -57,17 +57,25 @@ function checkWeek(label, p, mode) {
     for (const mk of MEALS) { const arr = W[d][mk] || []; const he = fk => (T.FDB[fk] || T.TEMP_FDB[fk] || {}).he || fk;
       arr.filter(it => !(T.TEMP_FDB[it.fk] || {})._isRecipe && /טופו/.test(he(it.fk))).forEach(it => { iss.tofu = (iss.tofu || 0) + 1; warn(`${label} ${d}.${mk}: טופו גולמי לבד (${Math.round(it.g)} גר')`); });
       arr.filter(it => T.RECIPE_ONLY_FKS.has(it.fk)).forEach(it => { iss.ronly = (iss.ronly || 0) + 1; warn(`${label} ${d}.${mk}: ${he(it.fk)} ${Math.round(it.g)} גר' — מותר רק בתוך מנה או סלט`); });
+      // אגוזים/זרעים: פריט אחד בארוחה, זרע עד כף; יוגורט סויה + משקה סויה באותה ארוחה; מתכון ברבעי מנה
+      const ns = arr.filter(it => ["אגוזים", "זרעים"].includes((T.FDB[it.fk] || {}).cat));
+      if (ns.length > 1) { iss.ns = (iss.ns || 0) + 1; warn(`${label} ${d}.${mk}: ${ns.length} פריטי אגוזים/זרעים — ${ns.map(it => he(it.fk)).join(", ")}`); }
+      ns.filter(it => T.FDB[it.fk].cat === "זרעים" && it.g > (it.fk === "chiaseeds" ? 12 : 10) + 0.5).forEach(it => { iss.ns = (iss.ns || 0) + 1; warn(`${label} ${d}.${mk}: ${he(it.fk)} ${it.g} גר' — יותר מכף`); });
+      const sy = x => /soyYogurt/.test(x.fk) || ((T.TEMP_FDB[x.fk] || {})._ings || []).some(i => /soyYogurt/.test(i.fk)), sm = x => /^soymilk/.test(x.fk);
+      if (arr.some(sy) && arr.some(sm)) { iss.soy = (iss.soy || 0) + 1; warn(`${label} ${d}.${mk}: יוגורט סויה ומשקה סויה באותה ארוחה`); }
+      arr.filter(it => (T.TEMP_FDB[it.fk] || {})._isRecipe && T.TEMP_FDB[it.fk]._servingG && !it._omni).forEach(it => { const q = it.g / T.TEMP_FDB[it.fk]._servingG * 2; if (Math.abs(q - Math.round(q)) > 0.05) { iss.rq = (iss.rq || 0) + 1; warn(`${label} ${d}.${mk}: ${he(it.fk)} ${(q / 2).toFixed(2)} מנות`); } });
       const bread = arr.filter(it => /^(wholePita|wholeWheatBread|ryeBread)$/.test(it.fk));
       const spread = arr.some(it => /soyYogurt|peanutButter|tahini|hummus|avocado/i.test(it.fk) || ((T.TEMP_FDB[it.fk] || {})._isRecipe && T.recipeCatOfFk(it.fk) === "ממרחים"));
       if (bread.length && !spread) { iss.bread = (iss.bread || 0) + 1; warn(`${label} ${d}.${mk}: לחם בלי ממרח — ${arr.map(it => he(it.fk) + " " + Math.round(it.g)).join(", ")}`); } }
     for (const mk of ["breakfast", "lunch", "dinner"]) { const km = (W[d][mk] || []).reduce((t, it) => t + (T.ingNut(it.fk, it.g, it.soaked).kcal || 0), 0); if (k > 0 && km / k > 0.45) { iss.share = (iss.share || 0) + 1; warn(`${label} ${d}.${mk}: ${Math.round(km / k * 100)}% מהיום`); } }
+    { const all = MEALS.flatMap(mk => W[d][mk] || []); if (!all.some(it => it.fk === "flaxseed" || it.fk === "chiaseeds" || ((T.TEMP_FDB[it.fk] || {})._ings || []).some(i => i.fk === "flaxseed" || i.fk === "chiaseeds"))) { iss.seed = (iss.seed || 0) + 1; warn(`${label} ${d}: בלי פשתן או צ׳יה`); } }
     sumK += k; const lim = tgt <= 1250 ? 0.1 : 0.08; if (Math.abs(k - tgt) > tgt * lim) { iss.out++; warn(`${label} ${d}: ${Math.round(k)} קק״ל מול ${tgt}`); } }
   { const cnt = {}; days.forEach(d => MEALS.forEach(mk => (W[d][mk] || []).forEach(it => { if ((T.TEMP_FDB[it.fk] || {})._isRecipe && T.recipeCatOfFk(it.fk) === "ממרחים") cnt[it.fk] = (cnt[it.fk] || 0) + 1; })));
     Object.entries(cnt).filter(([, n]) => n > 3).forEach(([fk, n]) => { iss.spr = (iss.spr || 0) + 1; warn(`${label}: ממרח ${T.TEMP_FDB[fk].he} ${n} פעמים בשבוע`); }); }
   const avg = sumK / days.length, lim = tgt <= 1250 ? 0.08 : 0.05;
   if (Math.abs(avg - tgt) > tgt * lim) fail(`${label}: ממוצע ${Math.round(avg)} קק״ל מול יעד ${tgt}`);
-  warns += iss.dup + iss.frac + (iss.tofu || 0) + (iss.bread || 0) + (iss.ronly || 0) + (iss.bfrac || 0) + (iss.spr || 0);
-  console.log(`  ${Math.abs(avg - tgt) <= tgt * lim ? "✓" : "✗"} ${label} — יעד ${tgt}, ממוצע ${Math.round(avg)} (${secs} ש׳)${iss.out ? ` · ימים חריגים ${iss.out}` : ""}${iss.dup ? ` · כפילות ${iss.dup}` : ""}${iss.tofu ? ` · טופו לבד ${iss.tofu}` : ""}${iss.bread ? ` · לחם בלי ממרח ${iss.bread}` : ""}${iss.ronly ? ` · רק-בתוך-מנה לבד ${iss.ronly}` : ""}${iss.bfrac ? ` · לחם בשברים ${iss.bfrac}` : ""}${iss.spr ? ` · ממרח חוזר ${iss.spr}` : ""}${iss.frac ? ` · פרי בשברים ${iss.frac}` : ""}${iss.share ? ` · ארוחה מעל 45% ${iss.share}` : ""}`);
+  warns += iss.dup + iss.frac + (iss.tofu || 0) + (iss.bread || 0) + (iss.ronly || 0) + (iss.bfrac || 0) + (iss.spr || 0) + (iss.ns || 0) + (iss.soy || 0) + (iss.rq || 0) + (iss.seed || 0);
+  console.log(`  ${Math.abs(avg - tgt) <= tgt * lim ? "✓" : "✗"} ${label} — יעד ${tgt}, ממוצע ${Math.round(avg)} (${secs} ש׳)${iss.out ? ` · ימים חריגים ${iss.out}` : ""}${iss.dup ? ` · כפילות ${iss.dup}` : ""}${iss.tofu ? ` · טופו לבד ${iss.tofu}` : ""}${iss.bread ? ` · לחם בלי ממרח ${iss.bread}` : ""}${iss.ronly ? ` · רק-בתוך-מנה לבד ${iss.ronly}` : ""}${iss.bfrac ? ` · לחם בשברים ${iss.bfrac}` : ""}${iss.spr ? ` · ממרח חוזר ${iss.spr}` : ""}${iss.ns ? ` · אגוזים/זרעים ${iss.ns}` : ""}${iss.soy ? ` · סויה כפולה ${iss.soy}` : ""}${iss.rq ? ` · רבעי מנה ${iss.rq}` : ""}${iss.seed ? ` · בלי פשתן/צ׳יה ${iss.seed}` : ""}${iss.frac ? ` · פרי בשברים ${iss.frac}` : ""}${iss.share ? ` · ארוחה מעל 45% ${iss.share}` : ""}`);
 }
 console.log("🔎 בדיקת תפריטים — סגנון פשוט");
 PROFILES.forEach(p => checkWeek(p.n, { ...p }, "simple"));
