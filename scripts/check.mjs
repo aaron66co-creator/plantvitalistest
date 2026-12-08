@@ -10,7 +10,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FULL = process.argv.includes("--quick") ? 0 : 2; // --quick: בלי הסגנון המלא (איטי)
 const src = readFileSync(path.join(root, "src/App.jsx"), "utf8") +
-  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk};\n";
+  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS};\n";
 const out = buildSync({ stdin: { contents: src, loader: "jsx", resolveDir: path.join(root, "src") }, bundle: true, write: false, format: "cjs", platform: "node",
   external: ["react", "react-dom"], logLevel: "silent", define: { "import.meta.env": JSON.stringify({ VITE_VARIANT: process.env.VITE_VARIANT || "" }) } });
 globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -54,6 +54,7 @@ function checkWeek(label, p, mode) {
     // כללים קולינריים (לבקשת המשתמש): טופו גולמי — רק בתוך מנה; לחם/פיתה — תמיד עם ממרח או יוגורט סויה
     for (const mk of MEALS) { const arr = W[d][mk] || []; const he = fk => (T.FDB[fk] || T.TEMP_FDB[fk] || {}).he || fk;
       arr.filter(it => !(T.TEMP_FDB[it.fk] || {})._isRecipe && /טופו/.test(he(it.fk))).forEach(it => { iss.tofu = (iss.tofu || 0) + 1; warn(`${label} ${d}.${mk}: טופו גולמי לבד (${Math.round(it.g)} גר')`); });
+      arr.filter(it => T.RECIPE_ONLY_FKS.has(it.fk)).forEach(it => { iss.ronly = (iss.ronly || 0) + 1; warn(`${label} ${d}.${mk}: ${he(it.fk)} ${Math.round(it.g)} גר' — מותר רק בתוך מנה או סלט`); });
       const bread = arr.filter(it => /^(wholePita|wholeWheatBread|ryeBread)$/.test(it.fk));
       const spread = arr.some(it => /soyYogurt|peanutButter|tahini|hummus|avocado/i.test(it.fk) || ((T.TEMP_FDB[it.fk] || {})._isRecipe && T.recipeCatOfFk(it.fk) === "ממרחים"));
       if (bread.length && !spread) { iss.bread = (iss.bread || 0) + 1; warn(`${label} ${d}.${mk}: לחם בלי ממרח — ${arr.map(it => he(it.fk) + " " + Math.round(it.g)).join(", ")}`); } }
@@ -61,8 +62,8 @@ function checkWeek(label, p, mode) {
     sumK += k; const lim = tgt <= 1250 ? 0.1 : 0.08; if (Math.abs(k - tgt) > tgt * lim) { iss.out++; warn(`${label} ${d}: ${Math.round(k)} קק״ל מול ${tgt}`); } }
   const avg = sumK / days.length, lim = tgt <= 1250 ? 0.08 : 0.05;
   if (Math.abs(avg - tgt) > tgt * lim) fail(`${label}: ממוצע ${Math.round(avg)} קק״ל מול יעד ${tgt}`);
-  warns += iss.dup + iss.frac + (iss.tofu || 0) + (iss.bread || 0);
-  console.log(`  ${Math.abs(avg - tgt) <= tgt * lim ? "✓" : "✗"} ${label} — יעד ${tgt}, ממוצע ${Math.round(avg)} (${secs} ש׳)${iss.out ? ` · ימים חריגים ${iss.out}` : ""}${iss.dup ? ` · כפילות ${iss.dup}` : ""}${iss.tofu ? ` · טופו לבד ${iss.tofu}` : ""}${iss.bread ? ` · לחם בלי ממרח ${iss.bread}` : ""}${iss.frac ? ` · פרי בשברים ${iss.frac}` : ""}${iss.share ? ` · ארוחה מעל 45% ${iss.share}` : ""}`);
+  warns += iss.dup + iss.frac + (iss.tofu || 0) + (iss.bread || 0) + (iss.ronly || 0);
+  console.log(`  ${Math.abs(avg - tgt) <= tgt * lim ? "✓" : "✗"} ${label} — יעד ${tgt}, ממוצע ${Math.round(avg)} (${secs} ש׳)${iss.out ? ` · ימים חריגים ${iss.out}` : ""}${iss.dup ? ` · כפילות ${iss.dup}` : ""}${iss.tofu ? ` · טופו לבד ${iss.tofu}` : ""}${iss.bread ? ` · לחם בלי ממרח ${iss.bread}` : ""}${iss.ronly ? ` · רק-בתוך-מנה לבד ${iss.ronly}` : ""}${iss.frac ? ` · פרי בשברים ${iss.frac}` : ""}${iss.share ? ` · ארוחה מעל 45% ${iss.share}` : ""}`);
 }
 console.log("🔎 בדיקת תפריטים — סגנון פשוט");
 PROFILES.forEach(p => checkWeek(p.n, { ...p }, "simple"));
