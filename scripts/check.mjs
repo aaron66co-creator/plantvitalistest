@@ -78,6 +78,15 @@ function checkWeek(label, p, mode) {
   warns += iss.dup + iss.frac + (iss.tofu || 0) + (iss.bread || 0) + (iss.ronly || 0) + (iss.bfrac || 0) + (iss.spr || 0) + (iss.ns || 0) + (iss.soy || 0) + (iss.rq || 0) + (iss.seed || 0) + (iss.na || 0);
   console.log(`  ${Math.abs(avg - tgt) <= tgt * lim ? "✓" : "✗"} ${label} — יעד ${tgt}, ממוצע ${Math.round(avg)} (${secs} ש׳)${iss.out ? ` · ימים חריגים ${iss.out}` : ""}${iss.dup ? ` · כפילות ${iss.dup}` : ""}${iss.tofu ? ` · טופו לבד ${iss.tofu}` : ""}${iss.bread ? ` · לחם בלי ממרח ${iss.bread}` : ""}${iss.ronly ? ` · רק-בתוך-מנה לבד ${iss.ronly}` : ""}${iss.bfrac ? ` · לחם בשברים ${iss.bfrac}` : ""}${iss.spr ? ` · ממרח חוזר ${iss.spr}` : ""}${iss.ns ? ` · אגוזים/זרעים ${iss.ns}` : ""}${iss.soy ? ` · סויה כפולה ${iss.soy}` : ""}${iss.rq ? ` · רבעי מנה ${iss.rq}` : ""}${iss.seed ? ` · בלי פשתן/צ׳יה ${iss.seed}` : ""}${iss.na ? ` · נתרן מעל התקרה ${iss.na}` : ""}${iss.frac ? ` · פרי בשברים ${iss.frac}` : ""}${iss.share ? ` · ארוחה מעל 45% ${iss.share}` : ""}`);
 }
+// בדיקת המאגר (דצמבר 2026): ערך האנרגיה של כל מזון מול נוסחת Atwater (פחמימות נטו ×4, חלבון ×4, שומן ×9, סיבים ×2 — או פחמימות כוללות),
+// ומתכון חריג למנה (מעל 900 קק"ל או 800 מ"ג נתרן) — כדי שטעות חדשה במאגר תתגלה מיד
+console.log("🔎 בדיקת מאגר המזון");
+{ const NOFIB = new Set(["lentilSprouts"]); let badF = 0, badR = 0;
+  for (const [k, fd] of Object.entries(T.FDB)) { const p = fd.per100; if (!p || !(p.kcal > 20) || NOFIB.has(k)) continue;
+    const a = p.protein * 4 + p.carbs * 4 + p.fat * 9 + (p.fiber || 0) * 2, b = a - (p.fiber || 0) * 4, best = Math.abs(a - p.kcal) < Math.abs(b - p.kcal) ? a : b;
+    if (Math.abs(best - p.kcal) / p.kcal > 0.15 && Math.abs(best - p.kcal) > 15) { badF++; warn(`מאגר: ${fd.he} — ${p.kcal} קק"ל מול ${Math.round(best)} לפי אבות המזון`); } }
+  for (const r of T.DEF_RECIPES) { const e = T.TEMP_FDB[r.id]; const n = T.ingNut(r.id, e._servingG); if (n.kcal > 900 || (n.sodium || 0) > 800) { badR++; warn(`מתכון: ${r.name} — מנה ${Math.round(n.kcal)} קק"ל, ${Math.round(n.sodium || 0)} מ"ג נתרן`); } }
+  warns += 0; console.log(`  ${badF || badR ? "!" : "✓"} מזונות: ${Object.keys(T.FDB).length}${badF ? ` · אנרגיה לא עקבית ${badF}` : ""} · מתכונים: ${T.DEF_RECIPES.length}${badR ? ` · מנה חריגה ${badR}` : ""}`); }
 console.log("🔎 בדיקת תפריטים — סגנון פשוט");
 PROFILES.forEach(p => checkWeek(p.n, { ...p }, "simple"));
 if (FULL) { console.log("🔎 סגנון מלא"); PROFILES.slice(0, FULL).forEach(p => checkWeek(p.n, { ...p }, "full")); }
