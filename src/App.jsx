@@ -9665,6 +9665,7 @@ function simplePools(recipes, excl){
     oneB: ids(rs.filter(r=>r.onePlate&&r.preferredMeal==="breakfast")),
     bfast: ids(reg.filter(r=>["דייסות","קערות"].includes(cat(r))||(r.preferredMeal==="breakfast"&&cat(r)!=="משקאות"&&kc(r)>=150)||(cat(r)==="אחר"&&/חבית|מקושקש|שקשוק|פריטט/.test(r.name||"")&&kc(r)>=100))), /* חביתות ושקשוקות מקטגוריית "אחר" — גם הן ארוחת בוקר מלוחה (לבקשת המשתמש: כל המתכונים נגישים למנוע) */
     spread: ids(reg.filter(r=>cat(r)==="ממרחים")),
+    bakeBread: ids(reg.filter(r=>isBakeBreadFk(r.id))), // מאפים מלוחים — חלופה ללחם
     cookie: ids(reg.filter(r=>/עוגי|מאפינס/.test(r.name)&&kc(r)<=100)), // עוגיות ומיני מאפינס — עד 100 קק"ל ליחידה (לצד פרי)
     fav: new Set(rs.filter(r=>r.fav).map(r=>r.id)), // מתכונים מועדפים (☆) — העדפה עדינה בבחירת היום
     stew: ids(reg.filter(r=>["תבשילי קטניות","תבשילי דגנים"].includes(cat(r)))),
@@ -9704,7 +9705,8 @@ function generateSimpleDayPlan(target, recipes=[], dri=null, wKg=0, hp=null, exc
   // יעד חלבון אישי (לבקשת המשתמש: אימוני כוח — 1.3 לפחות בכל יום): הניקוד מכוון ל-7% מעל היעד, ויום מתחת ליעד נענש
   const W_P=wKg||70, P_MAX=W_P*(hp?.protPerKgMax||1.6)*0.98, P_FLOOR=Math.min(W_P*(hp?.protPerKg||1.2),P_MAX*0.95), P_TGT=Math.min(P_FLOOR*1.07,P_MAX*0.97), P_SOFT=Math.max(W_P*1.4,P_TGT+W_P*0.1);
   const PROT=()=>{ const fk=(caHigh&&P.prot.includes("soymilkFortified"))?"soymilkFortified":(pick(P.prot)||P.caDrink[0]); return fk?it(fk,fk==="soyYogurtPlain"?170:250):null; };
-  const bread=(n=1)=>{ const fk=pick(P.bread); return fk?it(fk,fk==="wholePita"?60:32*Math.max(1,Math.min(2,n))):null; };
+  const bread=(n=1)=>{ if ((P.bakeBread||[]).length&&rnd()<0.33){ const id=pick(lim(P.bakeBread)); if (id){ const ug=bakeUnitG(id), k1=ingNut(id,ug).kcal||70; const units=Math.max(1,Math.min(bakeMaxUnits(id),Math.round((n>=2?140:70)/k1))); return {fk:id,g:Math.round(units*ug*10)/10}; } } /* מאפה מהספר במקום לחם — בשליש מהפעמים, יחידות שלמות */
+    const fk=pick(P.bread); return fk?it(fk,fk==="wholePita"?60:32*Math.max(1,Math.min(2,n))):null; };
   // ארוחת בוקר מלוחה (חביתה, טופו מקושקש): תמיד עם לחם, ירק, וממרח או יוגורט (לבקשת המשתמש)
   // ירקות טריים לבוקר — שנאכלים חיים בפני עצמם (לא קולרבי / ברוקולי — אלה רק במתכון, לבקשת המשתמש)
   const VEG_FRESH=["tomato","cucumber","redPepper","yellowPepper","carrot"];
@@ -10251,7 +10253,7 @@ function leucineDensityPass(d, target, dri, ok, LEU){ const MEALS=["breakfast","
   // פינוי קלוריות מהארוחה (עד kcal) — מהדל ביותר בלאוצין לקלוריה; לא נוגעים במה שנכנס עכשיו
   const makeRoom=(m,kcal,keep)=>{ let left=kcal; for (let r=0;r<10&&left>15;r++){ const a=d[m]||[]; const mine=a.filter(x=>x!==keep&&!x._user&&!x._keep);
       const fr=mine.filter(x=>isFr(x.fk));
-      const hasBr=a.some(x=>/^(wholePita|wholeWheatBread|ryeBread)$/.test(x.fk)); /* ממרח ליד לחם — נשאר (לחם תמיד עם ממרח) */
+      const hasBr=a.some(x=>isBreadOrBakeFk(x.fk)); /* ממרח ליד לחם — נשאר (לחם תמיד עם ממרח) */
       const drops=[...mine.filter(x=>RULE_DRIED.has(x.fk)), ...(fr.length>=2?[fr.slice().sort((p,q)=>dens(p.fk)-dens(q.fk))[0]]:[]), ...(hasBr?[]:mine.filter(x=>isSweetSpreadFk(x.fk))),
         ...mine.filter(x=>FDB[x.fk]?.cat==="אגוזים"&&dens(x.fk)<dens("pumpkinS")*0.75)];
       const dr=drops.find(x=>kc(x.fk,x.g)<=left+60); if (dr){ left-=kc(dr.fk,dr.g); d[m]=a.filter(y=>y!==dr); continue; }
@@ -10427,6 +10429,12 @@ function capManganese(d, dri, target, LEU){ const UL=dri?.manganese?.ul||15; con
 // בבוקר/ביניים הופך ליוגורט סויה, בצהריים/ערב לאדממה (או תורמוס), באותן קלוריות; (2) לחם/פיתה תמיד עם ממרח או יוגורט סויה —
 // כשמנה בארוחה כבר כוללת לחם (כריך, טוסט, שקשוקה עם פיתה) הלחם הנוסף יוצא והמנה גדלה; אחרת נוסף חצי מנה ממרח מלוח
 const RAW_BREAD_RE=/^(wholePita|wholeWheatBread|ryeBread)$/;
+// מאפה מלוח מהספר כחלופה ללחם (לבקשת המשתמש): לחמנייה, לחם עדשים/קינואה, טורטייה, קרקרים — אותם כללים כמו ללחם
+function isBakeBreadFk(fk){ const fd=TEMP_FDB[fk]; return !!(fd&&fd._isRecipe&&recipeCatOfFk(fk)==="מאפים"&&!isSweetBakedFk(fk)&&/לחם|לחמני|טורטי|קרקר/.test(fd.he||"")); }
+const isBreadOrBakeFk=fk=>RAW_BREAD_RE.test(fk)||isBakeBreadFk(fk);
+const isCrackerFk=fk=>/קרקר/.test(TEMP_FDB[fk]?.he||"");
+const bakeUnitG=fk=>isCrackerFk(fk)?(TEMP_FDB[fk]._servingG||18):(recipeServingUnit(TEMP_FDB[fk]).g||TEMP_FDB[fk]._servingG||50); /* קרקרים — מנה של 3 */
+const bakeMaxUnits=fk=>2;
 // יחידת אגוז/זרע מעשית: זרעים — כף שלמה (צ'יה — כף = 3 כפיות), אגוזים — חצי חופן
 const NUTSEED=fk=>["אגוזים","זרעים"].includes(FDB[fk]?.cat);
 function nutUnitG(fk){ if (!NUTSEED(fk)) return 0; if (fk==="chiaseeds") return 12; const su=getServingUnit(fk,FDB[fk],"he"); if (!su||!su.g) return 10;
@@ -10443,7 +10451,7 @@ function wholeUnitsDay(d,target,naCap){ if (!d) return d; const M4=["breakfast",
   const dayT=()=>sumNuts(M4.flatMap(m=>d[m]||[]).concat(Object.values(d.__fx||{}).flat()).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))), dayK=()=>dayT().kcal||0;
   const naOk=()=>!naCap||(dayT().sodium||0)<=naCap; /* תקרת הנתרן נשמרת גם בעיגול ובהשלמה (בדיקת תחשיבים) */
   M4.forEach(m=>(d[m]||[]).forEach(x=>{ if (!x||x._user||x._keep||!(x.g>0)) return;
-    const rS=TEMP_FDB[x.fk]?._isRecipe&&!x._omni&&!x._omniSide?(TEMP_FDB[x.fk]._servingG||0)/2:0; /* מתכון — בחצאי מנה (לבקשת המשתמש: לא "מנה ורבע") */
+    const rS=isBakeBreadFk(x.fk)?bakeUnitG(x.fk):TEMP_FDB[x.fk]?._isRecipe&&!x._omni&&!x._omniSide?(TEMP_FDB[x.fk]._servingG||0)/2:0; /* מתכון — בחצאי מנה (לבקשת המשתמש: לא "מנה ורבע") */
     const u=/^(wholeWheatBread|ryeBread)$/.test(x.fk)?32:x.fk==="wholePita"?(x.g<45?30:60):rS||nutUnitG(x.fk)||protAddUnitG(x.fk)||fruitUnitG(x)||fruitUnitG(x,VEG_CATS_WHOLE); if (!(u>0)) return; /* ירק — גם ביחידות שלמות ("2 כוסות פטריות", לא "2¼") */
     const g0=x.g, lo=Math.round(Math.max(1,Math.floor(g0/u+1e-6))*u*10)/10, hi=Math.round(Math.max(1,Math.ceil(g0/u-1e-6))*u*10)/10;
     if (!target){ x.g=Math.abs(lo-g0)<=Math.abs(hi-g0)?lo:hi; return; }
@@ -10452,8 +10460,8 @@ function wholeUnitsDay(d,target,naCap){ if (!d) return d; const M4=["breakfast",
   // השלמה ביחידות שלמות (אחרי העיגול): כשהיום מתחת ל-98% — מוסיפים יחידה שלמה (חצי מנה של מתכון, פרי, פרוסה, חצי חופן) שנכנסת בלי לעבור את היעד
   if (target) for (let r=0;r<25;r++){ const gap=target-dayK(); if (gap<target*0.02) break; let best=null;
     M4.forEach(m=>(d[m]||[]).forEach(x=>{ if (!x||x._user||x._keep||x._omni||x._omniSide||!(x.g>0)) return; const isRc=TEMP_FDB[x.fk]?._isRecipe; const sv=isRc?(TEMP_FDB[x.fk]._servingG||0):0;
-      if (x.__noFill) return; const u=isRc?sv/2:/^(wholeWheatBread|ryeBread)$/.test(x.fk)?32:x.fk==="wholePita"?30:NUTSEED(x.fk)?(FDB[x.fk].cat==="אגוזים"?nutUnitG(x.fk):0):fruitUnitG(x)||(FDB[x.fk]?.cat==="דגן"?Math.max(10,x.g*0.25):0); if (!(u>0)) return;
-      const cap=isRc?sv*2:/Bread$/.test(x.fk)?64:x.fk==="wholePita"?60:NUTSEED(x.fk)?28:fruitUnitG(x)?u*2:x.g*1.5; if (x.g+u>cap+0.5) return;
+      if (x.__noFill) return; const bk=isBakeBreadFk(x.fk); const u=bk?bakeUnitG(x.fk):isRc?sv/2:/^(wholeWheatBread|ryeBread)$/.test(x.fk)?32:x.fk==="wholePita"?30:NUTSEED(x.fk)?(FDB[x.fk].cat==="אגוזים"?nutUnitG(x.fk):0):fruitUnitG(x)||(FDB[x.fk]?.cat==="דגן"?Math.max(10,x.g*0.25):0); if (!(u>0)) return;
+      const cap=bk?bakeUnitG(x.fk)*bakeMaxUnits(x.fk):isRc?sv*2:/Bread$/.test(x.fk)?64:x.fk==="wholePita"?60:NUTSEED(x.fk)?28:fruitUnitG(x)?u*2:x.g*1.5; if (x.g+u>cap+0.5) return;
       const ku=ingNut(x.fk,u,x.soaked).kcal||0; if (!(ku>0)||ku>gap+target*0.003) return; if (!best||ku>best.ku) best={x,u,ku}; }));
     if (!best) break; const g0=best.x.g, n0=dayT().sodium||0; best.x.g=Math.round((best.x.g+best.u)*10)/10; if (!naOk()&&((dayT().sodium||0)-n0)>10){ best.x.g=g0; best.x.__noFill=1; } } /* מעל התקרה — רק יחידה כמעט בלי נתרן (פרי, אגוזים, דגן) */
   M4.forEach(m=>(d[m]||[]).forEach(x=>{ if (x) delete x.__noFill; }));
@@ -10488,10 +10496,10 @@ function culinaryFixDay(d, okF, wkUsed, dayNo){ if (!d) return d; const M4=["bre
       if (to){ x.fk=to; delete x.soaked; return; }
       d[m]=a2.filter(y=>y!==x); grow(m,k); });
     // (2) לחם בלי ממרח
-    const b=d[m]; const br=b.filter(x=>free(x)&&RAW_BREAD_RE.test(x.fk)); if (!br.length) continue;
+    const b=d[m]; const br=b.filter(x=>free(x)&&isBreadOrBakeFk(x.fk)); if (!br.length) continue;
     const hasSpread=b.some(x=>/soyYogurt|peanutButter|tahini|hummus|avocado/i.test(x.fk)||(isR(x.fk)&&recipeCatOfFk(x.fk)==="ממרחים"));
     if (hasSpread) continue;
-    const withBread=b.find(x=>isR(x.fk)&&/לחם|פית|טוסט|כריך|טורטי|לחמני|בייגל/.test(TEMP_FDB[x.fk]?.he||""));
+    const withBread=b.find(x=>isR(x.fk)&&!isBakeBreadFk(x.fk)&&/לחם|פית|טוסט|כריך|טורטי|לחמני|בייגל/.test(TEMP_FDB[x.fk]?.he||""));
     if (withBread){ const k=br.reduce((t,x)=>t+kc(x),0); d[m]=b.filter(x=>!br.includes(x)); grow(m,k,x=>x===withBread); continue; }
     const used=dayFks(); const sps0=Object.keys(TEMP_FDB).filter(id=>isR(id)&&recipeCatOfFk(id)==="ממרחים"&&sv(id)<=130&&!isSweetSpreadFk(id)&&(TEMP_FDB[id]._ings||[]).every(i=>ok(i.fk)));
     const naOf=id=>ingNut(id,sv(id)*0.5).sodium||0; const naMed=sps0.map(naOf).sort((a,b)=>a-b)[Math.floor(sps0.length/2)]||Infinity; const sps=sps0.filter(id=>naOf(id)<=naMed); /* ממרח דל נתרן (המחצית התחתונה) */
@@ -10547,11 +10555,11 @@ function simpleTrimToTarget(day,target,protMin){ const M4=["breakfast","snack","
   const all=()=>M4.flatMap(m=>day[m]||[]).concat(Object.values(day.__fx||{}).flat()); const N=()=>sumNuts(all().filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked)));
   const T0=N(); if (!(T0.kcal>target)) return day; const pF0=Math.min(T0.protein||0,protMin||0); let pFloor=pF0-(T0.kcal>target*1.03?6:2); /* יום מעל 103% — הקלוריות קודמות: עד 6 גר' חלבון (רק ביחידות שלמות אי אפשר לדייק אחרת) */ /* עד 2 גר' חלבון — פרי ודגן מכילים מעט חלבון; בלי זה יום מתחת ליעד החלבון לא מתקצץ */
   const fd=fk=>FDB[fk]||TEMP_FDB[fk]; const free=m=>(day[m]||[]).filter(x=>x&&x.fk&&!x._user&&!x._keep&&!x._omni&&!x._omniSide&&x.g>0);
-  const inSnack=new Set(day.snack||[]); const tiers=[x=>!fd(x.fk)?._isRecipe&&fd(x.fk)?.cat==="דגן"&&!RAW_BREAD_RE.test(x.fk) /* לחם — פרוסות שלמות, לא מקוצץ (לבקשת המשתמש) */, x=>fd(x.fk)?.cat==="פרי"&&fruitUnitG(x)>0 /* פרי — רק ביחידה שלמה; פרי שני בביניים — יכול לצאת כולו */, x=>!!fd(x.fk)?._isRecipe, x=>["אגוזים","זרעים"].includes(fd(x.fk)?.cat), x=>RAW_BREAD_RE.test(x.fk) /* לחם — פרוסה שלמה בכל פעם, לפחות פרוסה/חצי פיתה */, x=>protAddUnitG(x.fk)>0 /* יוגורט/תורמוס/אדממה — יחידה שלמה */];
+  const inSnack=new Set(day.snack||[]); const tiers=[x=>!fd(x.fk)?._isRecipe&&fd(x.fk)?.cat==="דגן"&&!RAW_BREAD_RE.test(x.fk) /* לחם — פרוסות שלמות, לא מקוצץ (לבקשת המשתמש) */, x=>fd(x.fk)?.cat==="פרי"&&fruitUnitG(x)>0 /* פרי — רק ביחידה שלמה; פרי שני בביניים — יכול לצאת כולו */, x=>!!fd(x.fk)?._isRecipe&&!isBakeBreadFk(x.fk), x=>!fd(x.fk)?._isRecipe&&["אגוזים","זרעים"].includes(fd(x.fk)?.cat) /* רק אגוז/זרע — לא מתכון שסווג כ"זרעים" (קרקרים) */, x=>isBreadOrBakeFk(x.fk) /* לחם ומאפה — יחידה שלמה בכל פעם, לפחות יחידה/חצי פיתה */, x=>protAddUnitG(x.fk)>0 /* יוגורט/תורמוס/אדממה — יחידה שלמה */];
   const minF=[0.6,0.5,0.5,0,0,0]; const orig=new Map(all().map(x=>[x,x.g]));
   for (let guard=0; guard<80; guard++){ if (N().kcal<=target) break; let moved=false;
     for (let ti=0; ti<tiers.length&&!moved; ti++){ const c=M4.flatMap(m=>free(m)).filter(tiers[ti]).sort((a,b)=>(ingNut(b.fk,b.g).kcal||0)-(ingNut(a.fk,a.g).kcal||0));
-      for (const x of c){ const o=orig.get(x)||x.g, pu=PIECE_UNITS[x.fk], fu=ti===1?fruitUnitG(x):0, bu=ti===4?(x.fk==="wholePita"?30:32):ti===2&&!x._omni?(fd(x.fk)._servingG||0)/2:ti===3?nutUnitG(x.fk):ti===5?protAddUnitG(x.fk):0, st=bu||fu||(pu&&pu.g>=20?pu.g/2:Math.max(5,Math.round(x.g*0.1))), ng=Math.round((x.g-st)*10)/10;
+      for (const x of c){ const o=orig.get(x)||x.g, pu=PIECE_UNITS[x.fk], fu=ti===1?fruitUnitG(x):0, bu=ti===4?(isBakeBreadFk(x.fk)?bakeUnitG(x.fk):x.fk==="wholePita"?30:32):ti===2&&!x._omni?(fd(x.fk)._servingG||0)/2:ti===3?nutUnitG(x.fk):ti===5?protAddUnitG(x.fk):0, st=bu||fu||(pu&&pu.g>=20?pu.g/2:Math.max(5,Math.round(x.g*0.1))), ng=Math.round((x.g-st)*10)/10;
         const mOf=M4.find(m=>(day[m]||[]).includes(x)); const dropFr=fu&&ng<fu-0.5&&ng<=0.5&&(day[mOf]||[]).length>1&&M4.flatMap(m=>day[m]||[]).filter(y=>y!==x&&fd(y.fk)?.cat==="פרי").length>=1&&(!inSnack.has(x)||(day.snack||[]).filter(y=>fd(y.fk)?.cat==="פרי").length>=2);
         if (dropFr){ const arr0=day[mOf]; day[mOf]=arr0.filter(y=>y!==x); if ((N().protein||0)<pFloor){ day[mOf]=arr0; continue; } moved=true; break; } /* פרי שלם יוצא (נשאר פרי אחר ביום) */
         if (inSnack.has(x)&&fu) continue; /* בביניים — רק יחידה שלמה יוצאת, לא מקטינים */
