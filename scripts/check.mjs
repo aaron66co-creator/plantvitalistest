@@ -10,7 +10,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FULL = process.argv.includes("--quick") ? 0 : 2; // --quick: בלי הסגנון המלא (איטי)
 const src = readFileSync(path.join(root, "src/App.jsx"), "utf8") +
-  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS,omniPlanFill,omniNutsSeedsWeek};\n";
+  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS,omniPlanFill,omniNutsSeedsWeek,isBakeBreadFk,bakeUnitG};\n";
 const out = buildSync({ stdin: { contents: src, loader: "jsx", resolveDir: path.join(root, "src") }, bundle: true, write: false, format: "cjs", platform: "node",
   external: ["react", "react-dom"], logLevel: "silent", define: { "import.meta.env": JSON.stringify({ VITE_VARIANT: process.env.VITE_VARIANT || "" }) } });
 globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -63,8 +63,9 @@ function checkWeek(label, p, mode) {
       ns.filter(it => T.FDB[it.fk].cat === "זרעים" && it.g > (it.fk === "chiaseeds" ? 12 : 10) + 0.5).forEach(it => { iss.ns = (iss.ns || 0) + 1; warn(`${label} ${d}.${mk}: ${he(it.fk)} ${it.g} גר' — יותר מכף`); });
       const sy = x => /soyYogurt/.test(x.fk) || ((T.TEMP_FDB[x.fk] || {})._ings || []).some(i => /soyYogurt/.test(i.fk)), sm = x => /^soymilk/.test(x.fk);
       if (arr.some(sy) && arr.some(sm)) { iss.soy = (iss.soy || 0) + 1; warn(`${label} ${d}.${mk}: יוגורט סויה ומשקה סויה באותה ארוחה`); }
-      arr.filter(it => (T.TEMP_FDB[it.fk] || {})._isRecipe && T.TEMP_FDB[it.fk]._servingG && !it._omni).forEach(it => { const q = it.g / T.TEMP_FDB[it.fk]._servingG * 2; if (Math.abs(q - Math.round(q)) > 0.05) { iss.rq = (iss.rq || 0) + 1; warn(`${label} ${d}.${mk}: ${he(it.fk)} ${(q / 2).toFixed(2)} מנות`); } });
-      const bread = arr.filter(it => /^(wholePita|wholeWheatBread|ryeBread)$/.test(it.fk));
+      arr.filter(it => (T.TEMP_FDB[it.fk] || {})._isRecipe && T.TEMP_FDB[it.fk]._servingG && !it._omni && !T.isBakeBreadFk(it.fk)).forEach(it => { const q = it.g / T.TEMP_FDB[it.fk]._servingG * 2; if (Math.abs(q - Math.round(q)) > 0.05) { iss.rq = (iss.rq || 0) + 1; warn(`${label} ${d}.${mk}: ${he(it.fk)} ${(q / 2).toFixed(2)} מנות`); } });
+      const bread = arr.filter(it => /^(wholePita|wholeWheatBread|ryeBread)$/.test(it.fk) || T.isBakeBreadFk(it.fk));
+      arr.filter(it => T.isBakeBreadFk(it.fk)).forEach(it => { iss.bake = (iss.bake || 0) + 1; const q = it.g / T.bakeUnitG(it.fk); if (Math.abs(q - Math.round(q)) > 0.05) { iss.bfrac = (iss.bfrac || 0) + 1; warn(`${label} ${d}.${mk}: מאפה בשברים — ${he(it.fk)} ${q.toFixed(2)} יחידות`); } });
       const spread = arr.some(it => /soyYogurt|peanutButter|tahini|hummus|avocado/i.test(it.fk) || ((T.TEMP_FDB[it.fk] || {})._isRecipe && T.recipeCatOfFk(it.fk) === "ממרחים"));
       if (bread.length && !spread) { iss.bread = (iss.bread || 0) + 1; warn(`${label} ${d}.${mk}: לחם בלי ממרח — ${arr.map(it => he(it.fk) + " " + Math.round(it.g)).join(", ")}`); } }
     for (const mk of ["breakfast", "lunch", "dinner"]) { const km = (W[d][mk] || []).reduce((t, it) => t + (T.ingNut(it.fk, it.g, it.soaked).kcal || 0), 0); if (k > 0 && km / k > 0.45) { iss.share = (iss.share || 0) + 1; warn(`${label} ${d}.${mk}: ${Math.round(km / k * 100)}% מהיום`); } }
@@ -76,7 +77,7 @@ function checkWeek(label, p, mode) {
   const avg = sumK / days.length, lim = tgt <= 1250 ? 0.08 : 0.05;
   if (Math.abs(avg - tgt) > tgt * lim) fail(`${label}: ממוצע ${Math.round(avg)} קק״ל מול יעד ${tgt}`);
   warns += iss.dup + iss.frac + (iss.tofu || 0) + (iss.bread || 0) + (iss.ronly || 0) + (iss.bfrac || 0) + (iss.spr || 0) + (iss.ns || 0) + (iss.soy || 0) + (iss.rq || 0) + (iss.seed || 0) + (iss.na || 0);
-  console.log(`  ${Math.abs(avg - tgt) <= tgt * lim ? "✓" : "✗"} ${label} — יעד ${tgt}, ממוצע ${Math.round(avg)} (${secs} ש׳)${iss.out ? ` · ימים חריגים ${iss.out}` : ""}${iss.dup ? ` · כפילות ${iss.dup}` : ""}${iss.tofu ? ` · טופו לבד ${iss.tofu}` : ""}${iss.bread ? ` · לחם בלי ממרח ${iss.bread}` : ""}${iss.ronly ? ` · רק-בתוך-מנה לבד ${iss.ronly}` : ""}${iss.bfrac ? ` · לחם בשברים ${iss.bfrac}` : ""}${iss.spr ? ` · ממרח חוזר ${iss.spr}` : ""}${iss.ns ? ` · אגוזים/זרעים ${iss.ns}` : ""}${iss.soy ? ` · סויה כפולה ${iss.soy}` : ""}${iss.rq ? ` · רבעי מנה ${iss.rq}` : ""}${iss.seed ? ` · בלי פשתן/צ׳יה ${iss.seed}` : ""}${iss.na ? ` · נתרן מעל התקרה ${iss.na}` : ""}${iss.frac ? ` · פרי בשברים ${iss.frac}` : ""}${iss.share ? ` · ארוחה מעל 45% ${iss.share}` : ""}`);
+  console.log(`  ${Math.abs(avg - tgt) <= tgt * lim ? "✓" : "✗"} ${label} — יעד ${tgt}, ממוצע ${Math.round(avg)} (${secs} ש׳)${iss.out ? ` · ימים חריגים ${iss.out}` : ""}${iss.dup ? ` · כפילות ${iss.dup}` : ""}${iss.tofu ? ` · טופו לבד ${iss.tofu}` : ""}${iss.bread ? ` · לחם בלי ממרח ${iss.bread}` : ""}${iss.ronly ? ` · רק-בתוך-מנה לבד ${iss.ronly}` : ""}${iss.bake ? ` · מאפים ${iss.bake}` : ""}${iss.bfrac ? ` · לחם בשברים ${iss.bfrac}` : ""}${iss.spr ? ` · ממרח חוזר ${iss.spr}` : ""}${iss.ns ? ` · אגוזים/זרעים ${iss.ns}` : ""}${iss.soy ? ` · סויה כפולה ${iss.soy}` : ""}${iss.rq ? ` · רבעי מנה ${iss.rq}` : ""}${iss.seed ? ` · בלי פשתן/צ׳יה ${iss.seed}` : ""}${iss.na ? ` · נתרן מעל התקרה ${iss.na}` : ""}${iss.frac ? ` · פרי בשברים ${iss.frac}` : ""}${iss.share ? ` · ארוחה מעל 45% ${iss.share}` : ""}`);
 }
 // בדיקת המאגר (דצמבר 2026): ערך האנרגיה של כל מזון מול נוסחת Atwater (פחמימות נטו ×4, חלבון ×4, שומן ×9, סיבים ×2 — או פחמימות כוללות),
 // ומתכון חריג למנה (מעל 900 קק"ל או 800 מ"ג נתרן) — כדי שטעות חדשה במאגר תתגלה מיד
