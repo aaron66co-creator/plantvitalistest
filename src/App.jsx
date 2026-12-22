@@ -10507,6 +10507,12 @@ function culinaryFixDay(d, okF, wkUsed, dayNo){ if (!d) return d; const M4=["bre
     const milk=a.find(x=>free(x)&&!isR(x.fk)&&SOY_MILK_RE.test(x.fk)); if (milk&&a.some(x=>x!==milk&&soyY(x))){
       const to=["snack","breakfast","lunch","dinner"].find(o=>o!==m&&(d[o]||[]).length&&!(d[o]||[]).some(x=>soyY(x)||soyM(x)));
       if (to){ d[m]=a.filter(x=>x!==milk); d[to].push(milk); } else if (FDB.oatMilk&&ok("oatMilk")) milk.fk="oatMilk"; /* אין לאן להעביר — משקה שיבולת שועל */ } }
+  nutsSeedsDay(d,ok,dayNo);
+  return d; }
+// אגוזים וזרעים (לבקשת המשתמש) — משותף לתפריט הצמחי (culinaryFixDay) ולימים עם מנות מן החי (omniNutsSeedsWeek, אחרי omniPlanFill).
+// רכיבי מנה מן החי (_omni) ופריטי המשתמש לא זזים; תוספות המנה (_omniSide) כן
+function nutsSeedsDay(d, okF, dayNo){ if (!d) return d; const M4=["breakfast","snack","lunch","dinner"]; const ok=okF||(fk=>!!FDB[fk]);
+  const kc=x=>ingNut(x.fk,x.g,x.soaked).kcal||0, kpg=fk=>(ingNut(fk,100).kcal||1)/100, isR=fk=>!!TEMP_FDB[fk]?._isRecipe, free=x=>x&&!x._user&&!x._keep&&!x._omni;
   // (5) אגוזים וזרעים (לבקשת המשתמש): כף פשתן טחון ברוב הימים (צ'יה ביומיים בשבוע); פריט אחד לכל היותר בארוחה — השאר מתפזר לארוחות אחרות;
   // זרעים בכפות שלמות; אגוזי מלך קודמים לאגוזים אחרים
   const nsOf=m=>(d[m]||[]).filter(x=>free(x)&&!isR(x.fk)&&NUTSEED(x.fk));
@@ -10516,7 +10522,7 @@ function culinaryFixDay(d, okF, wkUsed, dayNo){ if (!d) return d; const M4=["bre
     have.slice(1).forEach(({m,x})=>{ d[m]=d[m].filter(y=>y!==x); });
     const inRec=M4.some(m=>(d[m]||[]).some(x=>isR(x.fk)&&(TEMP_FDB[x.fk]._ings||[]).some(i=>i.fk===SEED||i.fk===other)));
     if (have[0]){ const x=have[0].x; const k0=kc(x); x.fk=SEED; x.g=sg; }
-    else if (!inRec){ const home=["breakfast","snack","lunch","dinner"].find(m=>(d[m]||[]).length&&!nsOf(m).length)||"breakfast"; if (!d[home]) d[home]=[];
+    else if (!inRec){ const pref=m=>(d[m]||[]).some(x=>/soyYogurt|yogurt|oats|דייס|סלט|יוגורט/i.test(x.fk+" "+(TEMP_FDB[x.fk]?.he||FDB[x.fk]?.he||""))); const cand=["breakfast","snack","lunch","dinner"].filter(m=>(d[m]||[]).length&&!nsOf(m).length); const home=cand.find(pref)||cand[0]||"breakfast"; /* קודם ארוחה עם יוגורט, דייסה או סלט */ if (!d[home]) d[home]=[];
       const add={fk:SEED,g:sg}; d[home].push(add); let need=kc(add); /* אותן קלוריות — מקטינים אגוז/זרע אחר ביום */
       M4.flatMap(m=>nsOf(m)).filter(x=>x!==add).sort((p,q)=>kc(q)-kc(p)).forEach(x=>{ if (need<=5) return; const u=nutUnitG(x.fk), kpu=u*kpg(x.fk); while (need>5&&x.g-u>=u-0.1){ x.g=Math.round((x.g-u)*10)/10; need-=kpu; } }); } }
   // אגוזי מלך קודם
@@ -10530,6 +10536,13 @@ function culinaryFixDay(d, okF, wkUsed, dayNo){ if (!d) return d; const M4=["bre
     ns.filter(x=>x!==keep).forEach(x=>{ const to=["snack","breakfast","lunch","dinner"].find(o=>o!==m&&(d[o]||[]).length&&!nsOf(o).length);
       d[m]=d[m].filter(y=>y!==x); if (to) d[to].push(x); /* אין ארוחה פנויה — הפריט יוצא; ההשלמה ביחידות שלמות מחזירה את הקלוריות */ }); }
   return d; }
+// ימים עם מנות מן החי: אותם כללי אגוזים וזרעים, אחרי omniPlanFill (המחולל הצמחי כבר החיל אותם על השאר)
+function omniNutsSeedsWeek(week, ok){ if (!week) return week; Object.keys(week).filter(k=>/^d\d$/.test(k)&&week[k]).forEach(k=>{ const d=week[k]; if (!MEAL_KEYS.some(mk=>(d[mk]||[]).some(x=>x&&(x._omni||x._omniSide)))) return;
+    const dk=()=>MEAL_KEYS.reduce((a,mk)=>a+(d[mk]||[]).reduce((b,x)=>b+(x&&x.fk?ingNut(x.fk,x.g,x.soaked).kcal||0:0),0),0); const k0=dk();
+    nutsSeedsDay(d,ok,+k.slice(1)||0);
+    // כף הפשתן/צ'יה שנוספה — אותן קלוריות יורדות מהדגן/תפוח האדמה של המנה באותו יום (עד רבע מהכמות), כדי שהיום יישאר ביעד
+    let over=dk()-k0; if (over>10) for (const x of MEAL_KEYS.flatMap(mk=>d[mk]||[]).filter(x=>x&&x._omni&&!isOmniSnap(x.fk)&&(FDB[x.fk]?.cat==="דגן"||/potato|Potato|Rice|rice|bulgur|Pasta|pasta|couscous/i.test(x.fk))&&x.g>=60).sort((a,b)=>b.g-a.g)){
+      if (over<=10) break; const kp=(ingNut(x.fk,100,x.soaked).kcal||0)/100; if (!(kp>0)) continue; const cut=Math.min(x.g*0.25,over/kp); x.g=Math.round(x.g-cut); over-=cut*kp; } }); return week; }
 function simpleTrimToTarget(day,target,protMin){ const M4=["breakfast","snack","lunch","dinner"]; if (!target||!day) return day;
   const all=()=>M4.flatMap(m=>day[m]||[]).concat(Object.values(day.__fx||{}).flat()); const N=()=>sumNuts(all().filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked)));
   const T0=N(); if (!(T0.kcal>target)) return day; const pF0=Math.min(T0.protein||0,protMin||0); let pFloor=pF0-(T0.kcal>target*1.03?6:2); /* יום מעל 103% — הקלוריות קודמות: עד 6 גר' חלבון (רק ביחידות שלמות אי אפשר לדייק אחרת) */ /* עד 2 גר' חלבון — פרי ודגן מכילים מעט חלבון; בלי זה יום מתחת ליעד החלבון לא מתקצץ */
@@ -21073,7 +21086,7 @@ const OMNI_ADDONS=[
   {id:"bread",he:"לחם מלא (2 פרוסות)",en:"Whole-wheat bread (2 slices)",emoji:"🍞",items:[["wholeWheatBread",60]]},
   {id:"avocado",he:"אבוקדו (רבע)",en:"Avocado (quarter)",emoji:"🥑",items:[["avocado",50]]},
   {id:"fruit",he:"פרי (תפוח)",en:"Fruit (apple)",emoji:"🍎",items:[["apple",150]]},
-  {id:"nuts",he:"שקדים (חופן)",en:"Almonds (handful)",emoji:"🌰",items:[["almonds",20]]},
+  {id:"nuts",he:"אגוזי מלך (חופן)",en:"Walnuts (handful)",emoji:"🌰",items:[["walnuts",20]]} /* אגוזי מלך קודם (לבקשת המשתמש) */,
   {id:"yogurt",he:"יוגורט 0% (גביע)",en:"0% yogurt (cup)",emoji:"🥛",items:[["yogurtGreek",170]]},
 ];
 // יוד במנות מן החי (בקרת דיאטן, לבקשת המשתמש: "יוד 13% — מופרז"): ברוב המנות חסר ערך יוד במאגר והוא נספר כאפס.
@@ -21137,7 +21150,7 @@ const OMNI_WHOLE=new Set(["orange","pear","peach","nectarine","clementine","kiwi
 // ירקות בנדיבות — לא פחות מעגבנייה/מלפפון שלמים, 2 עלי חסה וכוס סלט, וירקות לא מוקטנים יחד עם המנה
 const OMNI_WHOLE_COUNT=new Set(["omWhiteBread","omChallah","omPita","omBun","omPastrami","omSalami","omOmeletteDeli"]);
 // עד 2 פרוסות לחם / פיתה אחת / לחמניה אחת בארוחה — כמו בתפריט הצמחי (לבקשת המשתמש, אוק' 2026)
-const OMNI_MAXG={omOmelette:55,eggWhole:50,omShakshuka:130,omOmeletteDeli:65,omWhiteBread:60,wholeWheatBread:60,omChallah:80,omPita:100,wholePita:60,omBun:80,almonds:20,avocado:100};
+const OMNI_MAXG={omOmelette:55,eggWhole:50,omShakshuka:130,omOmeletteDeli:65,omWhiteBread:60,wholeWheatBread:60,omChallah:80,omPita:100,wholePita:60,omBun:80,almonds:20,walnuts:20,avocado:100};
 const OMNI_VEG_MIN={tomato:120,cucumber:119,lettuce:70,omIsraeliSalad:150,broccoli:150};
 const omniCountStep=fk=>{ const u=OMNI_UNITS[fk]; return u.g*(u.g<30||OMNI_WHOLE_COUNT.has(fk)?1:0.5); };
 const omniCap=(fk,g)=>OMNI_MAXG[fk]?Math.min(g,OMNI_MAXG[fk]):g;
@@ -21312,7 +21325,7 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
     const f2=Math.min(OMNI_F_MAX,Math.max(OMNI_F_MIN,(mt-fixedK)/k1)); items=items.map((it,i)=>isOmniSnap(it.fk)?it:{fk:it.fk,g:Math.min(pcap(it.fk),Math.max(1,Math.round(dish.items[i][1]*f2)))}); }
   // יחידות שלמות בלבד (רגל עוף, דג שלם, משולש פיצה) — הסך יכול לסטות מהיעד; מוסיפים/מורידים חצי יחידה (או כף סלט)
   // ברכיב שמקרב הכי הרבה ליעד, עד ±5%
-  const stepOf=fk=>isOmniCount(fk)&&!OMNI_WHOLE.has(fk)?omniCountStep(fk):fk==="omIsraeliSalad"?OMNI_SALAD_TBSP:fk==="almonds"?10:fk==="avocado"?25:0; // שקדים/אבוקדו — משלימים קלוריות במקום עוד לחם
+  const stepOf=fk=>isOmniCount(fk)&&!OMNI_WHOLE.has(fk)?omniCountStep(fk):fk==="omIsraeliSalad"?OMNI_SALAD_TBSP:fk==="almonds"||fk==="walnuts"?10:fk==="avocado"?25:0; // שקדים/אבוקדו — משלימים קלוריות במקום עוד לחם
   const tune=()=>{ for (let guard=0; guard<8; guard++){ const all=[...items,...add2], cur=omniK(all), dev=cur-mt; if (Math.abs(dev)<=0.05*mt) break; let best=null;
     all.forEach((it,i)=>{ const st=stepOf(it.fk); if(!st) return; if (it.fk==="omIsraeliSalad"&&it.g>8*OMNI_SALAD_TBSP) return; const g=it.g+(dev>0?-st:st); if (g<(it.fk==="omIsraeliSalad"?Math.max(2*st,OMNI_VEG_MIN.omIsraeliSalad):st)-0.01) return; if (OMNI_MAXG[it.fk]&&g>OMNI_MAXG[it.fk]+0.01) return; if (g>pcap(it.fk)+0.01) return;
       const nk=cur-omniK([it])+omniK([{fk:it.fk,g}]); if (Math.abs(nk-mt)<Math.abs(dev)&&(!best||Math.abs(nk-mt)<best.d)) best={i,g:Math.round(g),d:Math.abs(nk-mt)}; });
@@ -25975,7 +25988,7 @@ function AppInner(){
     setWeekPlanLoading(true); setWeekPlanProgress(null);
     generateWeekForModeAsync(weekPlanMode,p=>{ if(!cancelled()) setWeekPlanProgress(p); },cancelled)
       .then(w=>{ if(cancelled()) return; const w1=w?Object.fromEntries(Object.entries(w).map(([k,d])=>[k,flexOwnDay(+String(k).slice(1))?Object.fromEntries(MEAL_KEYS.map(mk=>{ const a0=(meals[k]||{})[mk]||[]; return [mk,weekPlanMode==="completeWeek"?a0:[]]; })) /* יום משלי: בתפריט חדש לשבוע — מנה מן החי חדשה (באג: יום שהיה צמחי ועבר ל"משלי" נשאר צמחי, כי התוכן הקודם נחשב "מה שהמשתמש מילא"); ב"השלם שבוע" — מה שיש נשאר */:(()=>{ const c=consolidateMealSalads(d), di=+String(k).slice(1); return Object.fromEntries(Object.entries(c||{}).map(([mk,a])=>[mk,MEAL_KEYS.includes(mk)&&flexOwnMeal(di,mk)?(weekPlanMode==="completeWeek"&&omniIdOf(meals[k]?.[mk])?meals[k][mk]:[]):a])); })()])):w;
-        const w2=rxCardioApp(menoCalciumWeek(menoSoyWeek(w1&&profile.flex?omniPlanFill(w1,flexOwnMeal,target,userExclFks,false,profile.omniMed!==false):w1))); /* ארוחות משלי — הצעת מנה מן החי לפי היעד (נספרת בתזונה) */ setWeekPlanData(w2); /* יום משלי — בתצוגה המקדימה כמו שהוא */ setWeekPlanLoading(false);
+        const w2=rxCardioApp(menoCalciumWeek(menoSoyWeek(w1&&profile.flex?omniNutsSeedsWeek(omniPlanFill(w1,flexOwnMeal,target,userExclFks,false,profile.omniMed!==false),fk=>!!FDB[fk]&&!userExclFks.has(fk)):w1))); /* ארוחות משלי — הצעת מנה מן החי לפי היעד (נספרת בתזונה) */ setWeekPlanData(w2); /* יום משלי — בתצוגה המקדימה כמו שהוא */ setWeekPlanLoading(false);
         if (autoWeek){ if (w2){ handleApplyWeekPlan(weekPlanMode==="completeWeek"?changedDaysOnly(w2):w2,weekPlanMode==="completeWeek"); } setWeekPlanOpen(false); } })
       .catch(e=>{ console.error(e); if(!cancelled()) setWeekPlanLoading(false); });
   };
@@ -26478,7 +26491,7 @@ function AppInner(){
           day[mk]=flexOwnMeal(di,mk)?(keepOwn&&p0.length&&!omniIdOf(p0)?p0:((week[dk]||{})[mk]||[]).filter(it=>it._omni||it._omniSide).map(it=>({...it,_id:uid()}))):((week[dk]||{})[mk]||[]).map(it=>({fk:it.fk,g:it.g,_id:uid()})); }); /* ארוחה משלי — רק הצעת המנה מן החי */
         next[dk]=day;
       });
-      const filled=rxCardioApp(menoCalciumWeek(menoSoyWeek(profile.flex?{...next,...omniPlanFill(next,flexOwnMeal,target,userExclFks,false,profile.omniMed!==false)}:next))); /* ארוחה משלי ריקה — מקבלת מנה */
+      const filled=rxCardioApp(menoCalciumWeek(menoSoyWeek(profile.flex?omniNutsSeedsWeek({...next,...omniPlanFill(next,flexOwnMeal,target,userExclFks,false,profile.omniMed!==false)},fk=>!!FDB[fk]&&!userExclFks.has(fk)):next))); /* ארוחה משלי ריקה — מקבלת מנה */
       save("wfpb_meals",filled);
       return filled;
     });
