@@ -10423,23 +10423,31 @@ function fruitUnitG(x,cats){ const fd=FDB[x.fk]; if (!fd||!(cats||["פרי"]).in
   const q=displayQtyG(x.fk,fd,x.g)/su.g*(su.count||1); return q>0?x.g/q:0; }
 // יחידות שלמות (לבקשת המשתמש: "יחידת פרי שלמה, לא חצי; לחם ביחידות שלמות, לא ¾") — אחרי הקיצוץ האחרון: לחם לפרוסה שלמה (פיתה — שלמה או חצי),
 // פרי ליחידה השלמה הקרובה; לפחות יחידה אחת. הקיצוץ שאחריו כבר לא נוגע בלחם ובפרי
-function wholeUnitsDay(d,target){ if (!d) return d; const M4=["breakfast","snack","lunch","dinner"];
-  const dayK=()=>sumNuts(M4.flatMap(m=>d[m]||[]).concat(Object.values(d.__fx||{}).flat()).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))).kcal||0;
+function wholeUnitsDay(d,target,naCap){ if (!d) return d; const M4=["breakfast","snack","lunch","dinner"];
+  const dayT=()=>sumNuts(M4.flatMap(m=>d[m]||[]).concat(Object.values(d.__fx||{}).flat()).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))), dayK=()=>dayT().kcal||0;
+  const naOk=()=>!naCap||(dayT().sodium||0)<=naCap; /* תקרת הנתרן נשמרת גם בעיגול ובהשלמה (בדיקת תחשיבים) */
   M4.forEach(m=>(d[m]||[]).forEach(x=>{ if (!x||x._user||x._keep||!(x.g>0)) return;
     const rS=TEMP_FDB[x.fk]?._isRecipe&&!x._omni&&!x._omniSide?(TEMP_FDB[x.fk]._servingG||0)/2:0; /* מתכון — בחצאי מנה (לבקשת המשתמש: לא "מנה ורבע") */
     const u=/^(wholeWheatBread|ryeBread)$/.test(x.fk)?32:x.fk==="wholePita"?(x.g<45?30:60):rS||nutUnitG(x.fk)||protAddUnitG(x.fk)||fruitUnitG(x)||fruitUnitG(x,VEG_CATS_WHOLE); if (!(u>0)) return; /* ירק — גם ביחידות שלמות ("2 כוסות פטריות", לא "2¼") */
     const g0=x.g, lo=Math.round(Math.max(1,Math.floor(g0/u+1e-6))*u*10)/10, hi=Math.round(Math.max(1,Math.ceil(g0/u-1e-6))*u*10)/10;
     if (!target){ x.g=Math.abs(lo-g0)<=Math.abs(hi-g0)?lo:hi; return; }
-    x.g=lo; const kLo=dayK(); x.g=hi; const kHi=dayK(); /* הכיוון שמשאיר את היום הכי קרוב ליעד (ולא מעליו) */
-    x.g=(kHi>target*1.003)?lo:(kLo<target*0.98&&kHi<=target*1.003)?hi:(Math.abs(kHi-target)<Math.abs(kLo-target)?hi:lo); }));
+    x.g=lo; const kLo=dayK(), nLo=dayT().sodium||0; x.g=hi; const kHi=dayK(), naHi=naOk()||((dayT().sodium||0)-nLo)<=10; /* הכיוון שמשאיר את היום הכי קרוב ליעד (ולא מעליו) */
+    x.g=(kHi>target*1.003||!naHi)?lo:(kLo<target*0.98&&kHi<=target*1.003)?hi:(Math.abs(kHi-target)<Math.abs(kLo-target)?hi:lo); }));
   // השלמה ביחידות שלמות (אחרי העיגול): כשהיום מתחת ל-98% — מוסיפים יחידה שלמה (חצי מנה של מתכון, פרי, פרוסה, חצי חופן) שנכנסת בלי לעבור את היעד
   if (target) for (let r=0;r<25;r++){ const gap=target-dayK(); if (gap<target*0.02) break; let best=null;
     M4.forEach(m=>(d[m]||[]).forEach(x=>{ if (!x||x._user||x._keep||x._omni||x._omniSide||!(x.g>0)) return; const isRc=TEMP_FDB[x.fk]?._isRecipe; const sv=isRc?(TEMP_FDB[x.fk]._servingG||0):0;
-      const u=isRc?sv/2:/^(wholeWheatBread|ryeBread)$/.test(x.fk)?32:x.fk==="wholePita"?30:NUTSEED(x.fk)?(FDB[x.fk].cat==="אגוזים"?nutUnitG(x.fk):0):fruitUnitG(x)||(FDB[x.fk]?.cat==="דגן"?Math.max(10,x.g*0.25):0); if (!(u>0)) return;
+      if (x.__noFill) return; const u=isRc?sv/2:/^(wholeWheatBread|ryeBread)$/.test(x.fk)?32:x.fk==="wholePita"?30:NUTSEED(x.fk)?(FDB[x.fk].cat==="אגוזים"?nutUnitG(x.fk):0):fruitUnitG(x)||(FDB[x.fk]?.cat==="דגן"?Math.max(10,x.g*0.25):0); if (!(u>0)) return;
       const cap=isRc?sv*2:/Bread$/.test(x.fk)?64:x.fk==="wholePita"?60:NUTSEED(x.fk)?28:fruitUnitG(x)?u*2:x.g*1.5; if (x.g+u>cap+0.5) return;
       const ku=ingNut(x.fk,u,x.soaked).kcal||0; if (!(ku>0)||ku>gap+target*0.003) return; if (!best||ku>best.ku) best={x,u,ku}; }));
-    if (!best) break; best.x.g=Math.round((best.x.g+best.u)*10)/10; }
+    if (!best) break; const g0=best.x.g, n0=dayT().sodium||0; best.x.g=Math.round((best.x.g+best.u)*10)/10; if (!naOk()&&((dayT().sodium||0)-n0)>10){ best.x.g=g0; best.x.__noFill=1; } } /* מעל התקרה — רק יחידה כמעט בלי נתרן (פרי, אגוזים, דגן) */
+  M4.forEach(m=>(d[m]||[]).forEach(x=>{ if (x) delete x.__noFill; }));
   return d; }
+// רשת ביטחון לנתרן (בדיקת תחשיבים: אחרי שלבי היחידות השלמות הנתרן עלה לכ-2,400 מ"ג מול תקרה של 2,300) — יום מעל התקרה:
+// המלח המיודד מוקטן קודם (בצעדים של 0.05 גר'), עד התקרה
+function capSaltDay(d,naCap){ if (!d||!naCap) return d; const M4=["breakfast","snack","lunch","dinner"];
+  const na=()=>sumNuts(M4.flatMap(m=>d[m]||[]).concat(Object.values(d.__fx||{}).flat()).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))).sodium||0;
+  for (let r=0;r<200&&na()>naCap;r++){ const s=M4.flatMap(m=>(d[m]||[]).filter(x=>x&&x.fk==="saltIodized"&&!x._user&&!x._keep&&x.g>0)).sort((a,b)=>b.g-a.g)[0]; if (!s) break; s.g=Math.max(0,Math.round((s.g-0.05)*100)/100); }
+  M4.forEach(m=>{ if (d[m]) d[m]=d[m].filter(x=>!(x&&x.fk==="saltIodized"&&!(x.g>0.04))); }); return d; }
 function culinaryFixDay(d, okF, wkUsed, dayNo){ if (!d) return d; const M4=["breakfast","snack","lunch","dinner"]; const ok=okF||(fk=>!!FDB[fk]);
   const kc=x=>ingNut(x.fk,x.g,x.soaked).kcal||0, kpg=fk=>(ingNut(fk,100).kcal||1)/100, isR=fk=>!!TEMP_FDB[fk]?._isRecipe, sv=fk=>TEMP_FDB[fk]?._servingG||FDB[fk]&&getServingUnit(fk,FDB[fk],"he")?.g||100;
   const free=x=>!x._user&&!x._keep; const dayFks=()=>new Set(M4.flatMap(m=>(d[m]||[]).map(x=>x.fk)));
@@ -10469,7 +10477,8 @@ function culinaryFixDay(d, okF, wkUsed, dayNo){ if (!d) return d; const M4=["bre
     if (hasSpread) continue;
     const withBread=b.find(x=>isR(x.fk)&&/לחם|פית|טוסט|כריך|טורטי|לחמני|בייגל/.test(TEMP_FDB[x.fk]?.he||""));
     if (withBread){ const k=br.reduce((t,x)=>t+kc(x),0); d[m]=b.filter(x=>!br.includes(x)); grow(m,k,x=>x===withBread); continue; }
-    const used=dayFks(); const sps=Object.keys(TEMP_FDB).filter(id=>isR(id)&&recipeCatOfFk(id)==="ממרחים"&&sv(id)<=130&&!isSweetSpreadFk(id)&&(TEMP_FDB[id]._ings||[]).every(i=>ok(i.fk)));
+    const used=dayFks(); const sps0=Object.keys(TEMP_FDB).filter(id=>isR(id)&&recipeCatOfFk(id)==="ממרחים"&&sv(id)<=130&&!isSweetSpreadFk(id)&&(TEMP_FDB[id]._ings||[]).every(i=>ok(i.fk)));
+    const naOf=id=>ingNut(id,sv(id)*0.5).sodium||0; const naMed=sps0.map(naOf).sort((a,b)=>a-b)[Math.floor(sps0.length/2)]||Infinity; const sps=sps0.filter(id=>naOf(id)<=naMed); /* ממרח דל נתרן (המחצית התחתונה) */
     const wk=wkUsed||new Set(); const rotd=a=>{ const k=a.length?((dayNo||0)*3)%a.length:0; return a.slice(k).concat(a.slice(0,k)); }; /* מגוון ממרחים (לבקשת המשתמש): קודם ממרח שלא היה השבוע, בסבב לפי היום */
     const sp=rotd(sps.filter(id=>!used.has(id)&&!wk.has(id)))[0]||rotd(sps.filter(id=>!used.has(id)))[0]||sps[0]; if (sp) wk.add(sp);
     if (sp) b.push({fk:sp,g:Math.round(sv(sp)*0.5*10)/10});
@@ -10691,8 +10700,9 @@ function generateSimpleWeekPlan(target, recipes=[], dri=null, wKg=0, hp=null, ex
   { const wkSp=new Set(); Object.keys(week).forEach(k=>MEAL_KEYS.forEach(mk=>(week[k]?.[mk]||[]).forEach(x=>{ if (x&&TEMP_FDB[x.fk]?._isRecipe&&recipeCatOfFk(x.fk)==="ממרחים") wkSp.add(x.fk); })));
     for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) culinaryFixDay(week[key],P.ok,wkSp,+key.slice(1)||0); }
   simpleTrimWeek(week,target,wKg&&hp?wKg*hp.protPerKg:0);
-  for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) wholeUnitsDay(week[key],target); /* לחם ופרי ביחידות שלמות */
-  simpleTrimWeek(week,target,wKg&&hp?wKg*hp.protPerKg:0); /* קיצוץ אחרון ל-100% (לפני שהארוחות של המשתמש חוזרות — __fx נספר אבל לא מוקטן) */
+  for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) wholeUnitsDay(week[key],target,naHard); /* לחם ופרי ביחידות שלמות */
+  simpleTrimWeek(week,target,wKg&&hp?wKg*hp.protPerKg:0);
+  for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) capSaltDay(week[key],naHard); /* תקרת הנתרן — אחרי כל שלבי היחידות */ /* קיצוץ אחרון ל-100% (לפני שהארוחות של המשתמש חוזרות — __fx נספר אבל לא מוקטן) */
   if (dri) { const dH={...dri,_naCap:naHard}; for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) topUpIodineDay(week[key],dH,P.ok,true); } // הקיצוץ מקטין מנות עם מלח — עוד השלמת מלח מיודד עד התקרה
   for (const k of Object.keys(week)) { const day=week[k]; if (!day.__fx) continue; Object.entries(day.__fx).forEach(([mk,a])=>{ day[mk]=[...a,...(day[mk]||[])]; }); delete day.__fx; } // ארוחות המשתמש חוזרות למקומן (ותוספות ההשלמה אחריהן)
   return week;
@@ -17622,7 +17632,7 @@ const DEF_RECIPES=[
 {id:"km9fj3c",name:"משקה מי תפוח - אפרסק - היביסקוס",servings:6,type:"משקה",ings:[{fk:"apple",g:120}],instructions:"חותכים תפוח ואפרסק לקוביות ומבשלים כרבע שעה עם כ 1.8 ליטר מים. מוסיפים חופן פרחי היביסקוס מיובשים לסיר ומפסיקים לבשל. ממתינים חמש דקות ומעבירים את המים לקערה. את הנותר מן הפירות והפרחים משליכים. לאחר צינון מעבירים לבקבוק זכוכית ומכניסים למקרר. במתכון רבע תפוח לצורך תחשיב הקלוריות. האלקטרוליטים ונוגדי החמצון במים. ניתן למזוג לשישה כוסות."},
 {id:"3a8zz0z",name:"מרק קר ירוק עם אבוקדו",servings:1,type:"מרק",preferredMeal:"any",foodGroup:"",ings:[{fk:"spinach",g:30},{fk:"avocado",g:100},{fk:"tomato",g:200},{fk:"lemon",g:100},{fk:"saltIodized",g:0.75}],instructions:"קוצצים את העגבניות לקוביות קטנות ולקערה. מוסיפים קוביות קטנות של אבוקדו קטן. סוחטים שני לימונים גדולים לקערה. מוסיפים את התרד. מוזגים מים קרים. מוסיפים קמעה מלח מיודד. בסוף מתבלים במלח מיודד — ⅛ כפית למנה."},
 {id:"ir3cuzv",name:"סלט גריסי פנינה, בצל ירוק וגזר",servings:4,type:"תבשיל",ings:[{fk:"pearlBarleyDry",g:200},{fk:"carrot",g:61},{fk:"springOnion",g:75},{fk:"garlic",g:3},{fk:"saltIodized",g:3},{fk:"lemon",g:25}],instructions:"משרים את גריסי הפנינה לכמה שעות מראש. לאחר השריה ושטיפה מבשלים אותם כ 25 דקות עד שהם רכים אבל נגיסים, אל דנטה. מסננים ומקררים ומעבירים לקערה. מגררים את הגזר וקוצצים את הבצל הירוק. כשהגריסים התקררו מוסיפים את שאר הרכיבים לקערה. בוזקים מעט פלפל שחר, מלבד המלח."},
-{id:"n20kflk",name:"שקשוקה טבעונית",servings:1,type:"תבשיל מחבת",preferredMeal:"any",foodGroup:"",ings:[{fk:"tofu",g:330},{fk:"tomatoSauce",g:34},{fk:"redPepper",g:100},{fk:"saltIodized",g:3},{fk:"blackPepperGround",g:0.57},{fk:"turmericGround",g:0.55}],instructions:"לבשל בצל קצוץ במים, להוסיף רצועות פלפל אדום ולבשל, להוסיף רוטב עגבניות ותבלינים ואת הטפו כשהוא מגורר בפומפייה בחורים הרחבים."},
+{id:"n20kflk",name:"שקשוקה טבעונית",servings:2 /* תוקן (בדיקת תחשיבים): 330 גר' טופו ו-3 גר' מלח הם מתכון לשניים — מנה אחת הייתה 1,279 מ"ג נתרן */,type:"תבשיל מחבת",preferredMeal:"any",foodGroup:"",ings:[{fk:"tofu",g:330},{fk:"tomatoSauce",g:34},{fk:"redPepper",g:100},{fk:"saltIodized",g:3},{fk:"blackPepperGround",g:0.57},{fk:"turmericGround",g:0.55}],instructions:"לבשל בצל קצוץ במים, להוסיף רצועות פלפל אדום ולבשל, להוסיף רוטב עגבניות ותבלינים ואת הטפו כשהוא מגורר בפומפייה בחורים הרחבים."},
 {id:"i6y8e2i",name:"משקה סויה וקינמון לוהט/קר",servings:1,type:"משקה",ings:[{fk:"soymilkOrgPlain",g:120}],instructions:"להוסיף לחצי כוס מים רותחים בהם נבחשה רבע כפית קינמון. ניתן לחמם עוד 50 שניות במיקרוגל. אפשר להשתמש במים קרים עבור הגרסה הקרה."},
 {id:"sk23rsp",name:"תבשיל פול גינה",servings:2,type:"תבשיל",preferredMeal:"any",foodGroup:"",ings:[{fk:"broadBeans",g:340},{fk:"zucchini",g:196},{fk:"potatoRaw",g:170},{fk:"tomatoSauce",g:34},{fk:"onion",g:110},{fk:"saltIodized",g:3},{fk:"blackPepperGround",g:0.57}],instructions:"לבשל בצל קצוץ על מים. כששקוף להוסיף כף שמן זית ואת רוטב העגבניות. לתבל. להוסיף קוביות תפוח אדמה וקישוא, ולבשל כמה דקות. להוסיף את הפול."},
 {id:"qhs1g95",name:"סלט חצילים רומני",servings:2,type:"תבשיל",ings:[{fk:"eggplant",g:400},{fk:"garlic",g:6},{fk:"lemon",g:25},{fk:"saltIodized",g:1.5}],instructions:"לקלות את החצילים. למעך עם מזלג לאחר השלת הקליפות. להוסיף את השום כשהוא כתוש, את המלח ואת הלימון ולפלפל קמעה."},
@@ -21270,16 +21280,20 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
   const f0=omniTargetF(dish,sw,omniK(omniAddonItems(new Set(force))),mt);
   const sides=typical&&f0<=OMNI_TYP_FMAX?[...force]:[...force,...omniSuggestSides(dish,sw,new Set(force),mt,excl,mk)], add=omniAddonItems(new Set(sides)), f=omniTargetF(dish,sw,omniK(add),mt);
   // אחרי העיגול ליחידות שלמות — שאר רכיבי המנה מושלמים כך שהסך (כולל התוספות) נשאר ביעד הארוחה
-  let items=omniItems(dish,f,sw); const add2=add.map(it=>({...it,g:Math.round(omniSnap(it.fk,it.g))}));
+  // מנת חלבון מן החי בגודל רגיל (בדיקת תחשיבים, לבקשת המשתמש: חזה עוף 180 גר' ודג 240 גר' — 70–75 גר' חלבון בארוחה): בשר/עוף/דג/ביצים
+  // (לפחות 15 גר' חלבון ל-100) — עד פי 1.15 מהמתכון ועד 180 גר', ביחידות שלמות; שאר הקלוריות — מהדגן, הירק והתוספות
+  const pcap=fk=>{ const fd=FDB[fk]; if (!fd||fd.cat!=="מן החי"||(ingNut(fk,100).protein||0)<15) return Infinity; const base=(dish.items.find(([k])=>k===fk||(OMNI_MED_SWAPS[k]===fk))||[])[1]||120;
+    let c=Math.min(base*1.15,180); if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); c=Math.max(st,Math.floor(c/st+1e-6)*st); } return c; };
+  let items=omniItems(dish,f,sw).map(it=>({...it,g:Math.min(it.g,pcap(it.fk))})); const add2=add.map(it=>({...it,g:Math.round(omniSnap(it.fk,it.g))}));
   { const av=new Set((opts&&opts.avoid)||[]); items=omniVaryFruit(items,av); items.forEach(it=>{ if (OMNI_FRUIT.has(it.fk)) av.add(it.fk); }); const v=omniVaryFruit(add2,av); v.forEach((it,i)=>{ add2[i]=it; }); }
   const freeRaw=dish.items.filter(([fk])=>!isOmniSnap(fk));
   if (freeRaw.length&&freeRaw.length<dish.items.length){ const fixedK=omniK(items.filter(it=>isOmniSnap(it.fk)))+omniK(add2), k1=omniK(freeRaw.map(([fk,g])=>({fk,g})))||1;
-    const f2=Math.min(OMNI_F_MAX,Math.max(OMNI_F_MIN,(mt-fixedK)/k1)); items=items.map((it,i)=>isOmniSnap(it.fk)?it:{fk:it.fk,g:Math.max(1,Math.round(dish.items[i][1]*f2))}); }
+    const f2=Math.min(OMNI_F_MAX,Math.max(OMNI_F_MIN,(mt-fixedK)/k1)); items=items.map((it,i)=>isOmniSnap(it.fk)?it:{fk:it.fk,g:Math.min(pcap(it.fk),Math.max(1,Math.round(dish.items[i][1]*f2)))}); }
   // יחידות שלמות בלבד (רגל עוף, דג שלם, משולש פיצה) — הסך יכול לסטות מהיעד; מוסיפים/מורידים חצי יחידה (או כף סלט)
   // ברכיב שמקרב הכי הרבה ליעד, עד ±5%
   const stepOf=fk=>isOmniCount(fk)&&!OMNI_WHOLE.has(fk)?omniCountStep(fk):fk==="omIsraeliSalad"?OMNI_SALAD_TBSP:fk==="almonds"?10:fk==="avocado"?25:0; // שקדים/אבוקדו — משלימים קלוריות במקום עוד לחם
   const tune=()=>{ for (let guard=0; guard<8; guard++){ const all=[...items,...add2], cur=omniK(all), dev=cur-mt; if (Math.abs(dev)<=0.05*mt) break; let best=null;
-    all.forEach((it,i)=>{ const st=stepOf(it.fk); if(!st) return; if (it.fk==="omIsraeliSalad"&&it.g>8*OMNI_SALAD_TBSP) return; const g=it.g+(dev>0?-st:st); if (g<(it.fk==="omIsraeliSalad"?Math.max(2*st,OMNI_VEG_MIN.omIsraeliSalad):st)-0.01) return; if (OMNI_MAXG[it.fk]&&g>OMNI_MAXG[it.fk]+0.01) return;
+    all.forEach((it,i)=>{ const st=stepOf(it.fk); if(!st) return; if (it.fk==="omIsraeliSalad"&&it.g>8*OMNI_SALAD_TBSP) return; const g=it.g+(dev>0?-st:st); if (g<(it.fk==="omIsraeliSalad"?Math.max(2*st,OMNI_VEG_MIN.omIsraeliSalad):st)-0.01) return; if (OMNI_MAXG[it.fk]&&g>OMNI_MAXG[it.fk]+0.01) return; if (g>pcap(it.fk)+0.01) return;
       const nk=cur-omniK([it])+omniK([{fk:it.fk,g}]); if (Math.abs(nk-mt)<Math.abs(dev)&&(!best||Math.abs(nk-mt)<best.d)) best={i,g:Math.round(g),d:Math.abs(nk-mt)}; });
     if (!best) break; if (best.i<items.length) items=items.map((x,i)=>i===best.i?{...x,g:best.g}:x); else add2[best.i-items.length]={...add2[best.i-items.length],g:best.g}; } };
   tune();
@@ -23337,17 +23351,23 @@ function SimpleMicroPanel({weekTotals,days,profile,lang,full,sourceLabel,weekIte
       lines.push(simpleLine("⛔",he?`${DRI_LABELS[k].he} מעל התקרה השבועית${src?` — בעיקר מ: ${src}`:""}. אפשר להקטין אותם ב״✏️ בנה וערוך״.`:`${DRI_LABELS[k].en} above the weekly ceiling${src?` — mainly from: ${src}`:""}. You can reduce them in '✏️ Build & edit'.`,"#b3261e")); } });
     if (naKInRange(weekTotals,hp)===false) lines.push(kNaLine(lang));
     if (!flex&&target>0){ const wkc=calcKcalActual(weekTotals); if (wkc>0){ const r=wkc/days/target, w=+profile.weight||0, wp=(weekTotals.protein||0)/days, okP=w?wp>=w*hp.protPerKg*0.995:(weekTotals.protein||0)*4/wkc*100>=(hp.protMin||18)*0.9; // בחינת משתמש חדש: אבות המזון באותו כרטיס
+      // סיבים — חלק מאבות המזון (לבקשת המשתמש): שורה מיד אחרי החלבון, באותו סגנון
+      { const fib=(weekTotals.fiber||0)/days, capF=fiberCapOf({_age:+profile.age||35},wkc/days||2000), ai=fibAI(profile,target), f0=Math.round(fib);
+        if (fib>0) lines.unshift(fib>capF*1.1?simpleLine("⚠",he?`הרבה סיבים — כ-${f0} גר' ביום (ההמלצה ${ai} לפחות). מי שלא רגיל: להעלות בהדרגה ולשתות מספיק מים.`:`Plenty of fiber — about ${f0} g a day (recommended at least ${ai}). Not used to it? Increase gradually and drink enough water.`,"#a6440f")
+          :fib>capF?simpleLine("✓",he?`הסיבים: כ-${f0} גר' ביום — תפריט עשיר בסיבים; מי שלא רגיל: להעלות בהדרגה`:`Fiber: about ${f0} g a day — a high-fiber menu; not used to it? Increase gradually`,"#2e7d32")
+          :fib>=ai?simpleLine("✓",he?`הסיבים: כ-${f0} גר' ביום (ההמלצה ${ai} לפחות)`:`Fiber: about ${f0} g a day (recommended at least ${ai})`,"#2e7d32")
+          :simpleLine("⚠",he?`הסיבים נמוכים — כ-${f0} גר' ביום (ההמלצה ${ai} לפחות). להשלמה: קטנית, דגן מלא, ירק או פרי בכל ארוחה, וכף זרעי פשתן או צ׳יה.`:`Fiber is low — about ${f0} g a day (recommended at least ${ai}). Add a legume, whole grains, a vegetable or fruit at every meal, and a spoon of flax or chia.`,"#a6440f")); }
       lines.unshift(okP?simpleLine("✓",he?"החלבון מספיק":"Protein is sufficient","#2e7d32"):simpleLine("⚠",he?"החלבון נמוך — כדאי להוסיף קטנית, טופו או תורמוס.":"Protein is low — add legumes, tofu or lupins.","#a6440f"));
       lines.unshift(Math.abs(r-1)<=0.05?simpleLine("✓",he?"הקלוריות בטווח":"Calories in range","#2e7d32"):simpleLine("⚠",r>1?(he?`הקלוריות מעל היעד (כ-${Math.round((r-1)*100)}%)`:`Calories above target (about ${Math.round((r-1)*100)}%)`):(he?`הקלוריות מתחת ליעד (כ-${Math.round((1-r)*100)}%)`:`Calories below target (about ${Math.round((1-r)*100)}%)`),"#a6440f")); } }
     const low=MICRO_KEYS.filter(k=>k!=="vitB12"&&k!=="vitD"&&k!=="sodium"&&!(k==="iodine"&&iodineSuppOn())&&dri[k]&&(weekTotals[k]||0)<dri[k].warn*days).sort((a,b)=>(weekTotals[a]||0)/wk(a)-(weekTotals[b]||0)/wk(b));
     lines.push(...simpleWeekVerdict(low,lang,naKInRange(weekTotals,hp),flex,(capN>0&&(capT.sodium||0)>(hp.sodiumMax||2300)*capN*1.02)||naKInRange(weekTotals,hp)===false,k=>Math.round((weekTotals[k]||0)/(wk(k)||1)*100)));
     // שתייה (בקרת דיאטן): המלצה קבועה — חשובה במיוחד בתפריט עשיר בסיבים
     lines.push(<div key="water" data-water-line>{simpleLine("💧",he?"שתייה: כ-8–10 כוסות ביום, בעיקר מים — ויותר בחום ובפעילות. בתפריט עשיר בסיבים זה חשוב במיוחד.":"Drinks: about 8–10 cups a day, mostly water — more in hot weather and with activity. Especially important on a high-fiber menu.","#1E3A2B")}</div>);
-    { const fib=flex?flex.fullFiber:(weekTotals.fiber||0)/days, cap=fiberCapOf({_age:+profile.age||35},(weekTotals.kcal||0)/Math.max(1,days)||2000); if (fib!=null&&fib>cap&&fib<=cap*1.1) lines.push(simpleLine("🌾",he?`התפריט עשיר בסיבים — כ-${Math.round(fib)} גר' ביום${flex?" (בימים הצמחיים המלאים)":""}. מי שלא רגיל: להעלות בהדרגה ולשתות מספיק מים.`:`The menu is rich in fiber — about ${Math.round(fib)} g a day${flex?" (on full plant-based days)":""}. Not used to it? Increase gradually and drink enough water.`));
+    if (flex||!(target>0)) { const fib=flex?flex.fullFiber:(weekTotals.fiber||0)/days, cap=fiberCapOf({_age:+profile.age||35},(weekTotals.kcal||0)/Math.max(1,days)||2000); if (fib!=null&&fib>cap&&fib<=cap*1.1) lines.push(simpleLine("🌾",he?`התפריט עשיר בסיבים — כ-${Math.round(fib)} גר' ביום${flex?" (בימים הצמחיים המלאים)":""}. מי שלא רגיל: להעלות בהדרגה ולשתות מספיק מים.`:`The menu is rich in fiber — about ${Math.round(fib)} g a day${flex?" (on full plant-based days)":""}. Not used to it? Increase gradually and drink enough water.`));
       else if (fib!=null&&fib>cap){ const aiF=fibAI(profile,target); lines.push(simpleLine("💧",he?`הרבה סיבים — כ-${Math.round(fib)} גר' ביום${flex?" (בימים הצמחיים המלאים)":""}; ההמלצה עבורך ${aiF} גר' לפחות. מי שלא רגיל: להעלות בהדרגה ולשתות מספיק מים.`:`Plenty of fiber — about ${Math.round(fib)} g a day${flex?" (on full plant-based days)":""}; your recommendation is at least ${aiF} g. Not used to it? Increase gradually and drink enough water.`)); }
       // סיבים כיתרון (לבקשת המשתמש): על רקע סקר מב"ת מבוגרים 2014–2016 — בישראל כ-19 גר' ביום, ורק כ-17% מגיעים להמלצה
       else if (flex&&flex.fiberPerMain>0) lines.push(simpleLine("💚",he?`הארוחות הצמחיות מוסיפות כ-${Math.round(flex.fiberPerMain)} גר' סיבים בממוצע לארוחה עיקרית. בישראל (סקר מב״ת) הממוצע כ־19 גר' ביום, הרבה מתחת להמלצה (עבורך: ${fibAI(profile,target)} גר' ביום) — כל ארוחה כזו מקרבת ליעד.`:`The plant-based meals add about ${Math.round(flex.fiberPerMain)} g of fiber per main meal on average. In Israel (MABAT survey) the average is about 19 g a day, well below the recommendation (yours: ${fibAI(profile,target)} g a day) — each such meal brings you closer.`,"#2e7d32"));
-      else if (!flex){ const ai=fibAI(profile,target);
+      else if (!flex&&!(target>0)){ const ai=fibAI(profile,target); /* עם יעד — שורת הסיבים כבר למעלה, ליד הקלוריות והחלבון */
         // ההמלצה האישית ליד הצריכה (לבקשת המשתמש), ובחוסר — איך להשלים
         if (fib>=ai) lines.push(simpleLine("💚",he?`סיבים: כ-${Math.round(fib)} גר' ביום — ההמלצה עבורך ${ai} גר' לפחות. הרבה מעל הממוצע בישראל (כ־19 גר' ביום לפי סקר מב״ת; רק כ־17% מהמבוגרים מגיעים להמלצה).`:`Fiber: about ${Math.round(fib)} g a day — your recommendation is at least ${ai} g. Far above the Israeli average (about 19 g a day per the MABAT survey; only about 17% of adults meet the recommendation).`,"#2e7d32"));
         else if (fib>0) lines.push(simpleLine("🌾",he?`סיבים: כ-${Math.round(fib)} גר' ביום — ההמלצה עבורך ${ai} גר' לפחות (חסרים כ-${Math.round(ai-fib)} גר'). להשלמה: קטנית בארוחה (חצי כוס עדשים או חומוס מבושלים — כ-7 גר'), דגן מלא במקום לבן, ירק או פרי בכל ארוחה, וכף זרעי פשתן או צ׳יה (כ-3 גר').`:`Fiber: about ${Math.round(fib)} g a day — your recommendation is at least ${ai} g (about ${Math.round(ai-fib)} g short). To cover it: a legume at a meal (half a cup of cooked lentils or chickpeas — about 7 g), whole grains instead of white, a vegetable or fruit at every meal, and a spoon of flax or chia seeds (about 3 g).`,"#a6440f")); } } // סקירת דיאטן
