@@ -20883,7 +20883,7 @@ function MealCard({mealKey,ings,time,onTimeChange,onBuild,onSaved,onToggleSoak,o
               תוספת = כל פריט שאינו רכיב המנה (_omni), כולל כף הפשתן/צ'יה שמוסיף nutsSeedsDay בלי סימון _omniSide */}
           <div data-omni-dish style={{fontSize:11.5,color:"#1E3A2B",lineHeight:1.6,display:"flex",flexWrap:"wrap",columnGap:10,rowGap:1}}>{ings.filter(it=>it._omni).map((it,i)=><span key={i} style={{maxWidth:"100%"}}>• {omniLabel(it.fk,it.g,lang)}</span>)}</div>
           {ings.some(it=>!it._omni)&&<div data-omni-sides style={{borderTop:"1px solid #E2DED4",marginTop:6,paddingTop:5}}>
-            <div style={{fontSize:11,fontWeight:700,color:"#1E5631",marginBottom:4}}>➕ {lang==="he"?"להוסיף לארוחה":"Add to the meal"}</div>
+            <div style={{fontSize:11,fontWeight:700,color:"#1E5631",marginBottom:4}}>{/* לא "להוסיף" — התוספות כבר חלק מהתפריט ונספרות ביעד (לבקשת המשתמש: נראה כאילו גולשים מהמגבלה הקלורית) */}🥗 {lang==="he"?"לצד המנה · כלול בקלוריות של היום":"On the side · already counted in today's calories"}</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:5}}>{ings.filter(it=>!it._omni).map((it,i)=><span key={i} data-omni-side style={{fontSize:11.5,color:"#1E3A2B",fontWeight:600,background:"#EEF6EC",border:"1px solid #9cc79f",borderRadius:12,padding:"2px 9px",maxWidth:"100%",lineHeight:1.5}}>{omniLabel(it.fk,it.g,lang)}</span>)}</div>
           </div>}
           {omni&&<div style={{display:"flex",gap:6,marginTop:6}}>
