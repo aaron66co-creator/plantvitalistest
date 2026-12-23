@@ -17943,6 +17943,20 @@ function MedMore({he,full}){ const[o,setO]=useState(false);
 // 💾 שמירת נתונים במכשיר (לבקשת המשתמש: בדסקטופ הסיסמה, ההצהרה והפרופיל נשכחו בכל כניסה). הנתונים נשמרים באחסון הדפדפן
 // של כל מכשיר בנפרד; דפדפן שמוגדר למחוק נתוני אתרים בסגירה (נפוץ במחשבי עבודה) מוחק אותם. כאן: מצב השמירה, "נשמר מאז",
 // והעברת הגדרות בקוד (גיבוי/שחזור) — למשל מהטלפון לדסקטופ
+// 💾 גיבוי מלא לקובץ (לבקשת המשתמש): כל הנתונים שבמכשיר — פרופיל, יומן, משקל, בדיקות, תפריט ומתכונים — בלי מפתחות
+// הכניסה והאבטחה. לא בגרסת המחקר (שם — רק הייצוא המוצפן לצוות). הקובץ לא מוצפן ונשאר אצל המשתמש/ת
+const BACKUP_SKIP=new Set(["wfpb_session_active","wfpb_unlocked_v1","wfpb_pw_ok_device","wfpb_profile_session","pv_demo_access_s","pv_demo_access_last","pv_rx_staff_key","wfpb_probe","wfpb_backup_snooze"]);
+const backupKeyOk=k=>/^(wfpb|pv)_/.test(k)&&!BACKUP_SKIP.has(k);
+function fullBackupObj(){ const data={}; try{ for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if (k&&backupKeyOk(k)) data[k]=localStorage.getItem(k); } }catch{} return {app:"PlantVitalis",variant:VARIANT,v:1,at:new Date().toISOString(),data}; }
+async function saveFullBackup(){ const name=`plantvitalis-backup-${todayKey()}.json`; const blob=new Blob([JSON.stringify(fullBackupObj())],{type:"application/json"});
+  let how="downloaded"; try{ const file=new File([blob],name,{type:"application/json"}); if (navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name}); how="shared"; } else throw 0; }
+  catch(e){ if (e&&e.name==="AbortError") return null; const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),3000); }
+  save("wfpb_last_backup",Date.now()); return how; }
+function restoreFullBackup(text){ let o; try{ o=JSON.parse(text); }catch{ return 0; } if (!o||o.app!=="PlantVitalis"||!o.data||typeof o.data!=="object") return 0;
+  const ks=Object.keys(o.data).filter(backupKeyOk); if (!ks.length) return 0;
+  try{ Object.keys(localStorage).filter(backupKeyOk).forEach(k=>localStorage.removeItem(k)); ks.forEach(k=>localStorage.setItem(k,String(o.data[k]))); }catch{ return 0; } return ks.length; }
+function backupDueNow(){ if (IS_RESEARCH) return false; const ai=load("wfpb_actual_intake",{})||{}, wl=load("wfpb_weight_log",{})||{}; if (!Object.keys(ai).length&&!Object.keys(wl).length) return false;
+  const sn=load("wfpb_backup_snooze","")||""; if (sn&&todayKey()<sn) return false; const last=+load("wfpb_last_backup",0)||+load("wfpb_since",0)||0; return !last||Date.now()-last>=14*864e5; }
 function StorageHealthRow({lang,row,lbl,exportCode,importCode}){ const he=lang==="he";
   const[info,setInfo]=useState(null); const[code,setCode]=useState(""); const[msg,setMsg]=useState(""); const[impOpen,setImpOpen]=useState(false);
   useEffect(()=>{ let ok=false; try{ localStorage.setItem("wfpb_probe","1"); ok=localStorage.getItem("wfpb_probe")==="1"; localStorage.removeItem("wfpb_probe"); }catch{}
@@ -17965,6 +17979,14 @@ function StorageHealthRow({lang,row,lbl,exportCode,importCode}){ const he=lang==
     <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:7}}>
       <button data-export onClick={copy} style={btn}>📤 {he?"העתק קוד הגדרות":"Copy settings code"}</button>
       <button data-import-open onClick={()=>{ setImpOpen(o=>!o); setMsg(""); }} style={btn}>📥 {he?"שחזור מקוד":"Restore from code"}</button></div>
+    {!IS_RESEARCH&&<div data-full-backup style={{marginTop:9,paddingTop:8,borderTop:"1px solid #E2DED4"}}>
+      <div style={{fontSize:11.5,color:"#4A5A50",lineHeight:1.45,marginBottom:6}}>{he?"גיבוי מלא — כל המידע: פרופיל, יומן, משקל, בדיקות, תפריט ומתכונים. שמרו את הקובץ במקום בטוח (למשל בדרייב או במייל לעצמכם); הוא לא מוצפן.":"Full backup — everything: profile, log, weight, labs, menu and recipes. Keep the file somewhere safe (e.g. your drive or an email to yourself); it isn't encrypted."}{(()=>{ const t=+load("wfpb_last_backup",0); return t?<span style={{color:"#6B7C72"}}>{he?` גיבוי אחרון: ${fmtD(t)}.`:` Last backup: ${fmtD(t)}.`}</span>:null; })()}</div>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+        <button data-backup-save onClick={async()=>{ const r=await saveFullBackup(); if (r) setMsg(he?"✓ הגיבוי נשמר.":"✓ Backup saved."); }} style={{...btn,background:"#2e7d32",color:"#FFFFFF",border:"none"}}>💾 {he?"שמור גיבוי מלא לקובץ":"Save a full backup file"}</button>
+        <label style={{...btn,display:"inline-block"}}>📂 {he?"שחזור מגיבוי":"Restore from backup"}<input data-backup-file type="file" accept=".json,application/json" style={{display:"none"}} onChange={e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if (!f) return;
+          if (!window.confirm(he?"השחזור יחליף את כל הנתונים במכשיר הזה בנתונים מהקובץ. להמשיך?":"Restoring replaces all data on this device with the file's data. Continue?")) return;
+          f.text().then(t=>{ const n=restoreFullBackup(t); if (n) { setMsg(he?"✓ הנתונים שוחזרו — טוען מחדש…":"✓ Data restored — reloading…"); setTimeout(()=>window.location.reload(),700); } else setMsg(he?"⚠ הקובץ לא תקין או שאינו גיבוי של PlantVitalis":"⚠ Invalid file, or not a PlantVitalis backup"); }); }}/></label>
+      </div></div>}
     {code&&<textarea readOnly value={code} onFocus={e=>e.target.select()} style={{width:"100%",marginTop:6,fontSize:11,minHeight:52,boxSizing:"border-box",direction:"ltr"}}/>}
     {impOpen&&<div style={{marginTop:6}}><textarea data-import-box placeholder={he?"הדביקו כאן את הקוד מהמכשיר השני":"Paste the code from the other device here"} onChange={e=>setCode(e.target.value)} style={{width:"100%",fontSize:11,minHeight:52,boxSizing:"border-box",direction:"ltr"}}/>
       <button data-import onClick={()=>{ const r=importCode(code); setMsg(r?(he?"✓ ההגדרות שוחזרו (פרופיל, מצבים רפואיים, אוכל/ת הכל, החרגות ושפה).":"✓ Settings restored (profile, medical conditions, I eat everything, exclusions and language)."):(he?"⚠ הקוד לא תקין":"⚠ Invalid code")); if(r) setImpOpen(false); }} style={{...btn,marginTop:5,background:"#2e7d32",color:"#FFFFFF",border:"none"}}>✓ {he?"שחזר":"Restore"}</button></div>}
@@ -17972,12 +17994,14 @@ function StorageHealthRow({lang,row,lbl,exportCode,importCode}){ const he=lang==
     <div style={{fontSize:11,color:"#6B7C72",marginTop:4}}>{he?"הקוד כולל פרופיל, מצבים רפואיים, אוכל/ת הכל, רגישויות, מזונות מוחרגים ושפה — בלי תפריט, יומן או סיסמה.":"The code includes profile, medical conditions, I eat everything, sensitivities, excluded foods and language — no menu, log or password."}</div></>}
   </div>); }
 // 🔠 טקסט גדול (לבקשת המשתמש): הגדלה של כל המסך פי 1.15 — נשמר במכשיר (גם בלי "לזכור את הפרטים שלי")
-function applyLargeText(on){ try{ document.documentElement.style.zoom=on?"1.15":""; }catch(e){} }
+// גודל טקסט (לבקשת המשתמש — שלוש רמות): ערך ישן true = "גדול"
+const textScaleOf=v=>v===true?1.15:(+v===1.15||+v===1.3)?+v:1;
+function applyLargeText(v){ try{ const z=textScaleOf(v); document.documentElement.style.zoom=z>1?String(z):""; }catch(e){} }
 function MySettingsModal({neverList,onToggleNever,lang,onClose,profile,setProfile,tdee,target,onInfo,section,detailView,toggleDetail,toggleLang,rememberProfile,setRememberProfile,onBudget,showBudget,exportCode,importCode}){ const he=lang==="he";
   const row={background:"#FFFFFF",border:"1px solid #E2DED4",borderRadius:12,padding:"10px 12px",marginBottom:8};
   const lbl={fontSize:13,fontWeight:800,color:"#1E3A2B",marginBottom:6};
   const seg=(opts,cur,on)=>(<div style={{display:"flex",gap:6}}>{opts.map(([k,l])=>(<button key={k} onClick={()=>on(k)} style={{flex:1,padding:"8px 4px",borderRadius:10,border:cur===k?"2px solid #2e7d32":"1px solid #D9D3C5",background:cur===k?"#E8F5E9":"#FFFFFF",color:"#1E3A2B",fontSize:12.5,fontWeight:cur===k?800:500,cursor:"pointer"}}>{cur===k?"✓ ":""}{l}</button>))}</div>);
-  const st=profile.mealStyle||"full"; const[workSwitched,setWorkSwitched]=useState(false);
+  const st=profile.mealStyle||"full"; const[workSwitched,setWorkSwitched]=useState(false); const[textScale,setTextScale]=useState(()=>textScaleOf(load("wfpb_large_text",false)));
   return (<div style={{position:"fixed",inset:0,zIndex:295,background:"#000c",display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={onClose}>
     <div onClick={e=>e.stopPropagation()} style={{background:"#FBF8F3",borderRadius:"22px 22px 0 0",width:"100%",maxWidth:520,maxHeight:"88vh",overflowY:"auto",padding:"14px 16px 22px",direction:he?"rtl":"ltr"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
@@ -17985,6 +18009,8 @@ function MySettingsModal({neverList,onToggleNever,lang,onClose,profile,setProfil
         <button onClick={onClose} aria-label={he?"סגור":"Close"} style={{background:"#F5F2EB",border:"none",borderRadius:8,color:"#6B7C72",width:28,height:28,cursor:"pointer"}}>✕</button>
       </div>
       {/* פרופיל והגדרות בחלון אחד (לבקשת המשתמש) — כל הגדרה מופיעה פעם אחת: עליי, מה אני אוכל/ת, רגישויות ובריאות — מכרטיס הפרופיל; התפריט, תצוגה ושפה, כלים ושמירה — מתקפלים */}
+      <div style={row} data-text-size><div style={lbl}>🔠 {he?"גודל טקסט":"Text size"}</div>
+        {seg([["1",he?"רגיל":"Normal"],["1.15",he?"גדול":"Large"],["1.3",he?"גדול מאוד":"Extra large"]],String(textScale),k=>{ const v=+k; setTextScale(v); save("wfpb_large_text",v); applyLargeText(v); })}</div>
       <Profile sheet profile={profile} setProfile={setProfile} tdee={tdee} target={target} lang={lang} onInfo={onInfo||(()=>{})} rememberProfile={rememberProfile} setRememberProfile={setRememberProfile}/>
       <details data-sec="menu" open={section==="menu"} style={{marginTop:10}}><summary style={{fontSize:14,fontWeight:800,color:"#1E3A2B",cursor:"pointer",padding:"6px 2px",listStyle:"revert"}}>{he?"🗓 התפריט שלי":"🗓 My menu"}</summary>
       <div style={row}><div style={lbl}>🍽 {he?"הארוחות שמוצעות לי":"The meals suggested to me"}</div>
@@ -18044,7 +18070,6 @@ function MySettingsModal({neverList,onToggleNever,lang,onClose,profile,setProfil
         <div style={{fontSize:11.5,color:"#4A5A50",marginTop:4,lineHeight:1.45}}>{he?"לא צריך לרשום ביומן כל ארוחה. מה שלא רשמתם — נחשב כאילו נאכל בדיוק לפי התפריט. רושמים רק כשאכלתם משהו אחר או דילגתם על ארוחה. בלי הסימון — נספר רק מה שנרשם ביומן.":"No need to log every meal. Anything you don't log counts as eaten exactly by the menu. Log only when you ate something else or skipped a meal. Unchecked — only what you log is counted."}</div>
         <details style={{marginTop:4}}><summary style={{cursor:"pointer",fontSize:11.5,color:"#2277a8",fontWeight:700}}>{he?"ⓘ מה זה?":"ⓘ What is it?"}</summary>
           <div style={{fontSize:11.5,color:"#4A5A50",lineHeight:1.45,marginTop:3}}>{he?"דוגמה: בתפריט היה סלט עדשים בצהריים, ואכלתם פיצה — רושמים ביומן פיצה. את שאר הארוחות לא צריך לרשום. היום נכנס למעקב השבועי למחרת. במעקב ובדוח לדיאטנית ימים שלא נרשם בהם דבר מסומנים \"לפי התפריט\", כי ייתכן שאכלתם אחרת.":"Example: the menu had a lentil salad for lunch and you ate pizza — log the pizza. The other meals need no logging. The day enters weekly tracking the next day. In tracking and the dietitian report, days with nothing logged are marked \"from the menu\", since you may have eaten differently."}</div></details></div>
-      <div style={{...row,marginTop:6}}><label style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer",...lbl,marginBottom:0}}><input data-large-text type="checkbox" defaultChecked={!!load("wfpb_large_text",false)} onChange={e=>{ save("wfpb_large_text",e.target.checked); applyLargeText(e.target.checked); }} style={{width:18,height:18,accentColor:"#2e7d32"}}/>🔠 {he?"טקסט גדול":"Large text"}</label></div>
       </details>
       {IS_RESEARCH&&<RxSettingsSection profile={profile} setProfile={setProfile} lang={lang} row={row} lbl={lbl} target={target}/>}
       <details data-sec="tools" open={section==="tools"} style={{marginTop:10}}><summary style={{fontSize:14,fontWeight:800,color:"#1E3A2B",cursor:"pointer",padding:"6px 2px",listStyle:"revert"}}>{he?"🧰 כלים ושמירה":"🧰 Tools & saving"}</summary>
@@ -21787,6 +21812,8 @@ function consolidateMealSalads(plan){
 // המתוכנן של יום שעבר "מוקפא" (שינוי תפריט מאוחר לא משנה את ההיסטוריה); הבפועל מתעדכן רק כשהיומן של אותו יום משתנה.
 // ההיסטוריה נשמרת ללא הגבלה, במכשיר בלבד
 const TRACK_HISTORY_STORAGE="wfpb_track_history";
+// פירוט מזונות מקוצר ליום בהיסטוריה (לבקשת המשתמש: "מה נאכל" גם בדוח של שבוע קודם): {mk:[[fk,g],…]}
+const trackItemsOf=day=>Object.fromEntries(MEAL_KEYS.map(mk=>[mk,((day&&day[mk])||[]).filter(x=>x&&x.fk&&x.g>0).map(x=>[x.fk,Math.round(x.g)])]).filter(([,a])=>a.length));
 const FREE_MEAL_SHARE={breakfast:0.3,snack:0.07,lunch:0.35,dinner:0.28}; // החלק היחסי המשוער של כל ארוחה ביום
 const TRACK_MACRO_KEYS=["kcal","protein","carbs","fat","fiber","satFat","leucine","lysine"];
 const TRACK_KEYS=[...TRACK_MACRO_KEYS,"omega3","omega6",...MICRO_KEYS];
@@ -22294,7 +22321,7 @@ function SupplementPanel({lang,log,setLog,vegan,simple,omni}){
         <button onClick={()=>toggleDay(x.k)} style={{width:28,height:28,borderRadius:8,border:done?"none":"2px solid #B8B0A0",background:done?"#2e7d32":"#FFFFFF",color:"white",fontWeight:800,cursor:"pointer"}}>{done?"✓":""}</button>
         <span style={{flex:1,fontSize:13.5,color:"#1E3A2B",fontWeight:600}}>{he?x.he:x.en}{x.def&&<span style={{fontSize:11,color:"#2e7d32",fontWeight:700}}> {he?"· מומלץ":"· recommended"}</span>}
           {!simple&&<input value={L.doses?.[x.k]||""} onChange={e=>setDose(x.k,e.target.value)} placeholder={he?"מינון לפי הנחיית דיאטנית/רופא":"Dose per dietitian/doctor"} style={{display:"block",marginTop:3,width:"100%",maxWidth:220,padding:"3px 7px",borderRadius:7,border:"1px solid #E2DED4",fontSize:12,fontWeight:400,background:"#FBF8F3"}}/>}</span>
-        <span style={{fontSize:12,fontWeight:700,color:cnt>=6?"#2e7d32":cnt>=4?"#b8722e":"#c62828"}}>{he?`${cnt}/7 ימים`:`${cnt}/7 days`}</span>
+        <span style={{fontSize:12,fontWeight:700,color:cnt>=6?"#2e7d32":cnt>=4?"#b8722e":"#c62828"}}>{cnt>=6?"✓ ":cnt>=4?"":"⚠ "}{he?`${cnt}/7 ימים`:`${cnt}/7 days`}</span>
       </div>); })}
     {!simple&&suppMore&&<div style={{fontSize:12.5,color:"#1E3A2B",lineHeight:1.5,marginTop:8}}>{he?"🌊 אומגה 3 צמחית (DHA/EPA) — לשקול עם הדיאטנית, בעיקר כשצריכת ALA נמוכה, במחלת לב או בגיל מבוגר. אפשר להוסיף למעקב:":"🌊 Plant omega-3 (DHA/EPA) — consider with your dietitian, especially with low ALA intake, heart disease or older age. You can add it to tracking:"}</div>}
     {!simple&&(suppMore||SUPP_ITEMS.some(x=>!x.req&&suppOn(L,x)))&&<div style={{display:"flex",flexWrap:"wrap",gap:6,marginTop:8}}>{SUPP_ITEMS.filter(x=>!x.req&&(suppMore||suppOn(L,x))).map(x=>(
@@ -22399,7 +22426,10 @@ function buildPractitionerReportHTML({lang,profile,dri,hp,target,hist,weekStart,
   const weightHtml=wPts.length?`<div class="chips">${wPts.map(([d,v])=>`<span>${esc(dispDate(d))}: <b>${v}</b> ${he?"ק\"ג":"kg"}</span>`).join("")}</div>${tr.ready?`<p>${he?"מגמה (6 שבועות אחרונים):":"Trend (last 6 weeks):"} <b>${tr.slopeWeek>0?"+":""}${fmtN(tr.slopeWeek,2)} ${he?"ק\"ג לשבוע":"kg/week"}</b></p>`:`<p class="muted">${he?"אין עדיין מספיק שקילות לחישוב מגמה (נדרשות 3 לפחות על פני 3 שבועות).":"Not enough weigh-ins for a trend yet (at least 3 over 3 weeks)."}</p>`}${profile.kcalAdj?`<p>${he?"תיקון יעד קלורי לפי מגמת המשקל:":"Calorie target adjusted by weight trend:"} <b>${profile.kcalAdj>0?"+":""}${profile.kcalAdj} ${he?"קק\"ל":"kcal"}</b></p>`:""}`:`<p class="muted">${he?"לא נרשמו שקילות בתקופה.":"No weigh-ins recorded in this period."}</p>`;
   // מזונות שנאכלו — לשבוע הנוכחי בלבד (לשבועות קודמים, ארוחות שסומנו "כמתוכנן" מפנות לתפריט שכבר השתנה)
   let foodsHtml="";
-  if (isCur && itemsOf) foodsHtml=sum.docs.map(dk=>{ const day=itemsOf(dk)||{};
+  const histItems=dk=>{ const it=hist?.[dk]?.it; return it?Object.fromEntries(Object.entries(it).map(([mk,a])=>[mk,a.map(([fk,g])=>({fk,g}))])):null; };
+  const anyHist=sum.docs.some(dk=>hist?.[dk]?.it);
+  if ((isCur && itemsOf) || anyHist) foodsHtml=sum.docs.map(dk=>{ const day=(isCur&&itemsOf?itemsOf(dk):histItems(dk))||{};
+    if (!isCur&&!hist?.[dk]?.it) return `<div class="day"><h4>${esc(dayName(dk))} ${esc(dispDate(dk))}</h4><p class="muted">${he?"פירוט המזונות נשמר מ-23.12.2026.":"Food details are saved from 23 Dec 2026."}</p></div>`;
     const meals=MEAL_DISPLAY.map(mk=>{ const its=(day[mk]||[]).filter(x=>x&&x.fk); if(!its.length) return ""; return `<div class="meal"><b>${esc(T[lang][mk])}:</b> ${its.map(x=>`${esc(foodName(x.fk,lang))} ${Math.round(x.g)}${he?"ג'":"g"}`).join(" · ")}</div>`; }).join("");
     return `<div class="day"><h4>${esc(dayName(dk))} ${esc(dispDate(dk))}</h4>${meals}</div>`; }).join("");
   const summaryLines=[];
@@ -22415,7 +22445,7 @@ function buildPractitionerReportHTML({lang,profile,dri,hp,target,hist,weekStart,
   const title=he?"דוח תזונה שבועי":"Weekly Nutrition Report";
   const range=`${dispDate(sum.dates[0])} – ${dispDate(sum.dates[6])}`;
   const css=`*{box-sizing:border-box}body{font-family:Arial,"Segoe UI",sans-serif;color:#1E3A2B;margin:0;padding:18px;font-size:12.5px;line-height:1.45;background:#fff}h1{font-size:20px;margin:0 0 2px}h2{font-size:14.5px;margin:18px 0 6px;padding-bottom:3px;border-bottom:2px solid #2e7d32}h4{margin:8px 0 3px;font-size:12.5px}p{margin:4px 0}.sub{color:#4A5A52;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 14px}table{width:100%;border-collapse:collapse;margin-top:4px}th,td{border:1px solid #D9D3C5;padding:4px 6px;text-align:start;vertical-align:top}th{background:#EEF3EE;font-size:11.5px}td.num,th.num{text-align:center}.ok{color:#256428;font-weight:700}.warn{color:#9a5b00;font-weight:700}.bad{color:#b3261e;font-weight:700}.muted{color:#6B7C72}.box{background:#F5F8F4;border:1px solid #CFDCCF;border-radius:8px;padding:8px 10px}.chips span{display:inline-block;margin:2px 8px 2px 0}.meal{margin:1px 0 1px 0}.day{break-inside:avoid;margin-bottom:6px}.foot{margin-top:18px;font-size:10.5px;color:#4A5A52;border-top:1px solid #D9D3C5;padding-top:6px}@media print{body{padding:0}h2{break-after:avoid}tr{break-inside:avoid}@page{margin:12mm}}`;
-  const microTable=microRows.map(r=>`<tr><td>${esc(r.label)} <span class="muted">(${esc(r.unit)})</span></td><td class="num">${r.suppDep&&!r.a?"—":f1(r.a)}</td><td class="num">${f1(r.t)}</td><td class="num ${r.cls}">${r.suppDep?"—":r.pct+"%"}</td><td>${esc(r.note)}</td></tr>`).join("");
+  const microTable=microRows.map(r=>`<tr><td>${esc(r.label)} <span class="muted">(${esc(r.unit)})</span></td><td class="num">${r.suppDep&&!r.a?"—":f1(r.a)}</td><td class="num">${f1(r.t)}</td><td class="num ${r.cls}">${r.suppDep?"—":`${r.cls==="ok"?"✓":r.cls==="warn"?"~":"⚠"} ${r.pct}%`}</td><td>${esc(r.note)}</td></tr>`).join("");
   return `<!doctype html><html lang="${he?"he":"en"}" dir="${he?"rtl":"ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} ${esc(range)}</title><style>${css}</style></head><body>
 <h1>🌿 PlantVitalis — ${esc(title)}</h1>
 <div class="sub">${he?"שבוע":"Week"} ${esc(range)} · ${he?"הופק":"Generated"} ${esc(dispDate(todayKey()))} · ${he?`תועדו ${n} מתוך ${isCur?sum.elapsed:7} ימים`:`${n} of ${isCur?sum.elapsed:7} days logged`}</div>
@@ -22428,6 +22458,7 @@ ${!n?`<p class="box">${he?"לא תועדו ימים בשבוע הזה — אין
 <p class="muted">${he?"אחוזים = מהקלוריות. הפחמימות ללא סיבים (כמו בסימון התזונתי בישראל); הסיבים נספרים בנפרד, כ-2 קק\"ל לגרם.":"Percentages = of calories. Carbs exclude fiber (as on Israeli nutrition labels); fiber is counted separately at about 2 kcal/g."}</p>
 <h2>${he?"ויטמינים ומינרלים — ממוצע יומי בפועל מול היעד":"Vitamins & minerals — actual daily average vs target"}</h2>
 <table><thead><tr><th>${he?"רכיב":"Nutrient"}</th><th class="num">${he?"בפועל":"Actual"}</th><th class="num">${he?"יעד":"Target"}</th><th class="num">%</th><th>${he?"הערה":"Note"}</th></tr></thead><tbody>${microTable}</tbody></table>
+<p class="muted">${he?"✓ = 98% מהיעד ומעלה · ~ = 70%–97% · ⚠ = מתחת ל-70%, או מעל הגבול העליון או התקרה":"✓ = 98% of target or more · ~ = 70%–97% · ⚠ = below 70%, or above the upper limit or ceiling"}</p>
 ${omHtml}<h2>${he?"פירוט יומי":"Daily breakdown"}</h2>
 <table><thead><tr><th>${he?"יום":"Day"}</th><th class="num">${he?"קק\"ל מתוכנן":"kcal planned"}</th><th class="num">${he?"קק\"ל בפועל":"kcal actual"}</th><th class="num">${he?"מהיעד":"of target"}</th><th class="num">${he?"חלבון (גר')":"Protein (g)"}</th><th class="num">${he?"סיבים (גר')":"Fiber (g)"}</th><th class="num">${he?"שומן %":"Fat %"}</th></tr></thead><tbody>${dayRows}</tbody></table>`}
 <h2>${he?"בדיקות מעבדה":"Lab results"}</h2>
@@ -22435,7 +22466,7 @@ ${labsHtml}
 <h2>${he?"תוספים":"Supplements"}</h2>
 ${supp?`<table><thead><tr><th>${he?"תוסף":"Supplement"}</th><th>${he?"מינון":"Dose"}</th><th class="num">${he?"ימים":"Days"}</th><th>${he?"לפי יום":"By day"}</th></tr></thead><tbody>${supp}</tbody></table>`:`<p class="muted">—</p>`}
 <h2>${he?"משקל":"Weight"}</h2>${weightHtml}${(()=>{ const rl=rapidLossOf(profile,weightLog||{}); return rl?`<p class="warn">${he?`ירידה מהירה מהמומלץ: כ־${fmtN(rl.kgWeek,1)} ק"ג לשבוע (${fmtN(rl.pct,1)}% ממשקל הגוף; סף ${rl.thr}%) — סיכון לאיבוד מסה רזה.`:`Faster than recommended loss: about ${fmtN(rl.kgWeek,1)} kg/week (${fmtN(rl.pct,1)}% of body weight; threshold ${rl.thr}%) — risk of lean-mass loss.`}</p>`:""; })()}
-${n?(isCur?(foodsHtml?`<h2>${he?"מה נאכל בפועל":"What was actually eaten"}</h2>${foodsHtml}`:""):`<h2>${he?"מה נאכל בפועל":"What was actually eaten"}</h2><p class="muted">${he?"פירוט המזונות זמין בדוח של השבוע הנוכחי בלבד.":"The food list is available in the current week's report only."}</p>`):""}
+${n?(foodsHtml?`<h2>${he?"מה נאכל בפועל":"What was actually eaten"}</h2>${foodsHtml}`:!isCur?`<h2>${he?"מה נאכל בפועל":"What was actually eaten"}</h2><p class="muted">${he?"פירוט המזונות נשמר מ-23.12.2026 — לשבוע הזה אין פירוט.":"Food details are saved from 23 Dec 2026 — none for this week."}</p>`:""):""}
 <h2>${he?"שיטות ומקורות":"Methods and sources"}</h2><div class="box">${(he?[
  "יעד קלורי: נוסחת Mifflin-St Jeor כפול מקדם הפעילות; עלייה — כ-6.25% מעל לתחזוקה; ירידה — 6%/10%/18% לפי BMI (מתחת ל-25 / 25–30 / 30+; מגיל 65 — 6%); מכויל לפי מגמת השקילות.",
  "יעדי ויטמינים ומינרלים: ערכי DRI של NASEM (RDA או AI) לפי גיל ומין; סף EAR רשמי לסיכון לחוסר; ברזל ×1.8 ואבץ ×1.5 לתזונה צמחית (IOM). לרכיבים עם AI בלבד (כולין, ויטמין K, אשלגן, B5, מנגן) — סף מינימלי פנימי, ומעליו נחשב תקין. העמידה נמדדת בממוצע שבועי.",
@@ -22677,7 +22708,7 @@ function WeeklyTrackingPanel({hist,today,lang,dri,profile,alerts,restInfo,onUpda
           {weeks.map(w=>{ const s=trackWeekSummary(hist||{},w,today); const sc=scoreOf(s); const kc=(s.P.kcal||0)>0?Math.round(s.A.kcal/s.P.kcal*100):null;
             return (<button key={w} onClick={()=>{setWk(w);setOpenK(null);}} style={{width:"100%",display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 6px",border:"none",borderTop:"1px solid #EFEBE3",background:w===wk?"#EEF4EC":"transparent",cursor:"pointer",fontSize:12.5,color:"#1E3A2B"}}>
               <span style={{fontWeight:700}}>{he?`${shortDate(s.dates[0])} עד ${shortDate(s.dates[6])}`:`${shortDate(s.dates[0])}–${shortDate(s.dates[6])}`}</span>
-              <span>{he?`${s.docs.length} ימים`:`${s.docs.length} days`}{kc!=null?` · ${he?"קלוריות":"kcal"} ${kc}%`:""}{sc!=null?<b style={{color:sc>=80?"#256428":sc>=50?"#9a5b00":"#b3261e"}}> · {sc}</b>:null}</span>
+              <span>{he?`${s.docs.length} ימים`:`${s.docs.length} days`}{kc!=null?` · ${he?"קלוריות":"kcal"} ${kc}%`:""}{sc!=null?<b style={{color:sc>=80?"#256428":sc>=50?"#9a5b00":"#b3261e"}}> · {sc>=80?"✓ ":sc>=50?"":"⚠ "}{sc}</b>:null}</span>
             </button>); })}
         </div>)}
     </div>
@@ -26090,12 +26121,12 @@ function AppInner(){
         if (!isDayDocumented(actualIntake,dk)) {
           // "ימים שלא תיעדתי — לחשב לפי התפריט" (לבקשת המשתמש): יום שעבר, יש לו תפריט ולא תועד — נרשם כמתוכנן, ומסומן
           const pd=planSnap[dk]?.items||{}; const has=MEAL_KEYS.some(mk=>(pd[mk]||[]).length);
-          if (assumePlannedOf(profile)&&!planHidden&&dk<trackToday&&has) { const t=trackTotalsOf(MEAL_KEYS.flatMap(mk=>pd[mk]||[])); const c=Math.round(dayCost(pd,priceOverrides)*100)/100; const om=omniDayRec(MEAL_KEYS.map(mk=>pd[mk]||[])); const nr={p:t,cp:c,a:t,ca:c,sig:"assumed",as:1,...(om?{om}:{})};
+          if (assumePlannedOf(profile)&&!planHidden&&dk<trackToday&&has) { const t=trackTotalsOf(MEAL_KEYS.flatMap(mk=>pd[mk]||[])); const c=Math.round(dayCost(pd,priceOverrides)*100)/100; const om=omniDayRec(MEAL_KEYS.map(mk=>pd[mk]||[])); const nr={p:t,cp:c,a:t,ca:c,sig:"assumed",as:1,it:trackItemsOf(pd),...(om?{om}:{})};
             if (JSON.stringify(nr)!==JSON.stringify(next[dk])) { next[dk]=nr; changed=true; } return; }
           if (next[dk]) { delete next[dk]; changed=true; } return; }
         const rec=next[dk]; const sig=JSON.stringify(actualIntake[dk]); const past=dk<trackToday;
         const keepP=!!(rec&&rec.p&&past&&rec.sig===sig), keepA=!!(rec&&rec.a&&rec.sig===sig&&past);
-        if (keepP&&keepA) return;
+        if (keepP&&keepA&&rec.it) return; /* רשומה ישנה בלי פירוט מזונות — משלימים את it */
         const freeMks=MEAL_KEYS.filter(mk=>actualIntake[dk]?.[mk]?.status==="free"||ownAuto(dk,mk)); /* אוכל/ת הכל — "ארוחה משלי" שלא תועדה נספרת כחופשית */
         const planDay0=meals[`d${weekdayOfDateKey(dk)}`]||{};
         const planDay=freeMks.length?Object.fromEntries(Object.entries(planDay0).filter(([mk])=>!freeMks.includes(mk))):planDay0;
@@ -26103,7 +26134,8 @@ function AppInner(){
         const fs=Math.round(freeMks.reduce((a,mk)=>a+(FREE_MEAL_SHARE[mk]||0),0)*100)/100;
         const nr={p:keepP?rec.p:trackTotalsOf(MEAL_KEYS.flatMap(mk=>planDay[mk]||[])), cp:keepP?(rec.cp||0):Math.round(dayCost(planDay,priceOverrides)*100)/100,
           a:keepA?rec.a:trackTotalsOf(MEAL_KEYS.flatMap(mk=>actDay[mk])), ca:keepA?(rec.ca||0):Math.round(dayCost(actDay,priceOverrides)*100)/100, sig, ...(fs?{fs}:{})};
-        const om=keepA?rec.om:omniDayRec(MEAL_KEYS.filter(mk=>!freeMks.includes(mk)).map(mk=>actDay[mk])); if (om) nr.om=om; /* אוכל/ת הכל — פיצול צמחי / מן החי בפועל */
+        const om=keepA?rec.om:omniDayRec(MEAL_KEYS.filter(mk=>!freeMks.includes(mk)).map(mk=>actDay[mk])); if (om) nr.om=om;
+        nr.it=trackItemsOf(Object.fromEntries(MEAL_KEYS.filter(mk=>!freeMks.includes(mk)).map(mk=>[mk,actDay[mk]]))); /* פירוט המזונות — לדוח למטפל גם לשבועות קודמים */ /* אוכל/ת הכל — פיצול צמחי / מן החי בפועל */
         if (JSON.stringify(nr)!==JSON.stringify(rec)) { next[dk]=nr; changed=true; }
       });
       if (!changed) return prev;
@@ -26302,10 +26334,11 @@ function AppInner(){
   const savedWeekAge=savedWeek?Math.round((new Date(todayKey()+"T00:00:00")-new Date(savedWeek.ts+"T00:00:00"))/86400000):99;
   // ⚖️ בדיקה שבועית בירידה במשקל: עבר שבוע מהשקילה האחרונה — תזכורת קטנה (✕ דוחה ל-3 ימים)
   const [weighSnooze,setWeighSnooze]=useState(()=>load("wfpb_weigh_snooze","")||"");
+  const [backupDue,setBackupDue]=useState(()=>backupDueNow()); // 💾 תזכורת גיבוי — פעם בשבועיים, כשיש יומן או שקילות
   const lastWeigh=Object.keys(weightLog||{}).filter(k=>+weightLog[k]>0).sort().pop()||null;
   const daysSinceWeigh=lastWeigh?Math.round((new Date(todayKey()+"T00:00:00")-new Date(lastWeigh+"T00:00:00"))/86400000):null;
   const weighDue=effectiveGoal(profile)==="lose"&&(daysSinceWeigh==null||daysSinceWeigh>=7)&&!(weighSnooze&&weighSnooze>=todayKey());
-  useEffect(()=>{ applyLargeText(!!load("wfpb_large_text",false)); },[]); // 🔠 טקסט גדול — מהכניסה
+  useEffect(()=>{ applyLargeText(load("wfpb_large_text",false)); },[]); // 🔠 טקסט גדול — מהכניסה
   function toggleSoaked(mk,idx){
     setMeals(prev=>{
       const cur=prev[dayKey]?.[mk]||[];
@@ -27290,6 +27323,10 @@ function AppInner(){
           <span style={{flex:1}}>{lang==="he"?(lastWeigh?"⚖️ עבר שבוע מהשקילה האחרונה — רוצים להישקל? ככה רואים התקדמות, והיעד מתכייל.":"⚖️ שקילה פעם בשבוע — ככה רואים התקדמות, והיעד מתכייל."):(lastWeigh?"⚖️ A week since your last weigh-in — weigh yourself? You'll see progress and the target calibrates.":"⚖️ Weigh yourself once a week — you'll see progress and the target calibrates.")}</span>
           <button data-weigh-go onClick={()=>{ setTab("log"); setLogSub("body"); }} style={{padding:"6px 10px",borderRadius:9,border:"none",background:"#8C6D53",color:"#FFFFFF",fontSize:12.5,fontWeight:800,cursor:"pointer",whiteSpace:"nowrap"}}>{lang==="he"?"להישקל":"Weigh in"}</button>
           <button aria-label={lang==="he"?"אחר כך":"Later"} onClick={()=>{ const d=new Date(); d.setDate(d.getDate()+3); const k=todayKeyFromDate(d); save("wfpb_weigh_snooze",k); setWeighSnooze(k); }} style={{background:"none",border:"none",color:"#6B7C72",fontSize:15,cursor:"pointer",padding:0}}>✕</button></div>}
+        {tab==="meals"&&dashSource!=="actual"&&backupDue&&<div data-backup-due style={{display:"flex",gap:8,alignItems:"center",background:"#EEF3EE",border:"1px solid #cfdccf",borderRadius:12,padding:"7px 11px",margin:"6px 0 8px",fontSize:13,color:"#1E3A2B",lineHeight:1.45}}>
+          <span style={{flex:1}}>{lang==="he"?"💾 המידע שלך שמור רק במכשיר הזה. כדאי לשמור גיבוי — אם מחליפים טלפון או מנקים את הדפדפן, היומן והשקילות לא יאבדו.":"💾 Your data is stored only on this device. Save a backup — so your log and weigh-ins aren't lost if you change phones or clear the browser."}</span>
+          <button data-backup-go onClick={async()=>{ const r=await saveFullBackup(); if (r) setBackupDue(false); }} style={{padding:"6px 10px",borderRadius:9,border:"none",background:"#2e7d32",color:"#FFFFFF",fontSize:12.5,fontWeight:800,cursor:"pointer",whiteSpace:"nowrap"}}>{lang==="he"?"שמור עכשיו":"Save now"}</button>
+          <button data-backup-later aria-label={lang==="he"?"אחר כך":"Later"} onClick={()=>{ save("wfpb_backup_snooze",shiftDateKey(todayKey(),7)); setBackupDue(false); }} style={{background:"none",border:"none",color:"#6B7C72",fontSize:12,fontWeight:700,cursor:"pointer",padding:0,whiteSpace:"nowrap"}}>{lang==="he"?"אחר כך":"Later"}</button></div>}
         {/* 🍖 גמיש: יום שאינו צמחי — הסבר קצר, ואפשרות לתכנן בכל זאת יום צמחי */}
         {tab==="meals"&&dashSource!=="actual"&&profile.flex&&!omniBannerX&&!flexOwnDay(dayIdx)&&MEAL_KEYS.some(mk=>flexOwnMeal(dayIdx,mk))&&<div style={{display:"flex",gap:6,alignItems:"flex-start",fontSize:12.5,color:"#4A5A50",background:"#F7EFE3",borderRadius:10,padding:"6px 10px",margin:"8px 0",lineHeight:1.45}}><span style={{flex:1}}>{lang==="he"?"🍖 היום יש גם ״ארוחות משלי״ — עם הצעה למנה מן החי (הערכה), שנספרת בסיכום התזונתי. אפשר להחליף אותה בכרטיס.":"🍖 Today also has 'my own meals' — with a suggested animal-based dish (estimate), counted in the nutrition summary. You can change it on the card."}</span><button aria-label={lang==="he"?"סגור":"Close"} onClick={()=>{ setOmniBannerX(true); save("wfpb_omni_banner_x",true); }} style={{background:"transparent",border:"none",color:"#8C6D53",fontSize:15,cursor:"pointer",padding:"0 2px",lineHeight:1}}>✕</button></div>}
         {tab==="meals"&&dashSource!=="actual"&&flexOwnDay(dayIdx)&&<div style={{fontSize:13.5,color:"#1E3A2B",background:"#F7EFE3",border:"1px solid #e3cfb2",borderRadius:12,padding:"9px 12px",margin:"8px 0",lineHeight:1.5}}>{lang==="he"
