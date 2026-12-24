@@ -10,7 +10,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FULL = process.argv.includes("--quick") ? 0 : 2; // --quick: בלי הסגנון המלא (איטי)
 const src = readFileSync(path.join(root, "src/App.jsx"), "utf8") +
-  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS,omniPlanFill,omniNutsSeedsWeek,isBakeBreadFk,bakeUnitG};\n";
+  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS,omniPlanFill,omniNutsSeedsWeek,isBakeBreadFk,bakeUnitG,SENS_GROUPS};\n";
 const out = buildSync({ stdin: { contents: src, loader: "jsx", resolveDir: path.join(root, "src") }, bundle: true, write: false, format: "cjs", platform: "node",
   external: ["react", "react-dom"], logLevel: "silent", define: { "import.meta.env": JSON.stringify({ VITE_VARIANT: process.env.VITE_VARIANT || "" }) } });
 globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -101,6 +101,17 @@ console.log("🔎 בדיקת תפריטים — סגנון פשוט");
       if (all.some(i => i.fk === "almonds")) { bad++; warn(`${p.n} ${k} (מן החי): שקדים במקום אגוזי מלך`); }
       MEALS.forEach(mk => { const ns = (d[mk] || []).filter(i => ["אגוזים", "זרעים"].includes((T.FDB[i.fk] || {}).cat)); if (ns.length > 1) { bad++; warn(`${p.n} ${k}.${mk} (מן החי): ${ns.length} פריטי אגוזים/זרעים`); } }); } }
   console.log(`  ${bad ? "!" : "✓"} ימים מן החי — פשתן/צ׳יה, אגוז/זרע אחד בארוחה, אגוזי מלך${bad ? ` · ${bad} חריגות` : ""}`); }
+// אלרגיות ורגישויות (אחרי שיחה עם דיאטנית): אף מזון מהקבוצה — לא כפריט, לא כרכיב במתכון, לא במנה מן החי
+{ let bad = 0; const p = { ...PROFILES[0], medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
+  const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee))); const OWN = new Set([0, 2, 4]);
+  for (const k of ["milkProtein", "eggs", "celery", "fava", "lactose"]) { const ex = new Set(T.SENS_GROUPS[k].fks);
+    const W = T.generateSimpleWeekPlan(tgt, T.DEF_RECIPES, dri, p.weight, hp, ex, { alaMin: 1.1 });
+    const w1 = Object.fromEntries(Object.entries(W).map(([d, v]) => [d, OWN.has(+d.slice(1)) ? { breakfast: [], snack: [], lunch: [], dinner: [] } : v]));
+    const w2 = T.omniPlanFill(w1, d => OWN.has(d), tgt, ex, false, true);
+    for (const [d, day] of Object.entries(w2)) { if (!/^d\d$/.test(d)) continue; for (const mk of MEALS) for (const it of [...((day.__fx || {})[mk] || []), ...(day[mk] || [])]) {
+      const hit = ex.has(it.fk) ? it.fk : ((T.TEMP_FDB[it.fk] || {})._ings || []).map(i => i.fk).find(f => ex.has(f));
+      if (hit) { bad++; fail(`רגישות ${T.SENS_GROUPS[k].he}: ${d}.${mk} — ${(T.FDB[hit] || {}).he || hit}${hit !== it.fk ? ` (בתוך ${(T.TEMP_FDB[it.fk] || {}).he || it.fk})` : ""}`); } } } }
+  console.log(`  ${bad ? "✗" : "✓"} אלרגיות ורגישויות — חלבון החלב, ביצים, סלרי, פול, לקטוז: ${bad ? bad + " חריגות" : "אין מזון מוחרג בתפריט"}`); }
 PROFILES.forEach(p => checkWeek(p.n, { ...p }, "simple"));
 if (FULL) { console.log("🔎 סגנון מלא"); PROFILES.slice(0, FULL).forEach(p => checkWeek(p.n, { ...p }, "full")); }
 console.log(fails ? `\n❌ ${fails} כשלים, ${warns} אזהרות` : `\n✅ הכל תקין (${warns} אזהרות${warns && !process.argv.includes("-v") ? " — פירוט: -v" : ""})`);
