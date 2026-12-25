@@ -90,19 +90,20 @@ console.log("🔎 בדיקת מאגר המזון");
   warns += 0; console.log(`  ${badF || badR ? "!" : "✓"} מזונות: ${Object.keys(T.FDB).length}${badF ? ` · אנרגיה לא עקבית ${badF}` : ""} · מתכונים: ${T.DEF_RECIPES.length}${badR ? ` · מנה חריגה ${badR}` : ""}`); }
 console.log("🔎 בדיקת תפריטים — סגנון פשוט");
 // ימים עם מנות מן החי ("אוכל/ת הכל", 3 ימים בשבוע): פריט אגוז/זרע אחד לכל היותר בארוחה, אגוזי מלך ולא שקדים;
-// צ'יה ופשתן כפריט בפני עצמו — רק בטבעוני (לבקשת המשתמש, דצמבר 2026): אוכל/ת הכל וצמחוני/ת — בלי
-{ const OWN = new Set([0, 2, 4]); let bad = 0, seedDays = 0; T.setSeedsOn(false);
+// צ'יה ופשתן (לבקשת המשתמש, דצמבר 2026): כף יומית קבועה — רק בטבעוני; אצל אוכל/ת הכל וצמחוני/ת — מוצעת רק כשה-ALA של היום חסר
+{ const OWN = new Set([0, 2, 4]); let bad = 0, seedDays = 0, suggested = 0; T.setSeedsOn(false);
   for (const p0 of PROFILES.slice(0, 3)) { const p = { ...p0, medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
     const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee)));
     const W = T.generateSimpleWeekPlan(tgt, T.DEF_RECIPES, dri, p.weight, hp, new Set(), { alaMin: p.sex === "male" ? 1.6 : 1.1 });
     const w1 = Object.fromEntries(Object.entries(W).map(([k, d]) => [k, OWN.has(+k.slice(1)) ? { breakfast: [], snack: [], lunch: [], dinner: [] } : d]));
     const w2 = T.omniNutsSeedsWeek(T.omniPlanFill(w1, d => OWN.has(d), tgt, new Set(), false, true), fk => !!T.FDB[fk]);
     for (const [k, d] of Object.entries(w2)) { if (!/^d\d$/.test(k)) continue; const all = MEALS.flatMap(mk => d[mk] || []);
-      if (all.some(i => (i.fk === "flaxseed" || i.fk === "chiaseeds") && !i._omni)) { seedDays++; bad++; warn(`${p.n} ${k} (לא טבעוני): צ׳יה/פשתן כפריט נפרד`); }
+      { const seeds = all.filter(i => (i.fk === "flaxseed" || i.fk === "chiaseeds") && !i._omni); if (seeds.length) { const ala = all.reduce((s, i) => s + (T.ingNut(i.fk, i.g, i.soaked).omega3 || 0), 0), alaS = seeds.reduce((s, i) => s + (T.ingNut(i.fk, i.g).omega3 || 0), 0), alaMin = p.sex === "male" ? 1.6 : 1.1;
+        if (ala - alaS >= alaMin) { seedDays++; bad++; warn(`${p.n} ${k} (לא טבעוני): צ׳יה/פשתן בלי צורך (ALA בלעדיהם ${(ala - alaS).toFixed(2)})`); } else suggested++; } }
       if (OWN.has(+k.slice(1)) && all.some(i => i.fk === "almonds")) { bad++; warn(`${p.n} ${k} (מן החי): שקדים במקום אגוזי מלך`); }
       MEALS.forEach(mk => { const ns = (d[mk] || []).filter(i => ["אגוזים", "זרעים"].includes((T.FDB[i.fk] || {}).cat)); if (ns.length > 1) { bad++; warn(`${p.n} ${k}.${mk}: ${ns.length} פריטי אגוזים/זרעים`); } }); } }
-  T.setSeedsOn(true); if (seedDays) fail(`צ׳יה/פשתן כפריט נפרד אצל לא טבעוני/ת ב-${seedDays} ימים`);
-  console.log(`  ${bad ? "!" : "✓"} לא טבעוני/ת (צמחי + מן החי): בלי צ׳יה/פשתן כפריט נפרד, אגוז/זרע אחד בארוחה, אגוזי מלך${bad ? ` · ${bad} חריגות` : ""}`); }
+  T.setSeedsOn(true); if (seedDays) fail(`צ׳יה/פשתן בלי צורך אצל לא טבעוני/ת ב-${seedDays} ימים`);
+  console.log(`  ${bad ? "!" : "✓"} לא טבעוני/ת (צמחי + מן החי): בלי כף צ׳יה/פשתן קבועה (הוצעה רק כשחסר ALA — ${suggested} ימים), אגוז/זרע אחד בארוחה, אגוזי מלך${bad ? ` · ${bad} חריגות` : ""}`); }
 // אלרגיות ורגישויות (אחרי שיחה עם דיאטנית): אף מזון מהקבוצה — לא כפריט, לא כרכיב במתכון, לא במנה מן החי
 { let bad = 0; const p = { ...PROFILES[0], medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
   const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee))); const OWN = new Set([0, 2, 4]);
