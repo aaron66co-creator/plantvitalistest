@@ -10,7 +10,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FULL = process.argv.includes("--quick") ? 0 : 2; // --quick: בלי הסגנון המלא (איטי)
 const src = readFileSync(path.join(root, "src/App.jsx"), "utf8") +
-  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS,omniPlanFill,omniNutsSeedsWeek,isBakeBreadFk,bakeUnitG,SENS_GROUPS,simpleAnimalSubsWeek,OMNI_MEALS,OMNI_GROUP,omniKosherConflict,setSeedsOn};\n";
+  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS,omniPlanFill,omniNutsSeedsWeek,isBakeBreadFk,bakeUnitG,SENS_GROUPS,simpleAnimalSubsWeek,OMNI_MEALS,OMNI_GROUP,omniKosherConflict,setSeedsOn,isOmniCup,displayUnit};\n";
 const out = buildSync({ stdin: { contents: src, loader: "jsx", resolveDir: path.join(root, "src") }, bundle: true, write: false, format: "cjs", platform: "node",
   external: ["react", "react-dom"], logLevel: "silent", define: { "import.meta.env": JSON.stringify({ VITE_VARIANT: process.env.VITE_VARIANT || "" }) } });
 globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -125,15 +125,19 @@ console.log("🔎 בדיקת תפריטים — סגנון פשוט");
 // אוכל/ת הכל — שבוע שרובו מן החי (ביניים צמחית אחת בלבד), 3 פרופילים × 2 שבועות.
 // טיפוסי (ברירת המחדל): כמו שנוהג לאכול — כשל רק על קלוריות (±5%) ומגוון (מנה עד פעמיים; ים-תיכוני — עד 3); נתרן, שומן רווי, כולסטרול, בשר אדום, מעובד ודג — מידע (הפערים).
 // ים-תיכוני: מחמיר — נתרן עד התקרה, שומן רווי פחות מ-10%, כולסטרול עד 300, בשר אדום עד 300 גר׳ נא, דג לפחות פעם, בלי מעובד
-function omniHeavy(med) { let days = 0; const sum = { kcal: 0, na: 0, sf: 0, ch: 0, pr: 0, tgt: 0, cap: 0 }; const wk = [];
+function omniHeavy(med) { let days = 0; const qs = { salad: 0, carb: 0, cup: 0 }; const sum = { kcal: 0, na: 0, sf: 0, ch: 0, pr: 0, tgt: 0, cap: 0 }; const wk = [];
   for (const p0 of PROFILES.slice(0, 3)) for (let r = 0; r < 2; r++) { const p = { ...p0, medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
     const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee))); const own = (d, mk) => !(d === 0 && mk === "snack");
     const W = T.generateSimpleWeekPlan(tgt, T.DEF_RECIPES, dri, p.weight, hp, new Set(), { alaMin: p.sex === "male" ? 1.6 : 1.1 });
     const w1 = Object.fromEntries(Object.entries(W).map(([k, d]) => [k, /^d\d$/.test(k) ? Object.fromEntries(MEALS.map(mk => [mk, own(+k.slice(1), mk) ? [] : d[mk] || []])) : d]));
     const w2 = T.omniNutsSeedsWeek(T.omniPlanFill(w1, own, tgt, new Set(), false, med), fk => !!T.FDB[fk]);
-    const w = { red: 0, proc: 0, fish: 0, ids: {} };
+    const w = { red: 0, proc: 0, fish: 0, ids: {} }; const ST = /^om(WhiteRice|Pasta|Mashed|RoastPotato|Fries|Couscous)$|^(bulgur|quinoa|brownRice|couscous)/;
     for (const [k, d] of Object.entries(w2)) { if (!/^d\d$/.test(k)) continue; days++; sum.tgt += tgt; sum.cap += hp.sodiumMax;
-      for (const mk of MEALS) { const a = d[mk] || []; const id = (a.find(it => it._omni) || {})._omni; if (id) { const did = String(id).split(":")[0]; w.ids[did] = (w.ids[did] || 0) + 1; }
+      if (MEALS.reduce((n, mk) => n + (d[mk] || []).filter(it => it.fk === "omIsraeliSalad").length, 0) > 2) { qs.salad++; warn(`מן החי ${med ? "ים-תיכוני" : "טיפוסי"} ${p.n} ${k}: סלט ישראלי יותר מפעמיים ביום`); }
+      for (const mk of MEALS) { const a = d[mk] || []; const id = (a.find(it => it._omni) || {})._omni;
+        { const pr = a.filter(it => { const g = T.OMNI_GROUP[it.fk]; return g && g[1] >= 0.9 && ["fish", "poultry", "red"].includes(g[0]); }).reduce((t, it) => t + it.g, 0), st = a.filter(it => ST.test(it.fk)).reduce((t, it) => t + it.g, 0);
+          if (pr > 0 && st > pr * 2.5) { qs.carb++; warn(`מן החי ${p.n} ${k} ${mk}: פחמימה ${Math.round(st)} גר׳ ליד ${Math.round(pr)} גר׳ חלבון`); } }
+        a.forEach(it => { if (T.isOmniCup(it.fk)) { const u = T.displayUnit(it.fk, T.FDB[it.fk], "he"); if (u && u.g && Math.abs(it.g / u.g - Math.round(it.g / u.g)) > 0.01) { qs.cup++; warn(`מן החי ${p.n} ${k}: ${T.FDB[it.fk].he} ${it.g} גר׳ (לא גביע שלם)`); } } }); if (id) { const did = String(id).split(":")[0]; w.ids[did] = (w.ids[did] || 0) + 1; }
         const gs = new Set(); a.forEach(it => { const g = T.OMNI_GROUP[it.fk]; if (!g) return; gs.add(g[0]); if (g[0] === "red") w.red += (it.g || 0) * g[1] / 0.7; }); if (gs.has("processed")) w.proc++; if (gs.has("fish")) w.fish++; }
       const t = MEALS.flatMap(mk => d[mk] || []).reduce((a, it) => { const n = T.ingNut(it.fk, it.g, it.soaked); a.kcal += n.kcal || 0; a.na += n.sodium || 0; a.sf += n.satFat || 0; a.ch += n.cholesterol || 0; a.pr += n.protein || 0; return a; }, { kcal: 0, na: 0, sf: 0, ch: 0, pr: 0 });
       ["kcal", "na", "sf", "ch", "pr"].forEach(x => sum[x] += t[x]); }
@@ -144,7 +148,7 @@ function omniHeavy(med) { let days = 0; const sum = { kcal: 0, na: 0, sf: 0, ch:
   if (med) { if (avg("na") > naCap) errs.push(`נתרן ${Math.round(avg("na"))} מעל ${Math.round(naCap)}`); if (sfPct >= 10) errs.push(`שומן רווי ${sfPct.toFixed(1)}%`); if (avg("ch") > 300) errs.push(`כולסטרול ${Math.round(avg("ch"))}`);
     if (maxRed > 300 * 1.1) errs.push(`בשר אדום עד ${Math.round(maxRed)} גר׳ נא בשבוע`); if (maxProc > 0) errs.push(`${maxProc} מנות מעובדות בשבוע`); if (minFish < 1) errs.push(`רק ${minFish} מנות דג בשבוע`); }
   const lbl = med ? "ים-תיכוני" : "טיפוסי"; errs.forEach(e => fail(`רוב מן החי (${lbl}): ${e}`));
-  console.log(`  ${errs.length ? "✗" : "✓"} רוב מן החי — ${lbl} (${days} ימים): ${Math.round(kPct)}% מהיעד, חלבון ${Math.round(avg("pr"))} גר׳, נתרן ${Math.round(avg("na"))} (תקרה ${Math.round(naCap)}), שומן רווי ${sfPct.toFixed(1)}%, כולסטרול ${Math.round(avg("ch"))} · בשר אדום עד ${Math.round(maxRed)} גר׳ נא, מעובד עד ${maxProc}, דג לפחות ${minFish}, חזרה מרבית ${maxRep}`); }
+  console.log(`  ${errs.length ? "✗" : "✓"} רוב מן החי — ${lbl} (${days} ימים): ${Math.round(kPct)}% מהיעד, חלבון ${Math.round(avg("pr"))} גר׳, נתרן ${Math.round(avg("na"))} (תקרה ${Math.round(naCap)}), שומן רווי ${sfPct.toFixed(1)}%, כולסטרול ${Math.round(avg("ch"))} · בשר אדום עד ${Math.round(maxRed)} גר׳ נא, מעובד עד ${maxProc}, דג לפחות ${minFish}, חזרה מרבית ${maxRep} · סלט ישראלי 3+ ביום ${qs.salad} · פחמימה מעל פי 2.5 מהחלבון ${qs.carb} · חצי גביע ${qs.cup}`); }
 omniHeavy(false); omniHeavy(true);
 // צמחוני/ת עם "יותר חלב וביצים": מוצר חלב או ביצה ברוב הארוחות (6 שבועות, לפחות 65%; ב-24 שבועות: 68%–100%, חציון 79%; בלי האפשרות — כ-43%), קלוריות ביעד
 { let meals = 0, withA = 0, kOut = 0; for (const p0 of PROFILES.slice(0, 3)) { const p = { ...p0, medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
