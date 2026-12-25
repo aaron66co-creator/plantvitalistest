@@ -23,8 +23,10 @@ for (const p of picks) { const r = byCode.get(String(p.code)); if (!r) { missing
     if (k === "omega3") { const parts = ["linolenic","docosahexanoic","eicosapentaenoic","docosapentaenoic"].map(c => n(r[c])); v = parts.every(x => x === null) ? null : parts.reduce((a, x) => a + (x || 0), 0); }
     else v = n(r[col]);
     if (v === null) { miss.push(k); v = 0; } per100[k] = r3(v); }
-  foods[p.fk] = { he: p.he, en: p.en || p.he, emoji: p.emoji, cat: p.cat, logOnly: true, vis: p.vis, ...(p.alg.length ? { alg: p.alg } : {}), ...(p.upf ? { upf: true } : {}), moh: p.code, ...(miss.length ? { miss } : {}), per100 };
-  units[p.fk] = { he: p.unit.he, hePl: p.unit.hePl, en: p.unit.en, enPl: p.unit.enPl, g: p.unit.g, c: 1 }; }
+  foods[p.fk] = { he: p.he, en: p.en || p.he, emoji: p.emoji, cat: p.cat, logOnly: true, vis: p.vis, grp: p.g, ...(p.alg.length ? { alg: p.alg } : {}), ...(p.upf ? { upf: true } : {}), moh: p.code, ...(miss.length ? { miss } : {}), per100 };
+  // יחידה בדידה (ביצה, פרוסה, שניצל, פילה…) — נספרת ומעוגלת ליחידות; יחידה של נפח או כמות (כף, כוס, גביע, מנה, קערה, חופן) — לפי משקל
+  const discrete = !["כף","כוס","גביע","מנה","קערה","קערית","חופן","שקית קטנה","שורה"].includes(p.unit.he);
+  units[p.fk] = { he: p.unit.he, hePl: p.unit.hePl, en: p.unit.en, enPl: p.unit.enPl, g: p.unit.g, ...(discrete ? { c: 1 } : {}) }; }
 const head = `// נוצר אוטומטית ע"י scripts/import-tzameret.mjs — לא לערוך ידנית. מקור: מאגר "צמרת" של משרד הבריאות (גרסת אוגוסט 2026), ${Object.keys(foods).length} מזונות.
 // logOnly = לא נכנס לתפריט האוטומטי (רק לבנייה עצמית וליומן). vis: meat = לאוכל/ת הכל, dairy = למי שאוכל/ת חלב וביצים, plant = לכולם.
 // alg = אלרגנים (נכנסים לקבוצות הרגישות), upf = מעובד מאוד (NOVA 4, לבדיקת דיאטנית), moh = קוד המזון במאגר.\n`;
