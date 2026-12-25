@@ -18068,7 +18068,7 @@ function MySettingsModal({neverList,onToggleNever,lang,onClose,profile,setProfil
       {profile.flex&&<div style={row}>
 
         {/* 🫒 תכנון ים-תיכוני לפי משרד הבריאות (לבקשת המשתמש: כבוי כברירת מחדל, אבל גלוי) */}
-        <label data-omni-med style={{display:"flex",alignItems:"flex-start",gap:8,cursor:"pointer",marginTop:0,background:"#F3F7EC",border:"1px solid #d5e3c4",borderRadius:10,padding:"7px 9px"}}><input type="checkbox" checked={profile.omniMed!==false} onChange={e=>setProfile(p=>({...p,omniMed:e.target.checked}))} style={{width:18,height:18,accentColor:"#2e7d32",marginTop:1}}/>
+        <label data-omni-med style={{display:"flex",alignItems:"flex-start",gap:8,cursor:"pointer",marginTop:0,background:"#F3F7EC",border:"1px solid #d5e3c4",borderRadius:10,padding:"7px 9px"}}><input type="checkbox" checked={omniMedOn(profile)} onChange={e=>setProfile(p=>({...p,omniMed:e.target.checked}))} style={{width:18,height:18,accentColor:"#2e7d32",marginTop:1}}/>
           <span style={{fontSize:12.5,color:"#1E3A2B",lineHeight:1.45}}><b>🫒 {he?"תכנון ים-תיכוני לפי משרד הבריאות":"Mediterranean planning per the Ministry of Health"}</b><MedMore he={he} full={he?"ההמלצות התזונתיות של משרד הבריאות: בשר אדום עד 300 גרם בשבוע (נא), בלי בשר מעובד, עוף/הודו 2–3 פעמים בשבוע, דג לפחות פעם בשבוע, עד ביצה ביום, 2–3 מנות חלב דל שומן ביום, דגנים מלאים, חופן אגוזים ביום ובלי ממתקים. חל מהתכנון הבא.":"Israeli Ministry of Health recommendations: red meat up to 300 g a week (raw), no processed meat, chicken/turkey 2–3 times a week, fish at least once a week, up to one egg a day, 2–3 low-fat dairy portions a day, whole grains, a handful of nuts a day and no sweets. Applies from the next plan."}/></span></label>
         {/* ✡️ שומר/ת כשרות (לבקשת המשתמש) */}
         <label data-omni-kosher style={{display:"flex",alignItems:"flex-start",gap:8,cursor:"pointer",marginTop:6,background:"#F7F5EF",border:"1px solid #E2DED4",borderRadius:10,padding:"7px 9px"}}><input type="checkbox" checked={!!profile.kosher} onChange={e=>setProfile(p=>({...p,kosher:e.target.checked}))} style={{width:18,height:18,accentColor:"#2e7d32",marginTop:1}}/>
@@ -19774,7 +19774,7 @@ function FlexPlanDialog({lang,grid,onConfirm,onCancel,med0,meno}){ const he=lang
         :<>🌿 — a balanced plant-based meal. 🍖 — an animal-based dish sized to your target. Everything counts in the summary, and any dish can be changed on the card.</>}</div>
       <label data-flex-med style={{display:"flex",alignItems:"flex-start",gap:8,cursor:"pointer",background:"#F3F7EC",border:"1px solid #d5e3c4",borderRadius:10,padding:"8px 10px",marginBottom:12}}><input type="checkbox" checked={med} onChange={e=>setMed(e.target.checked)} style={{width:18,height:18,accentColor:"#2e7d32",marginTop:1}}/>
         <span style={{fontSize:12.5,color:"#1E3A2B",lineHeight:1.45}}><b>🫒 {he?"הארוחות מן החי — לפי התזונה הים-תיכונית של משרד הבריאות":"Animal-based meals — per the Ministry of Health Mediterranean diet"}</b><MedMore he={he} full={he?"ההמלצות התזונתיות של משרד הבריאות: בשר אדום עד 300 גרם בשבוע (נא), בלי בשר מעובד, עוף/הודו 2–3 פעמים בשבוע, דג לפחות פעם בשבוע, עד ביצה ביום, 2–3 מנות חלב דל שומן ביום, דגנים מלאים, חופן אגוזים ביום ובלי ממתקים.":"Israeli Ministry of Health recommendations: red meat up to 300 g a week (raw), no processed meat, chicken/turkey 2–3 times a week, fish at least once a week, up to one egg a day, 2–3 low-fat dairy portions a day, whole grains, a handful of nuts a day and no sweets."}/></span></label>
-      {!med&&<div data-flex-typical style={{fontSize:11.5,color:"#4A5A50",lineHeight:1.45,margin:"-6px 2px 12px"}}>{he?"🍽 כבוי — הצלחת הישראלית הטיפוסית: המנות כמו שאוכלים אותן בפועל (עד פי 1.5, והשאר — ירקות ופרי) (לפי סקר מב״ת מבוגרים 2014–2016 של משרד הבריאות).":"🍽 Off — the typical Israeli plate: dishes as people actually eat them (up to 1.5×, vegetables and fruit fill the rest) (per the Ministry of Health MABAT adult survey 2014–2016)."}</div>}
+      {!med&&<div data-flex-typical style={{fontSize:11.5,color:"#4A5A50",lineHeight:1.45,margin:"-6px 2px 12px"}}>{he?"🍽 כבוי — הצלחת הישראלית הטיפוסית: המנות כמו שאוכלים אותן בפועל (לפי סקר מב״ת מבוגרים 2014–2016 של משרד הבריאות), גם כשיש פערים מהמומלץ — והפערים (נתרן, שומן רווי, סיבים, בשר אדום ומעובד, דגים) מוצגים במעקב השבועי ובדוח.":"🍽 Off — the typical Israeli plate: dishes as people actually eat them (per the Ministry of Health MABAT adult survey 2014–2016), even where they fall short of recommendations — and the gaps (sodium, saturated fat, fiber, red and processed meat, fish) are shown in the weekly tracking and the report."}</div>}
       <div style={{display:"flex",gap:8}}>
         <button disabled={!ok} onClick={()=>onConfirm(g,med)} style={{flex:2,padding:"11px 0",borderRadius:12,border:"1px solid #2e7d32",background:ok?"#2e7d32":"#9DB8A2",color:"#fff",fontSize:14,fontWeight:800,cursor:ok?"pointer":"default"}}>🗓️ {he?"תכנן":"Plan"}</button>
         <button onClick={onCancel} style={{flex:1,padding:"11px 0",borderRadius:12,border:"1px solid #D9D3C5",background:"#FFFFFF",color:"#4A5A50",fontSize:13,fontWeight:700,cursor:"pointer"}}>{he?"ביטול":"Cancel"}</button>
@@ -20931,7 +20931,7 @@ function MealCard({mealKey,ings,time,onTimeChange,onBuild,onSaved,onToggleSoak,o
             {omni&&<button data-omni-suggest-meal onClick={omni.next} style={{display:"block",width:"100%",marginTop:6,background:"#F7EFE3",border:"1px solid #D9C7AE",borderRadius:10,color:"#1E3A2B",padding:"9px 0",fontSize:13,fontWeight:800,cursor:"pointer"}}>🍽 {lang==="he"?"הצע מנה מן החי (נספרת בתזונה)":"Suggest an animal-based dish (counted)"}</button>}</div>:null) /* בלי "לחץ בנה / הצע" — נראה ככפתור ולא היה (לבקשת המשתמש) */
         :omniDish?<div data-omni-card>
           <div style={{fontSize:13,fontWeight:800,color:"#1E3A2B",marginBottom:4,unicodeBidi:"plaintext"}}>🍖 {omniDish.emoji} {lang==="he"?omniDish.he:omniDish.en} <span data-omni-src style={{fontSize:11,fontWeight:600,color:"#6B7C72",marginInlineStart:4}}>{omniSrcTag(omniDish,lang)}</span>{(ings||[]).some(it=>String(it._omni||"").endsWith("M"))&&<span title={lang==="he"?"ים-תיכוני (משרד הבריאות)":"Mediterranean (Ministry of Health)"} style={{fontSize:11,fontWeight:700,color:"#4d6b2e",marginInlineStart:6}}>🫒</span>}</div>
-          {OMNI_HEALTHIER[omniDish.id]&&<div data-omni-healthier style={{fontSize:11,color:"#2e6b3a",marginBottom:4,lineHeight:1.45}}>💡 {lang==="he"?"גרסה בריאה יותר: ":"Healthier version: "}{OMNI_HEALTHIER[omniDish.id][lang==="he"?0:1]}</div>}
+          {omniHealthierOf(omniDish,ings)&&<div data-omni-healthier style={{fontSize:11,color:"#2e6b3a",marginBottom:4,lineHeight:1.45}}>💡 {lang==="he"?"גרסה בריאה יותר: ":"Healthier version: "}{omniHealthierOf(omniDish,ings)[lang==="he"?0:1]}</div>}
           {/* המנה מול התוספות (לבקשת המשתמש: שחור מול ירוק באותה שורה לא היה ברור) — שורה נפרדת עם כותרת וצ'יפים, לא רק צבע.
               תוספת = כל פריט שאינו רכיב המנה (_omni), כולל כף הפשתן/צ'יה שמוסיף nutsSeedsDay בלי סימון _omniSide */}
           <div data-omni-dish style={{fontSize:11.5,color:"#1E3A2B",lineHeight:1.6,display:"flex",flexWrap:"wrap",columnGap:10,rowGap:1}}>{ings.filter(it=>it._omni).map((it,i)=><span key={i} style={{maxWidth:"100%"}}>• {omniLabel(it.fk,it.g,lang)}</span>)}</div>
@@ -21120,40 +21120,40 @@ const OMNI_MEALS=[
   {id:"xYogGranola",he:"יוגורט עם גרנולה ובננה",en:"Yogurt with granola and banana",emoji:"🥣",m:"b",items:[["mz62",200],["omGranola",40],["banana",60]]},
   {id:"xYogBerriesNuts",he:"יוגורט 0% עם תותים ואגוזי מלך",en:"0% yogurt with strawberries and walnuts",emoji:"🥣",m:"bs",items:[["mz110",200],["strawberry",100],["walnuts",15]]},
   {id:"xActiviaOats",he:"יוגורט ביו עם דייסת שיבולת שועל ותפוח",en:"Bio yogurt with oatmeal and apple",emoji:"🥣",m:"b",items:[["mz100",150],["oatsCooked",150],["apple",80]]},
-  {id:"xCottageVegBread",he:"קוטג׳ עם ירקות ולחם מלא",en:"Cottage cheese with vegetables and whole bread",emoji:"🧀",m:"bd",items:[["mz503",120],["wholeWheatBread",64],["cucumber",100],["tomato",100]]},
-  {id:"xWhiteCheeseToast",he:"לחם מלא עם גבינה לבנה וירקות",en:"Whole bread with white cheese and vegetables",emoji:"🍞",m:"bd",items:[["mz8952",60],["wholeWheatBread",64],["redPepper",80],["cucumber",80]]},
-  {id:"xYellowCheeseToast",he:"טוסט גבינה צהובה 5% ועגבנייה",en:"5% yellow-cheese toast with tomato",emoji:"🥪",m:"bd",items:[["mz8608",40],["wholeWheatBread",64],["tomato",100]]},
-  {id:"xBulgarianSalad",he:"גבינה בולגרית 3% עם סלט ופיתה מלאה",en:"3% Bulgarian cheese with salad and whole pita",emoji:"🥗",m:"bld",items:[["mz419",35],["omIsraeliSalad",200],["wholePita",60]]},
-  {id:"xOmeletteSandwich",he:"כריך חביתה עם ירקות",en:"Omelette sandwich with vegetables",emoji:"🥪",m:"bld",items:[["mz1570",60],["wholeWheatBread",64],["lettuce",30],["tomato",60]]},
-  {id:"xTunaSandwich",he:"כריך טונה במים עם ירקות",en:"Tuna-in-water sandwich with vegetables",emoji:"🥪",m:"bld",items:[["mz1360",80],["wholeWheatBread",64],["cucumber",60],["tomato",60]]},
-  {id:"xSmokedSalmonBread",he:"לחם מלא עם גבינת שמנת וסלמון מעושן",en:"Whole bread with cream cheese and smoked salmon",emoji:"🐟",m:"bd",items:[["mz1311",35],["mz543",30],["wholeWheatBread",64],["cucumber",60]]},
-  {id:"xEggsVeg",he:"ביצה קשה וגבינה לבנה עם ירקות ולחם",en:"Hard-boiled egg and white cheese with vegetables and bread",emoji:"🥚",m:"bd",items:[["eggWhole",50],["mz8952",50],["cucumber",100],["tomato",100],["wholeWheatBread",64]]},
-  {id:"xLabanZaatar",he:"לבן עם זעתר, שמן זית ופיתה מלאה",en:"Leben with za'atar, olive oil and whole pita",emoji:"🫓",m:"bd",items:[["mz94",200],["wholePita",60],["zaatarHyssop",3],["oliveOil",5],["cucumber",80]]},
-  {id:"xCaprese",he:"מוצרלה עם עגבניות ושמן זית",en:"Mozzarella with tomatoes and olive oil",emoji:"🍅",m:"bd",items:[["mz423",60],["tomato",150],["oliveOil",5],["wholeWheatBread",32]]},
-  {id:"xSoftEggsAvocado",he:"ביצה רכה עם טוסט, אבוקדו ועגבנייה",en:"Soft-boiled egg with toast, avocado and tomato",emoji:"🥚",m:"b",items:[["mz1566",50],["wholeWheatBread",64],["avocado",50],["tomato",80]]},
-  {id:"xCheeseOmelette",he:"חביתת פטריות וגבינה עם סלט",en:"Mushroom and cheese omelette with salad",emoji:"🍳",m:"bd",items:[["mz9177",120],["wholeWheatBread",32],["omIsraeliSalad",100]]},
-  {id:"xCottageFruit",he:"קוטג׳ 3% עם ירקות",en:"3% cottage cheese with vegetables",emoji:"🍎",m:"bs",items:[["mz500",150],["cucumber",100],["redPepper",60]]},
+  {id:"xCottageVegBread",he:"קוטג׳ עם ירקות ולחם",en:"Cottage cheese with vegetables and bread",emoji:"🧀",m:"bd",items:[["mz503",120],["omWhiteBread",64],["cucumber",100],["tomato",100]]},
+  {id:"xWhiteCheeseToast",he:"לחם עם גבינה לבנה וירקות",en:"Bread with white cheese and vegetables",emoji:"🍞",m:"bd",items:[["mz8952",60],["omWhiteBread",64],["redPepper",80],["cucumber",80]]},
+  {id:"xYellowCheeseToast",he:"טוסט גבינה צהובה ועגבנייה",en:"Yellow-cheese toast with tomato",emoji:"🥪",m:"bd",items:[["yellowCheese",40],["omWhiteBread",64],["tomato",100]]},
+  {id:"xBulgarianSalad",he:"גבינה בולגרית 5% עם סלט ופיתה",en:"5% Bulgarian cheese with salad and pita",emoji:"🥗",m:"bld",items:[["mz435",35],["omIsraeliSalad",200],["omPita",60]]},
+  {id:"xOmeletteSandwich",he:"כריך חביתה עם ירקות",en:"Omelette sandwich with vegetables",emoji:"🥪",m:"bld",items:[["mz1570",60],["omWhiteBread",64],["lettuce",30],["tomato",60]]},
+  {id:"xTunaSandwich",he:"כריך טונה במים עם ירקות",en:"Tuna-in-water sandwich with vegetables",emoji:"🥪",m:"bld",items:[["mz1360",80],["omWhiteBread",64],["cucumber",60],["tomato",60]]},
+  {id:"xSmokedSalmonBread",he:"לחם עם גבינת שמנת וסלמון מעושן",en:"Bread with cream cheese and smoked salmon",emoji:"🐟",m:"bd",items:[["mz1311",35],["mz543",30],["omWhiteBread",64],["cucumber",60]]},
+  {id:"xEggsVeg",he:"ביצה קשה וגבינה לבנה עם ירקות ולחם",en:"Hard-boiled egg and white cheese with vegetables and bread",emoji:"🥚",m:"bd",items:[["eggWhole",50],["mz8952",50],["cucumber",100],["tomato",100],["omWhiteBread",64]]},
+  {id:"xLabanZaatar",he:"לבן עם זעתר, שמן זית ופיתה",en:"Leben with za'atar, olive oil and pita",emoji:"🫓",m:"bd",items:[["mz94",200],["omPita",60],["zaatarHyssop",3],["oliveOil",5],["cucumber",80]]},
+  {id:"xCaprese",he:"מוצרלה עם עגבניות ושמן זית",en:"Mozzarella with tomatoes and olive oil",emoji:"🍅",m:"bd",items:[["mz423",60],["tomato",150],["oliveOil",5],["omWhiteBread",32]]},
+  {id:"xSoftEggsAvocado",he:"ביצה רכה עם טוסט, אבוקדו ועגבנייה",en:"Soft-boiled egg with toast, avocado and tomato",emoji:"🥚",m:"b",items:[["mz1566",50],["omWhiteBread",64],["avocado",50],["tomato",80]]},
+  {id:"xCheeseOmelette",he:"חביתת פטריות וגבינה עם סלט",en:"Mushroom and cheese omelette with salad",emoji:"🍳",m:"bd",items:[["mz9177",120],["omWhiteBread",32],["omIsraeliSalad",100]]},
+  {id:"xCottageFruit",he:"קוטג׳ 5% עם ירקות",en:"5% cottage cheese with vegetables",emoji:"🍎",m:"bs",items:[["mz503",150],["cucumber",100],["redPepper",60]]},
   {id:"xYoplaitBerries",he:"יוגורט 0% עם תותים",en:"0% yogurt with strawberries",emoji:"🍓",m:"s",items:[["mz56",170],["strawberry",80]]},
   {id:"xEggCucumber",he:"ביצה קשה ומלפפון",en:"Hard-boiled egg and cucumber",emoji:"🥚",m:"s",items:[["eggWhole",50],["cucumber",100]]},
-  {id:"xCheeseCrackers",he:"גבינה צהובה 5% עם קרקרים ומלפפון",en:"5% yellow cheese with crackers and cucumber",emoji:"🧀",m:"s",items:[["mz8608",40],["omCrackers",20],["cucumber",80]]},
+  {id:"xCheeseCrackers",he:"גבינה צהובה עם קרקרים ומלפפון",en:"yellow cheese with crackers and cucumber",emoji:"🧀",m:"s",items:[["yellowCheese",40],["omCrackers",20],["cucumber",80]]},
   {id:"xBulgarianSpreadPita",he:"ממרח גבינה בולגרית 5% עם ירקות",en:"5% Bulgarian cheese spread with vegetables",emoji:"🧀",m:"s",items:[["mz8677",60],["cucumber",100],["tomato",80]]},
   {id:"xMilkCornflakes",he:"קורנפלקס עם חלב 1% ובננה",en:"Cornflakes with 1% milk and banana",emoji:"🥣",m:"b",items:[["milk1pct",200],["omCornflakes",30],["banana",60]]},
   {id:"xOatsMilkSilan",he:"דייסת שיבולת שועל בחלב עם סילאן",en:"Oatmeal in milk with silan",emoji:"🥣",m:"b",items:[["milk1pct",150],["oatsCooked",150],["dateSilan",10]]},
   {id:"xTunaSaladCrackers",he:"סלט טונה עם קרקרים",en:"Tuna salad with crackers",emoji:"🐟",m:"s",items:[["mz1357",60],["omCrackers",20],["cucumber",80]]},
-  {id:"xSardineToast",he:"טוסט עם סרדינים ועגבנייה",en:"Toast with sardines and tomato",emoji:"🐟",m:"b",items:[["mz1323",50],["wholeWheatBread",64],["tomato",60]]},
-  {id:"xPoachedEggSpinach",he:"ביצה עלומה עם תרד, גבינה לבנה ולחם",en:"Poached egg with spinach, white cheese and bread",emoji:"🍳",m:"b",items:[["mz8840",50],["spinach",60],["wholeWheatBread",64],["mz8952",40]]},
-  {id:"xCottageAvocadoToast",he:"טוסט קוטג׳ ואבוקדו",en:"Cottage and avocado toast",emoji:"🥑",m:"b",items:[["mz503",80],["avocado",40],["wholeWheatBread",64]]},
-  {id:"xWhiteCheeseSilan",he:"גבינה לבנה 3% עם סילאן",en:"3% white cheese with silan",emoji:"🍯",m:"s",items:[["mz533",150],["dateSilan",15]]},
+  {id:"xSardineToast",he:"טוסט עם סרדינים ועגבנייה",en:"Toast with sardines and tomato",emoji:"🐟",m:"b",items:[["mz1323",50],["omWhiteBread",64],["tomato",60]]},
+  {id:"xPoachedEggSpinach",he:"ביצה עלומה עם תרד, גבינה לבנה ולחם",en:"Poached egg with spinach, white cheese and bread",emoji:"🍳",m:"b",items:[["mz8840",50],["spinach",60],["omWhiteBread",64],["mz8952",40]]},
+  {id:"xCottageAvocadoToast",he:"טוסט קוטג׳ ואבוקדו",en:"Cottage and avocado toast",emoji:"🥑",m:"b",items:[["mz503",80],["avocado",40],["omWhiteBread",64]]},
+  {id:"xWhiteCheeseSilan",he:"גבינה לבנה 5% עם סילאן",en:"5% white cheese with silan",emoji:"🍯",m:"s",items:[["mz8952",150],["dateSilan",15]]},
   {id:"xBananaMilk",he:"שייק בננה וחלב עם גרנולה",en:"Banana-milk shake with granola",emoji:"🥤",m:"b",items:[["milk1pct",240],["banana",100],["omGranola",30]]},
-  {id:"xEggHummusPita",he:"פיתה מלאה עם ביצה קשה, חומוס וירקות",en:"Whole pita with an egg, hummus and vegetables",emoji:"🫓",m:"bl",items:[["eggWhole",50],["wholePita",60],["omHummusSalad",30],["tomato",60]]},
-  {id:"xFetaSalad",he:"סלט ירקות עם גבינת פטה ופרוסה",en:"Vegetable salad with feta and a slice",emoji:"🥗",m:"bld",items:[["fetaCheese",35],["omIsraeliSalad",200],["wholeWheatBread",32]]},
+  {id:"xEggHummusPita",he:"פיתה עם ביצה קשה, חומוס וירקות",en:"Pita with an egg, hummus and vegetables",emoji:"🫓",m:"bl",items:[["eggWhole",50],["omPita",60],["omHummusSalad",30],["tomato",60]]},
+  {id:"xFetaSalad",he:"סלט ירקות עם גבינת פטה ופרוסה",en:"Vegetable salad with feta and a slice",emoji:"🥗",m:"bld",items:[["fetaCheese",35],["omIsraeliSalad",200],["omWhiteBread",32]]},
   {id:"xTzatziki",he:"יוגורט עם מלפפון",en:"Yogurt with cucumber",emoji:"🥒",m:"s",items:[["mz62",200],["cucumber",120]]},
-  {id:"xPastramiSandwich",he:"כריך פסטרמה הודו דלת שומן וירקות",en:"Low-fat turkey pastrami sandwich with vegetables",emoji:"🥪",m:"bl",items:[["mz1119",40],["wholeWheatBread",64],["tomato",60],["lettuce",30]]},
+  {id:"xPastramiSandwich",he:"כריך פסטרמה הודו דלת שומן וירקות",en:"Low-fat turkey pastrami sandwich with vegetables",emoji:"🥪",m:"bl",items:[["mz1119",40],["omWhiteBread",64],["tomato",60],["lettuce",30]]},
   {id:"xYogGranolaSilan",he:"יוגורט ביו עם גרנולה וסילאן",en:"Bio yogurt with granola and silan",emoji:"🥣",m:"s",items:[["mz100",150],["omGranola",30],["dateSilan",10]]},
-  {id:"xEggSaladSandwich",he:"כריך סלט ביצים ומלפפון",en:"Egg-salad sandwich with cucumber",emoji:"🥪",m:"bl",items:[["mz8425",50],["wholeWheatBread",64],["cucumber",80]]},
+  {id:"xEggSaladSandwich",he:"כריך סלט ביצים ומלפפון",en:"Egg-salad sandwich with cucumber",emoji:"🥪",m:"bl",items:[["mz8425",50],["omWhiteBread",64],["cucumber",80]]},
   // צהריים וערב — בקר, עגל וכבש
   {id:"xSteakPotato",he:"סטייק בקר עם תפוחי אדמה וסלט",en:"Beef steak with potatoes and salad",emoji:"🥩",m:"ld",items:[["mz9081",150],["potatoCooked",200],["omIsraeliSalad",150]]},
-  {id:"xVealSteakRice",he:"סטייק עגל עם אורז מלא וברוקולי",en:"Veal steak with brown rice and broccoli",emoji:"🥩",m:"ld",items:[["mz776",150],["brownRiceCooked",150],["broccoli",150]]},
+  {id:"xVealSteakRice",he:"סטייק עגל עם אורז וברוקולי",en:"Veal steak with rice and broccoli",emoji:"🥩",m:"ld",items:[["mz776",150],["omWhiteRice",150],["broccoli",150]]},
   {id:"xKebabBulgur",he:"קבב עגל עם בורגול, סלט וטחינה",en:"Veal kebab with bulgur, salad and tahini",emoji:"🍢",m:"ld",items:[["mz756",120],["bulgurCooked",150],["omIsraeliSalad",150],["tahiniRaw",10]]},
   {id:"xMeatballsTomatoRice",he:"קציצות בקר ברוטב עגבניות עם אורז",en:"Beef meatballs in tomato sauce with rice",emoji:"🍝",m:"ld",items:[["mz1403",200],["omWhiteRice",150],["cucumber",100]]},
   {id:"xGoulashMash",he:"גולש עגל עם פירה וגזר",en:"Veal goulash with mash and carrot",emoji:"🍲",m:"ld",items:[["mz767",150],["omMashed",150],["carrot",120]]},
@@ -21161,45 +21161,45 @@ const OMNI_MEALS=[
   {id:"xLambCouscous",he:"כבש צלוי עם קוסקוס וסלט",en:"Roast lamb with couscous and salad",emoji:"🍖",m:"d",items:[["mz724",120],["couscousCooked",150],["omIsraeliSalad",150]]},
   {id:"xBurgerBun",he:"המבורגר בקר בלחמנייה עם ירקות",en:"Beef burger in a bun with vegetables",emoji:"🍔",m:"ld",items:[["mz9651",120],["omBun",70],["lettuce",30],["tomato",60]]},
   {id:"xStuffedPeppers",he:"פלפלים ממולאים בבשר ואורז",en:"Peppers stuffed with meat and rice",emoji:"🫑",m:"ld",items:[["mz1478",100],["redPepper",150],["omWhiteRice",100]]},
-  {id:"xMeatballsTahini",he:"קציצות בקר בטחינה עם פיתה וסלט",en:"Beef meatballs in tahini with pita and salad",emoji:"🧆",m:"ld",items:[["mz1475",200],["wholePita",60],["omIsraeliSalad",150]]},
-  {id:"xBolognese",he:"פסטה מלאה ברוטב בשר",en:"Whole-wheat pasta with meat sauce",emoji:"🍝",m:"ld",items:[["mz1478",100],["wholeWPasta",180],["tomatoSauce",80]]},
+  {id:"xMeatballsTahini",he:"קציצות בקר בטחינה עם פיתה וסלט",en:"Beef meatballs in tahini with pita and salad",emoji:"🧆",m:"ld",items:[["mz1475",200],["omPita",60],["omIsraeliSalad",150]]},
+  {id:"xBolognese",he:"פסטה ברוטב בשר",en:"Pasta with meat sauce",emoji:"🍝",m:"ld",items:[["mz1478",100],["omPasta",180],["tomatoSauce",80]]},
   // עוף והודו
   {id:"xChickenQuinoa",he:"חזה עוף אפוי עם קינואה וסלט",en:"Baked chicken breast with quinoa and salad",emoji:"🍗",m:"ld",items:[["mz811",130],["quinoaCooked",150],["omIsraeliSalad",150]]},
   {id:"xGrillChickenSweetPotato",he:"חזה עוף בגריל עם בטטה ושעועית ירוקה",en:"Grilled chicken breast with sweet potato and green beans",emoji:"🍗",m:"ld",items:[["mz803",150],["sweetPotatoCooked",200],["greenBeans",100]]},
-  {id:"xBakedSchnitzelMash",he:"שניצל אפוי עם פירה וסלט",en:"Baked schnitzel with mash and salad",emoji:"🍗",m:"ld",items:[["mz9755",100],["omMashed",150],["omIsraeliSalad",120]]},
-  {id:"xShawarmaPita",he:"שווארמת הודו בפיתה מלאה עם סלט וטחינה",en:"Turkey shawarma in whole pita with salad and tahini",emoji:"🌯",m:"ld",items:[["mz998",100],["wholePita",90],["omIsraeliSalad",100],["tahiniRaw",10]]},
-  {id:"xChickenKebabRice",he:"קבב עוף עם אורז מלא ומלפפון",en:"Chicken kebab with brown rice and cucumber",emoji:"🍢",m:"ld",items:[["mz933",120],["brownRiceCooked",150],["cucumber",100]]},
+  {id:"xBakedSchnitzelMash",he:"שניצל עם פירה וסלט",en:"Schnitzel with mash and salad",emoji:"🍗",m:"ld",items:[["omSchnitzel",100],["omMashed",150],["omIsraeliSalad",120]]},
+  {id:"xShawarmaPita",he:"שווארמת הודו בפיתה עם סלט וטחינה",en:"Turkey shawarma in pita with salad and tahini",emoji:"🌯",m:"ld",items:[["mz998",100],["omPita",90],["omIsraeliSalad",100],["tahiniRaw",10]]},
+  {id:"xChickenKebabRice",he:"קבב עוף עם אורז ומלפפון",en:"Chicken kebab with rice and cucumber",emoji:"🍢",m:"ld",items:[["mz933",120],["omWhiteRice",150],["cucumber",100]]},
   {id:"xTurkeyCouscous",he:"חזה הודו עם קוסקוס וירקות",en:"Turkey breast with couscous and vegetables",emoji:"🦃",m:"ld",items:[["mz944",130],["couscousCooked",150],["carrot",80],["zucchini",100]]},
   {id:"xSoyHoneyChicken",he:"עוף בסויה ודבש עם אורז וברוקולי",en:"Soy-honey chicken with rice and broccoli",emoji:"🍗",m:"ld",items:[["mz831",120],["omWhiteRice",150],["broccoli",150]]},
   {id:"xChickenMeatballsBulgur",he:"קציצות עוף עם בורגול ורוטב עגבניות",en:"Chicken meatballs with bulgur and tomato sauce",emoji:"🍲",m:"ld",items:[["mz1384",150],["bulgurCooked",150],["tomatoSauce",60]]},
   {id:"xThighRoastPotato",he:"פרגית צלויה עם תפוחי אדמה וסלט",en:"Roast chicken thigh with potatoes and salad",emoji:"🍗",m:"ld",items:[["mz8186",130],["omRoastPotato",150],["omIsraeliSalad",120]]},
-  {id:"xChickenVegStew",he:"תבשיל עוף וירקות עם אורז מלא",en:"Chicken and vegetable stew with brown rice",emoji:"🍲",m:"ld",items:[["mz1401",300],["brownRiceCooked",120]]},
+  {id:"xChickenVegStew",he:"תבשיל עוף וירקות עם אורז",en:"Chicken and vegetable stew with rice",emoji:"🍲",m:"ld",items:[["mz1401",300],["omWhiteRice",120]]},
   {id:"xStuffedTurkey",he:"חזה הודו ממולא אורז עם שעועית ירוקה",en:"Rice-stuffed turkey breast with green beans",emoji:"🦃",m:"d",items:[["mz1451",200],["greenBeans",150]]},
   {id:"xWingsPotato",he:"כנפי עוף בגריל עם תפוחי אדמה וסלט",en:"Grilled chicken wings with potatoes and salad",emoji:"🍗",m:"d",items:[["mz903",130],["omRoastPotato",120],["omIsraeliSalad",120]]},
-  {id:"xTurkeyKebabPita",he:"קבב הודו בפיתה עם סלט",en:"Turkey kebab in pita with salad",emoji:"🌯",m:"ld",items:[["mz1430",120],["wholePita",60],["omIsraeliSalad",150]]},
+  {id:"xTurkeyKebabPita",he:"קבב הודו בפיתה עם סלט",en:"Turkey kebab in pita with salad",emoji:"🌯",m:"ld",items:[["mz1430",120],["omPita",60],["omIsraeliSalad",150]]},
   {id:"xChickenLiverMash",he:"כבד עוף עם פירה וסלט",en:"Chicken liver with mash and salad",emoji:"🍖",m:"d",items:[["mz1053",90],["omMashed",150],["omIsraeliSalad",120]]},
   // דגים
-  {id:"xSalmonRiceBroccoli",he:"סלמון אפוי עם אורז מלא וברוקולי",en:"Baked salmon with brown rice and broccoli",emoji:"🐟",m:"ld",items:[["mz1303",140],["brownRiceCooked",150],["broccoli",150]]},
+  {id:"xSalmonRiceBroccoli",he:"סלמון אפוי עם אורז וברוקולי",en:"Baked salmon with rice and broccoli",emoji:"🐟",m:"ld",items:[["mz1303",140],["omWhiteRice",150],["broccoli",150]]},
   {id:"xBakedCodPotato",he:"בקלה אפויה בלימון עם תפוחי אדמה וסלט",en:"Lemon-baked cod with potatoes and salad",emoji:"🐟",m:"ld",items:[["mz1219",160],["potatoCooked",200],["omIsraeliSalad",120]]},
   {id:"xTunaSteakQuinoa",he:"סטייק טונה עם קינואה ושעועית ירוקה",en:"Tuna steak with quinoa and green beans",emoji:"🐟",m:"ld",items:[["mz1339",130],["quinoaCooked",150],["greenBeans",100]]},
   {id:"xSeaBreamCouscous",he:"דניס עם קוסקוס וקישואים",en:"Sea bream with couscous and zucchini",emoji:"🐟",m:"ld",items:[["mz9691",150],["couscousCooked",150],["zucchini",100]]},
   {id:"xTilapiaRice",he:"אמנון עם אורז וגזר",en:"Tilapia with rice and carrot",emoji:"🐟",m:"ld",items:[["mz1150",150],["omWhiteRice",150],["carrot",80]]},
-  {id:"xTunaPasta",he:"פסטה מלאה עם טונה ברוטב עגבניות",en:"Whole-wheat pasta with tuna in tomato sauce",emoji:"🍝",m:"ld",items:[["mz1360",100],["wholeWPasta",180],["tomatoSauce",80]]},
-  {id:"xGrilledSardines",he:"סרדינים בגריל עם לחם מלא וסלט",en:"Grilled sardines with whole bread and salad",emoji:"🐟",m:"ld",items:[["mz1316",120],["wholeWheatBread",64],["omIsraeliSalad",150]]},
+  {id:"xTunaPasta",he:"פסטה עם טונה ברוטב עגבניות",en:"Pasta with tuna in tomato sauce",emoji:"🍝",m:"ld",items:[["mz1360",100],["omPasta",180],["tomatoSauce",80]]},
+  {id:"xGrilledSardines",he:"סרדינים בגריל עם לחם וסלט",en:"Grilled sardines with bread and salad",emoji:"🐟",m:"ld",items:[["mz1316",120],["omWhiteBread",64],["omIsraeliSalad",150]]},
   {id:"xFishCakesRice",he:"קציצות דג עם אורז וסלט",en:"Fish cakes with rice and salad",emoji:"🐟",m:"ld",items:[["mz1140",150],["omWhiteRice",150],["omIsraeliSalad",100]]},
   {id:"xSalmonSweetPotato",he:"סלמון עם בטטה וחסה",en:"Salmon with sweet potato and lettuce",emoji:"🐟",m:"d",items:[["mz9635",140],["sweetPotatoCooked",200],["lettuce",60]]},
   {id:"xSeaBassBulgur",he:"לברק עם בורגול וסלט",en:"Sea bass with bulgur and salad",emoji:"🐟",m:"ld",items:[["mz9850",150],["bulgurCooked",150],["omIsraeliSalad",120]]},
   {id:"xTunaSaladPotato",he:"צלחת סלט טונה עם תפוחי אדמה וירקות",en:"Tuna-salad plate with potatoes and vegetables",emoji:"🥗",m:"l",items:[["mz1357",100],["potatoCooked",150],["omIsraeliSalad",150]]},
-  {id:"xFishSoup",he:"מרק דגים עם לחם מלא",en:"Fish soup with whole bread",emoji:"🍲",m:"d",items:[["mz1309",300],["wholeWheatBread",64]]},
+  {id:"xFishSoup",he:"מרק דגים עם לחם",en:"Fish soup with bread",emoji:"🍲",m:"d",items:[["mz1309",300],["omWhiteBread",64]]},
   // חלב וביצים
-  {id:"xShakshukaFeta",he:"שקשוקה עם פטה ולחם מלא",en:"Shakshuka with feta and whole bread",emoji:"🍳",m:"ld",items:[["omShakshuka",300],["fetaCheese",20],["wholeWheatBread",64]]},
-  {id:"xPastaRosa",he:"פסטה מלאה ברוטב רוזה",en:"Whole-wheat pasta in rosé sauce",emoji:"🍝",m:"ld",items:[["wholeWPasta",180],["tomatoSauce",80],["mz268",40],["mz423",20]]},
-  {id:"xCheesyMash",he:"פירה עם גבינה צהובה 5% וסלט",en:"Mash with 5% yellow cheese and salad",emoji:"🥔",m:"d",items:[["omMashed",200],["mz8608",40],["omIsraeliSalad",150]]},
-  {id:"xOmeletteSalad",he:"חביתה עם גבינה לבנה, סלט גדול ולחם",en:"Omelette with white cheese, a big salad and bread",emoji:"🍳",m:"ld",items:[["mz1570",60],["mz8952",50],["omIsraeliSalad",200],["wholeWheatBread",64]]},
+  {id:"xShakshukaFeta",he:"שקשוקה עם פטה ולחם",en:"Shakshuka with feta and bread",emoji:"🍳",m:"ld",items:[["omShakshuka",300],["fetaCheese",20],["omWhiteBread",64]]},
+  {id:"xPastaRosa",he:"פסטה ברוטב רוזה",en:"Pasta in rosé sauce",emoji:"🍝",m:"ld",items:[["omPasta",180],["tomatoSauce",80],["mz268",40],["mz423",20]]},
+  {id:"xCheesyMash",he:"פירה עם גבינה צהובה וסלט",en:"Mash with yellow cheese and salad",emoji:"🥔",m:"d",items:[["omMashed",200],["yellowCheese",40],["omIsraeliSalad",150]]},
+  {id:"xOmeletteSalad",he:"חביתה עם גבינה לבנה, סלט גדול ולחם",en:"Omelette with white cheese, a big salad and bread",emoji:"🍳",m:"ld",items:[["mz1570",60],["mz8952",50],["omIsraeliSalad",200],["omWhiteBread",64]]},
   {id:"xMajadraYogurt",he:"מג׳דרה עם יוגורט וסלט",en:"Majadra with yogurt and salad",emoji:"🍚",m:"ld",items:[["omMajadra",250],["mz62",150],["omIsraeliSalad",100]]},
   {id:"xQuinoaFeta",he:"סלט קינואה עם פטה וירקות",en:"Quinoa salad with feta and vegetables",emoji:"🥗",m:"ld",items:[["quinoaCooked",180],["fetaCheese",40],["cucumber",100],["tomato",100]]},
   {id:"xCottagePotato",he:"תפוח אדמה אפוי עם קוטג׳ ומלפפון",en:"Baked potato with cottage cheese and cucumber",emoji:"🥔",m:"d",items:[["potatoCooked",250],["mz503",120],["cucumber",100]]},
-  {id:"xPitaPizza",he:"פיצת פיתה מלאה עם מוצרלה וסלט",en:"Whole-pita pizza with mozzarella and salad",emoji:"🍕",m:"d",items:[["wholePita",90],["tomatoSauce",40],["mz423",50],["omIsraeliSalad",100]]},
+  {id:"xPitaPizza",he:"פיצת פיתה עם מוצרלה וסלט",en:"Pita pizza with mozzarella and salad",emoji:"🍕",m:"d",items:[["omPita",90],["tomatoSauce",40],["mz423",50],["omIsraeliSalad",100]]},
 ];
 const OMNI_MEAL_LETTER={breakfast:"b",snack:"s",lunch:"l",dinner:"d"};
 // סקירת דיאטן (אוק' 2026): כשהמטרה היא ירידה במשקל — ממתקים ופיצה לא מוצעים כארוחה שלמה (גם בצלחת הטיפוסית).
@@ -21222,6 +21222,9 @@ const OMNI_TREAT=new Set(["coffeeCake","cakeSlice","iceCream","bamba","cookies",
 const OMNI_HEALTHIER_X={xSteakPotato:["סטייק רזה (פילה או סינטה) בגריל, בלי שומן נראה","Lean steak (fillet or sirloin), grilled, no visible fat"],xBurgerBun:["לחמנייה מקמח מלא והרבה ירק","Whole-wheat bun and plenty of vegetables"],xMeatballsTomatoRice:["אורז מלא במקום לבן","Brown rice instead of white"],xWingsPotato:["חזה עוף במקום כנפיים — פחות שומן רווי","Chicken breast instead of wings — less saturated fat"],xPastaRosa:["שמנת לבישול 10% או יוגורט במקום 15%","10% cooking cream or yogurt instead of 15%"],xFishCakesRice:["קציצות דג אפויות במקום מטוגנות","Baked fish cakes instead of fried"],xMilkCornflakes:["דייסת שיבולת שועל במקום קורנפלקס","Oatmeal instead of cornflakes"],xPastramiSandwich:["חזה הודו צלוי ביתי במקום פסטרמה — פחות נתרן","Home-roasted turkey breast instead of pastrami — less sodium"],xSoyHoneyChicken:["רוטב סויה מופחת נתרן, אורז מלא","Low-sodium soy sauce, brown rice"],xGoulashMash:["תפוחי אדמה מבושלים במקום פירה עם חמאה","Boiled potatoes instead of buttery mash"],xLambCouscous:["נתח כבש רזה, קוסקוס מלא","Lean lamb cut, whole-wheat couscous"],xCheesyMash:["גבינה צהובה 5% בכמות קטנה, ועוד ירק","A little 5% yellow cheese, and more vegetables"]};
 const OMNI_HEALTHIER={meorav:["מעורב מחזה הודו בלבד, במעט שמן, עם הרבה סלט", "Turkey-breast-only mixed grill, little oil, plenty of salad"],kubbe:["קובה אפוי בתנור או קובה למרק במקום מטוגן", "Oven-baked or soup kubbeh instead of fried"],lasagna:["לזניה עם בשר רזה ושכבת ירקות, ומנה קטנה יותר", "Lasagna with lean meat and a vegetable layer, smaller portion"],liverMash:["כבד מוקפץ במעט שמן, עם ירקות במקום פירה", "Livers sautéed in little oil, with vegetables instead of mash"],sushi:["סושי עם אורז מלא ומעט רוטב סויה (נתרן)", "Sushi with brown rice and little soy sauce (sodium)"],sardinesBread:["סרדינים במים או ברוטב עגבניות, ולחם מלא", "Sardines in water or tomato sauce, with whole-wheat bread"],chickenSoup:["מרק ביתי עם פחות מלח ויותר ירקות", "Home-made soup with less salt and more vegetables"],gefilte:["גפילטע עם פחות סוכר, ולחם מלא במקום חלה", "Lower-sugar gefilte with whole-wheat bread instead of challah"],schnitzelRice:["שניצל אפוי בתנור (בלי טיגון), ואורז מלא","Oven-baked schnitzel (not fried), with brown rice"],schnitzelMash:["שניצל אפוי בתנור (בלי טיגון), ופירה עם שמן זית במקום חמאה","Oven-baked schnitzel, and mash with olive oil instead of butter"],shawarmaPita:["בלי צ'יפס, יותר סלט, ופיתה מלאה","No fries, more salad, and a whole-wheat pita"],shawarmaPlate:["סלט ותפוחי אדמה אפויים במקום צ'יפס","Salad and baked potatoes instead of fries"],burger:["לחמנייה מלאה, וסלט או ירקות קלויים במקום צ'יפס","Whole-wheat bun, and salad or roasted vegetables instead of fries"],steakFries:["תפוחי אדמה אפויים במקום צ'יפס, ומנת בשר של כ-120 גר'","Baked potatoes instead of fries, and a meat portion of about 120 g"],hotDogsMash:["בשר מעובד — עדיף עוף או הודו טרי","Processed meat — fresh chicken or turkey is better"],hotDogBun:["בשר מעובד — עדיף עוף או הודו טרי בלחמנייה מלאה","Processed meat — fresh chicken or turkey in a whole-wheat bun is better"],salamiSandwich:["בשר מעובד — עדיף ביצה, טונה או חומוס בלחם מלא","Processed meat — egg, tuna or hummus on whole-wheat bread is better"],pastramiSandwich:["בשר מעובד — עדיף ביצה, טונה או חזה עוף בלחם מלא","Processed meat — egg, tuna or chicken breast on whole-wheat bread is better"],omeletteDeli:["חביתה עם ירקות במקום פסטרמה, ולחם מלא","An omelette with vegetables instead of pastrami, and whole-wheat bread"],kebabRice:["קבב מעוף או הודו, ואורז מלא או בורגול","Chicken or turkey kebab, with brown rice or bulgur"],meatballs:["קציצות עוף או חצי עדשים, ופתיתים מחיטה מלאה","Chicken or half-lentil meatballs, with whole-wheat ptitim"],hamin:["פחות בשר, יותר שעועית וגריסים","Less meat, more beans and barley"],maqluba:["עוף בלי עור, אורז מלא ויותר ירקות","Skinless chicken, brown rice and more vegetables"],chickenLegs:["עוף בלי עור, ותפוחי אדמה בתנור עם מעט שמן","Skinless chicken, and oven potatoes with a little oil"],chickenRice:["אורז מלא או קינואה","Brown rice or quinoa"],pargiyot:["אורז מלא או קינואה","Brown rice or quinoa"],salmonRice:["בחירה טובה — אפשר אורז מלא","A good choice — brown rice works too"],tilapia:["בחירה טובה — אפשר עם ירקות אפויים","A good choice — with roasted vegetables too"],seaBream:["בחירה טובה — אפשר עם ירקות אפויים","A good choice — with roasted vegetables too"],pastaCream:["רוטב עגבניות וירקות במקום שמנת","Tomato and vegetable sauce instead of cream"],pastaTomato:["פסטה מחיטה מלאה וגבינה דלת שומן","Whole-wheat pasta and lower-fat cheese"],pizza:["בצק דק והרבה ירקות — משולש-שניים עם סלט","Thin crust and lots of vegetables — a slice or two with salad"],cheeseToast:["לחם מלא וגבינה 9%–15% במקום צהובה 28%","Whole-wheat bread and 9%–15% cheese instead of 28% yellow cheese"],burekas:["פשטידת ירקות או טוסט מלא במקום בורקס","A vegetable quiche or whole-wheat toast instead of burekas"],cornflakes:["דגני בוקר מלאים בלי סוכר, או שיבולת שועל","Unsweetened whole-grain cereal, or oats"],ilBreakfast:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],eggsCheese:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],omeletteSalad:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],rollCheese:["לחמנייה מלאה","A whole-wheat roll"],cottageSalad:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],shakshuka:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],omelettePita:["פיתה מלאה","A whole-wheat pita"],tunaPita:["טונה במים ופיתה מלאה","Tuna in water and a whole-wheat pita"],sabich:["חציל קלוי בתנור במקום מטוגן, ופיתה מלאה","Oven-roasted eggplant instead of fried, and a whole-wheat pita"],falafelPita:["פלאפל אפוי, יותר סלט, ופיתה מלאה","Baked falafel, more salad, and a whole-wheat pita"],coffeeCake:["קפה עם חלב ופרי או חופן אגוזים במקום עוגה","Coffee with milk, and fruit or a handful of nuts instead of cake"],cakeSlice:["פרי, יוגורט טבעי או חופן אגוזים","Fruit, plain yogurt or a handful of nuts"],cookies:["פרי, יוגורט טבעי או חופן אגוזים","Fruit, plain yogurt or a handful of nuts"],iceCream:["יוגורט טבעי עם פרי","Plain yogurt with fruit"],bamba:["חופן אגוזים או בוטנים לא מלוחים","A handful of unsalted nuts or peanuts"],chocoMilk:["חלב או משקה סויה בלי תוספת סוכר","Milk or soy drink without added sugar"],yogurtGranola:["יוגורט טבעי בלי סוכר ושיבולת שועל במקום גרנולה ממותקת","Unsweetened plain yogurt and oats instead of sweetened granola"],sweetYogurt:["יוגורט טבעי בלי סוכר ושיבולת שועל","Unsweetened plain yogurt and oats"],crackersCheese:["קרקרים מלאים","Whole-grain crackers"],cheeseSandwich:["לחם מלא וגבינה 9%–15%","Whole-wheat bread and 9%–15% cheese"]};
 Object.assign(OMNI_HEALTHIER,OMNI_HEALTHIER_X); // גרסה בריאה יותר למנות ההרחבה
+// בלי טיפ ייעודי: טיפ כללי מההחלפות של המצב הים-תיכוני שרלוונטיות למנה (לחם מלא במקום לבן, גבינה 5% במקום 28%…)
+const OMNI_SWAP_TIP={omWhiteBread:["לחם מלא במקום לבן","whole bread instead of white"],omPita:["פיתה מלאה","whole pita"],omBun:["לחם מלא במקום לחמנייה","whole bread instead of a bun"],omWhiteRice:["אורז מלא","brown rice"],omPasta:["פסטה מלאה","whole-wheat pasta"],yellowCheese:["גבינה צהובה 5% במקום 28%","5% yellow cheese instead of 28%"],omSchnitzel:["שניצל אפוי במקום מטוגן","baked instead of fried schnitzel"],mz503:["קוטג׳ 3%","3% cottage cheese"],mz8952:["גבינה לבנה 3%","3% white cheese"],mz435:["בולגרית 3%","3% Bulgarian cheese"],mz62:["יוגורט 0%","0% yogurt"],yogurtPlain3:["יוגורט 0%","0% yogurt"],milk3pct:["חלב 1%","1% milk"]};
+const omniHealthierOf=(dish,ings)=>{ if (!dish) return null; if (OMNI_HEALTHIER[dish.id]) return OMNI_HEALTHIER[dish.id]; const t=[...new Set((ings||[]).map(it=>it.fk).filter(fk=>OMNI_SWAP_TIP[fk]))].map(fk=>OMNI_SWAP_TIP[fk]).slice(0,3); /* לפי מה שבכרטיס בפועל — במצב ים-תיכוני כבר הוחלף */ return t.length?[t.map(x=>x[0]).join(" · "),t.map(x=>x[1]).join(" · ")]:null; };
 const omniById=id=>OMNI_MEALS.find(x=>x.id===id);
 // מקור הערכים (לבקשת המשתמש: "האם כל המנות בבישול ביתי?") — רוב המנות מבוססות על פריטי הכנה ביתית במאגר משרד הבריאות;
 // מנות שעיקרן מוצר מוכן מהמדף (נקניק, טונה משומרת, שוקו, חטיף, דגני בוקר) מסומנות "מוצר מוכן"
@@ -21280,14 +21283,18 @@ const omniDishHas=(dish,set)=>!!dish&&dish.items.some(([fk])=>set.has(fk)||set.h
 const omniHasYog=dish=>dish.items.some(([fk])=>/יוגורט|לבן|קוטג|אקטיביה|יופלה/.test((FDB[fk]||{}).he||""));
 const omniAddonOk=(dish,a)=>!dish||(!a.items.every(([fk])=>dish.items.some(([d])=>d===fk))&&!(a.id==="bread"&&(omniDishHas(dish,OMNI_BREAD)||dish.items.some(([fk])=>/^(wholeWheatBread|wholePita|omBun|omPita|omWhiteBread)$/.test(fk))))&&!(a.id==="yogurt"&&omniHasYog(dish))&&!(KOSHER&&omniKosherConflict([...dish.items,...a.items])));
 const OMNI_SWAPS={omWhiteRice:"brownRiceCooked",omWhiteBread:"wholeWheatBread",omPita:"wholePita",omPasta:"wholeWPasta"};
+// מצב ים-תיכוני (לבקשת המשתמש, דצמבר 2026 — ברירת המחדל "טיפוסי"): רק מי שסימן במפורש. במחקר עם מרשם פעיל, כשלא נבחר — ים-תיכוני כמו קודם
+function omniMedOn(p){ return !!p&&(p.omniMed===true||(p.omniMed==null&&rxActive(p))); }
 // ===== תכנון ים-תיכוני לפי משרד הבריאות (לבקשת המשתמש, אוק' 2026; כבוי כברירת מחדל — profile.omniMed) =====
 // מקור: ההמלצות התזונתיות של משרד הבריאות (2019): בשר אדום עד 300 גרם בשבוע; להימנע מבשר מעובד; עוף/הודו כ-2–3 מנות
 // בשבוע; דג (מקור לאומגה 3, טרי/קפוא) לפחות פעם בשבוע; עד ביצה ביום; מוצרי חלב דלי שומן, עדיף מותססים (2–3 מנות ביום —
 // לבחירת המשתמש); קטניות כתחליף למנה בשרית; דגנים מלאים; 5 ירקות ו-2–3 פירות ביום; חופן אגוזים ביום; בלי סוכר מוסף
-const OMNI_MED_SWAPS={...OMNI_SWAPS,yogurtPlain3:"yogurtGreek",milk3pct:"milk1pct"}; // דגן מלא + חלב דל שומן
+const OMNI_MED_SWAPS={...OMNI_SWAPS,yogurtPlain3:"yogurtGreek",milk3pct:"milk1pct",yellowCheese:"mz8608",omSchnitzel:"mz9755",mz503:"mz500",mz8952:"mz533",mz435:"mz419",mz62:"mz110",omBun:"wholeWheatBread"}; // דגן מלא + חלב דל שומן; גבינות 5%/3%, שניצל אפוי (הרחבה, דצמבר 2026) // דגן מלא + חלב דל שומן
 const OMNI_MED_ALL_SWAPS=new Set(Object.keys(OMNI_MED_SWAPS));
 // סוג המנה (לפי רכיבי החלבון): fish / poultry / red / other; x = לא מוצעת במצב הים-תיכוני (בשר מעובד, ממתקים ומזון מעובד)
+const OMNI_MED_X_NEW=["xPastramiSandwich","xMilkCornflakes","xWingsPotato","xBurgerBun","xFishCakesRice"]; // מנות ההרחבה שלא מוצעות במצב ים-תיכוני (מעובד, מטוגן, דגני בוקר מעובדים)
 const OMNI_MED_X=new Set(["kubbe","hotDogsMash","hotDogBun","pastramiSandwich","salamiSandwich","omeletteDeli","chocoMilk","iceCream","cakeSlice","bamba","cookies","coffeeCake","cornflakes","sweetYogurt","pizza","burekas","crackersCheese","pastaCream","burger","steakFries","shawarmaPlate"]); // גם מנות עם צ׳יפס ורוטב שמנת
+OMNI_MED_X_NEW.forEach(id=>OMNI_MED_X.add(id));
 const OMNI_CH_D={}; const omniChDens=dish=>{ if (OMNI_CH_D[dish.id]!=null) return OMNI_CH_D[dish.id]; const t=dish.items.reduce((a,[fk,g])=>{ const n=ingNut(fk,g); a.k+=n.kcal||0; a.ch+=n.cholesterol||0; return a; },{k:0,ch:0}); return (OMNI_CH_D[dish.id]=t.k>0?t.ch/t.k*1000:0); }; // כולסטרול (מ״ג) ל-1,000 קק״ל
 const OMNI_NA_D={}; const omniNaDens=dish=>{ if (OMNI_NA_D[dish.id]!=null) return OMNI_NA_D[dish.id]; const t=dish.items.reduce((a,[fk,g])=>{ const n=ingNut(fk,g); a.k+=n.kcal||0; a.na+=n.sodium||0; return a; },{k:0,na:0}); return (OMNI_NA_D[dish.id]=t.k>0?t.na/t.k*1000:0); }; // נתרן (מ״ג) ל-1,000 קק״ל
 const omniMedKind=dish=>{ const gs=new Set(dish.items.map(([fk])=>(OMNI_GROUP[fk]||[])[0]).filter(Boolean)); return gs.has("fish")?"fish":gs.has("red")?"red":gs.has("poultry")?"poultry":"other"; };
@@ -21519,33 +21526,31 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
   const fresh1=(list,dk,m)=>{ const dy=dayIdsOf(dk,m); const a=list.filter(x=>!dy.has(x.id)); const b=a.filter(x=>!used.has(x.id)); return b.length?b:a; };
   // מצב ים-תיכוני: לכל ארוחת צהריים/ערב "משלי" בשבוע נקבע מראש סוג מנה — דג (1–2 בשבוע), עוף/הודו (2–3), בשר אדום
   // (רק כל עוד הסך בשבוע עד 300 גרם נא), והשאר — קטניות, חלב, פסטה, ביצה או עוד דג. מנות קיימות שנשמרות נספרות
-  // גם במצב הרגיל (לבקשת המשתמש — תפריט שרובו מן החי): בשר אדום עד 500 גר׳ מבושל בשבוע (WCRF; כ-700 גר׳ נא), מנה מעובדת
-  // (נקניק) אחת לכל היותר, ולפחות 2 מנות דג כשיש 4 ארוחות צהריים/ערב "משלי" ומעלה
-  const role={}; let redRaw=0, nFish=0, nPoul=0, procN=0; const RED_CAP=med?300:700, PROC_CAP=1;
+  // במצב הטיפוסי (ברירת המחדל, לבקשת המשתמש): בלי כיוון ליעדים בריאותיים — המנות כמו שאוכלים, והפערים מוצגים במעקב ובדוח.
+  // הכללים הבריאותיים (בשר אדום, מעובד, דג, נתרן, כולסטרול) — רק במצב הים-תיכוני
+  const role={}; let redRaw=0, nFish=0, nPoul=0, procN=0; const RED_CAP=300, PROC_CAP=0;
   const isProcDish=x=>x.items.some(([fk])=>(OMNI_GROUP[fk]||[])[0]==="processed");
   for (let d=0; d<7; d++) MEAL_KEYS.forEach(mk=>{ const a=(out[`d${d}`]||{})[mk]; const dd=omniById(omniIdOf(a)); if (!dd||todo.some(([x,m])=>x===`d${d}`&&m===mk)) return; redRaw+=omniRedRawG(a); const k=omniMedKind(dd); if (k==="fish") nFish++; if (k==="poultry") nPoul++; if (isProcDish(dd)) procN++; });
-  { const ld=todo.filter(([,mk])=>mk==="lunch"||mk==="dinner").sort(()=>Math.random()-0.5);
-    const wantFish=Math.max(0,(ld.length>=4?2:ld.length>=2?1:0)-nFish), wantPoul=med?Math.max(0,Math.min(3,2+(ld.length>=8?1:0))-nPoul):0;
+  if (med){ const ld=todo.filter(([,mk])=>mk==="lunch"||mk==="dinner").sort(()=>Math.random()-0.5);
+    const wantFish=Math.max(0,(ld.length>=4?2:1)-nFish), wantPoul=Math.max(0,Math.min(3,2+(ld.length>=8?1:0))-nPoul);
     ld.forEach(([dk,mk],i)=>{ role[dk+mk]=i<wantFish?"fish":i<wantFish+wantPoul?"poultry":"free"; }); }
   // נתרן (לבקשת המשתמש — שבוע שרובו מן החי עבר את התקרה): מעדיפים מנות שצפיפות הנתרן שלהן עד 2.2 גר׳ ל-1,000 קק״ל
   const naOk=x=>omniNaDens(x)<=2200;
-  const medAllow0=(dk,mk)=>{ const r=role[dk+mk]; const procOk=x=>!(isProcDish(x)&&procN>=PROC_CAP);
+  const medAllow0=(dk,mk)=>{ if (!med) return null; const r=role[dk+mk];
     if (r==="fish") return x=>omniMedKind(x)==="fish"; if (r==="poultry") return x=>omniMedKind(x)==="poultry";
-    if (med){ if (r==="free") return x=>{ const k=omniMedKind(x); return k==="other"||k==="fish"||(k==="red"&&redRaw<300-120); };
-      return x=>omniMedKind(x)!=="red"; } // בוקר/ביניים — בלי בשר אדום
-    if (r==="free") return x=>procOk(x)&&!(omniMedKind(x)==="red"&&redRaw>=RED_CAP-150);
-    return x=>procOk(x)&&omniMedKind(x)!=="red"; };
+    if (r==="free") return x=>{ const k=omniMedKind(x); return k==="other"||k==="fish"||(k==="red"&&redRaw<300-120); };
+    return x=>omniMedKind(x)!=="red"; }; // בוקר/ביניים — בלי בשר אדום
   // כולסטרול: תקציב יומי של כ-300 מ״ג — מנה שתחרוג מהיתרה של היום נדחית כשיש חלופה. הסינון בשכבות: אם אין מנה שעומדת
   // בכולם, מוותרים קודם על הכולסטרול, ואחר כך על הנתרן — כללי בשר אדום, מעובד ודג נשמרים
   const dayCh=dk=>MEAL_KEYS.reduce((a,m2)=>a+(out[dk][m2]||[]).reduce((b,it)=>b+(ingNut(it.fk,it.g,it.soaked).cholesterol||0),0),0);
-  const allowFor=(dk,mk,mt,egg)=>{ const f=medAllow0(dk,mk)||(()=>true); const left=300-dayCh(dk); const chOk=x=>omniChDens(x)*(mt||500)/1000<=Math.max(60,left);
+  const allowFor=(dk,mk,mt,egg)=>{ if (!med) return null; const f=medAllow0(dk,mk)||(()=>true); const left=300-dayCh(dk); const chOk=x=>omniChDens(x)*(mt||500)/1000<=Math.max(60,left);
     const c=omniCands(mk,excl,egg,med); return [x=>f(x)&&naOk(x)&&chOk(x),x=>f(x)&&naOk(x),f].find(t=>c.some(t)); };
   for (const [dk,mks] of Object.entries(byDay)){ const order=[...mks].sort((a,b)=>(MEAL_DAY_SHARE[a]||0.31)-(MEAL_DAY_SHARE[b]||0.31)); // ביניים קודם
     order.forEach((mk,i)=>{ const rest=order.slice(i); const mt=omniDayMealTargets(out[dk],rest,target)[mk]; /* יעד מחושב מחדש אחרי כל ארוחה — עיגול ליחידות שלמות נספג בארוחות הבאות */
       const egg=MEAL_KEYS.some(m2=>m2!==mk&&omniHasEgg(out[dk][m2]));
       const fav=MEAL_KEYS.flatMap(m2=>(out[dk][m2]||[]).map(x=>x.fk)).filter(fk=>OMNI_FRUIT.has(fk)), bo1={...(bo||{}),avoid:fav};
       let dish=omniPick(mk,excl,used,null,egg,med,allowFor(dk,mk,mt,egg),mt,dayIdsOf(dk,mk)); let built=dish?omniBuildMeal(dish,mk,target,excl,mt,bo1):[];
-      if (dish&&omniMedKind(dish)==="red"&&redRaw+omniRedRawG(built)>RED_CAP){ const alt=omniPick(mk,excl,used,null,egg,med,x=>{ const k=omniMedKind(x); return (k==="other"||k==="fish"||k==="poultry")&&!(isProcDish(x)&&procN>=PROC_CAP); },mt,dayIdsOf(dk,mk)); if (alt){ dish=alt; built=omniBuildMeal(alt,mk,target,excl,mt,bo1); } }
+      if (med&&dish&&omniMedKind(dish)==="red"&&redRaw+omniRedRawG(built)>RED_CAP){ const alt=omniPick(mk,excl,used,null,egg,med,x=>{ const k=omniMedKind(x); return (k==="other"||k==="fish"||k==="poultry")&&!(isProcDish(x)&&procN>=PROC_CAP); },mt,dayIdsOf(dk,mk)); if (alt){ dish=alt; built=omniBuildMeal(alt,mk,target,excl,mt,bo1); } }
       if (dish){ redRaw+=omniRedRawG(built); if (isProcDish(dish)) procN++; }
       out[dk][mk]=built; if (dish) used.add(dish.id); });
     // מצב ים-תיכוני, ברמת היום: 2–3 מנות חלב (כשחסר — גביע יוגורט 0% לצד מנה משלי) וחופן אגוזים (כשאין ביום)
@@ -22510,7 +22515,7 @@ function buildPractitionerReportHTML({lang,profile,dri,hp,target,hist,weekStart,
     // מגמת חלק צמחי — עד 6 שבועות עד השבוע המדווח (המלצת דיאטנית: הנתון המרכזי לאוכלי כל)
     const wks=[]; for (let i=5;i>=0;i--){ const d0=new Date(weekStart+"T12:00:00"); d0.setDate(d0.getDate()-7*i); const w=d0.toISOString().slice(0,10); const sm=trackWeekSummary(hist||{},weekStartKey(w),today); if (!sm.docs.length) continue; const t=sm.om?(sm.om.plant.kcal+sm.om.omni.kcal):0; const sp=String(sm.startKey).split("-"); wks.push(`${esc(sp.length===3?`${+sp[2]}.${+sp[1]}`:sm.startKey)}: ${sm.om&&t>0?pc(sm.om.plant.kcal,t):100}%`); }
     return `<h2>${he0?"אוכל/ת הכל — ארוחות צמחיות מול מן החי (בפועל)":"Omnivore — plant vs animal-based meals (actual)"}</h2>
-<div class="box"><p><b>${he0?`חלק צמחי: ${ps}% מהקלוריות`:`Plant share: ${ps}% of calories`}</b>${wks.length>1?` · ${he0?"מגמה":"Trend"}: ${wks.join(" → ")}`:""}</p>
+<div class="box"><p class="muted">${he0?(omniMedOn(profile)?"מצב התפריט מן החי: ים-תיכוני (לפי המלצות משרד הבריאות).":"מצב התפריט מן החי: טיפוסי — כמו שנוהג לאכול בישראל (סקר מב״ת), בלי כיוון ליעדים; הפערים מהמומלץ — למטה."):(omniMedOn(profile)?"Animal-based menu mode: Mediterranean (Ministry of Health recommendations).":"Animal-based menu mode: typical — as people usually eat in Israel (MABAT survey), not steered to targets; gaps from recommendations below.")}</p><p><b>${he0?`חלק צמחי: ${ps}% מהקלוריות`:`Plant share: ${ps}% of calories`}</b>${wks.length>1?` · ${he0?"מגמה":"Trend"}: ${wks.join(" → ")}`:""}</p>
 <p>${he0?`בשר מעובד: ${o.procG?`כ-${f0(o.procG*7/n)} גרם בשבוע, ב-${o.procN} ארוחות (WCRF: להמעיט ככל האפשר)`:"לא נרשם"}. יעדי ברזל ואבץ הותאמו לחלק הצמחי (מקדמי הספיגה הצמחיים ×1.8/×1.5 חלים רק עליו).`:`Processed meat: ${o.procG?`about ${f0(o.procG*7/n)} g a week, in ${o.procN} meals (WCRF: as little as possible)`:"none logged"}. Iron and zinc targets are adjusted to the plant share (the plant absorption factors ×1.8/×1.5 apply only to it).`}</p></div><p class="muted">${he0?`${o.plant.n} ארוחות צמחיות ו-${o.omni.n} ארוחות מן החי ב-${n} ימים שתועדו. ערכי המנות מן החי — הערכה לפי מנות נפוצות.`:`${o.plant.n} plant-based and ${o.omni.n} animal-based meals on ${n} logged days. Animal-based dish values are estimates from common portions.`}</p>
 <table><thead><tr><th></th><th class="num">${he0?"צמחי":"Plant"}</th><th class="num">${he0?"מן החי":"Animal"}</th><th class="num">${he0?"חלק מן החי":"Animal share"}</th></tr></thead><tbody>${rows.map(([k,l])=>`<tr><td>${esc(l)}</td><td class="num">${f0(o.plant[k])}</td><td class="num">${f0(o.omni[k])}</td><td class="num">${pc(o.omni[k],tot(k))}%</td></tr>`).join("")}</tbody></table>
 <p>${he0?`שומן רווי: ${fmtN(sat,1)}% מהקלוריות (מומלץ פחות מ-10%). בשר אדום: כ-${f0(o.redG*7/n)} גרם בשבוע (מומלץ עד 350–500). דגים: ${fmtN(o.fishN*7/n,1)} ארוחות בשבוע (מומלץ לפחות 2).`:`Saturated fat: ${fmtN(sat,1)}% of calories (recommended under 10%). Red meat: about ${f0(o.redG*7/n)} g a week (recommended up to 350–500). Fish: ${fmtN(o.fishN*7/n,1)} meals a week (recommended at least 2).`}</p>`; })();
@@ -22745,7 +22750,7 @@ function BloodTestReminder({today,lang,state,setState}){
     {due&&<div style={{fontSize:13,color:"#a6440f",marginTop:5}}>{he?"⏰ עברה יותר משנה — כדאי לתאם בדיקות דם עם הרופא/ה.":"⏰ It's been over a year — worth scheduling blood tests with your doctor."}</div>}
   </div>);
 }
-function WeeklyTrackingPanel({hist,today,lang,dri,profile,alerts,restInfo,onUpdateRest,mealGapOf,onReport,simple,embedWk,target}){
+function WeeklyTrackingPanel({hist,today,lang,dri,profile,alerts,restInfo,onUpdateRest,mealGapOf,onReport,simple,embedWk,target,onMed}){
   const he=lang==="he";
   const curStart=weekStartKey(today);
   const weeks=useMemo(()=>{ const s=new Set(Object.keys(hist||{}).map(weekStartKey)); s.add(curStart); return [...s].sort().reverse(); },[hist,curStart]);
@@ -22782,11 +22787,11 @@ function WeeklyTrackingPanel({hist,today,lang,dri,profile,alerts,restInfo,onUpda
     if ((sum.P.kcal||0)>0 && (sum.A.kcal||0)>sum.P.kcal*1.15) lines.push(simpleLine("🙂",he?"אכלתם קצת יותר מהמתוכנן — אין צורך לצמצם בימים הבאים; ממשיכים לפי התפריט, והשקילה השבועית תכייל את היעד.":"You ate a bit more than planned — no need to cut back in the coming days; keep to the menu, and the weekly weigh-in will calibrate the target.","#1E3A2B"));
     lines.push(<div key="n" style={{fontSize:14,color:"#34443b",marginTop:4}}>{sum.assumed?(he?`לפי ${n} ימים: ${n-sum.assumed} תועדו, ו-${sum.assumed} חושבו לפי התפריט (לא תועדו).`:`Based on ${n} days: ${n-sum.assumed} logged, and ${sum.assumed} counted from the menu (not logged).`):he?`לפי מה שנאכל בפועל ב-${n} הימים שתועדו.`:`Based on what you actually ate on the ${n} logged days.`}</div>);
     const canRest=isCur&&restInfo&&restInfo.deficits.length>0&&restInfo.n>0;
-    return (<SimpleShell lang={lang} title={he?"📊 השבוע שלי":"📊 My week"} full={<WeeklyTrackingPanel hist={hist} today={today} lang={lang} dri={dri} profile={profile} alerts={alerts} restInfo={restInfo} onUpdateRest={onUpdateRest} mealGapOf={mealGapOf} embedWk={wk} target={target}/>}>
+    return (<SimpleShell lang={lang} title={he?"📊 השבוע שלי":"📊 My week"} full={<WeeklyTrackingPanel onMed={v=>setProfile(p=>({...p,omniMed:v}))} hist={hist} today={today} lang={lang} dri={dri} profile={profile} alerts={alerts} restInfo={restInfo} onUpdateRest={onUpdateRest} mealGapOf={mealGapOf} embedWk={wk} target={target}/>}>
       {lines.map((l,i)=><Fragment key={i}>{l}</Fragment>)}
       {canRest&&<button onClick={onUpdateRest} style={{width:"100%",marginTop:6,padding:"10px 0",borderRadius:10,border:"1px solid #d9c2a3",background:"#F7EFE3",color:"#6b4a30",fontSize:13.5,fontWeight:800,cursor:"pointer"}}>{he?`📋 עדכן את שאר השבוע (${restInfo.n} ימים)`:`📋 Update the rest of the week (${restInfo.n} days)`}</button>}
       {canRest&&<div style={{fontSize:12,color:"#5B6B62",marginTop:4,lineHeight:1.5}}>{he?"ויטמינים ומינרלים אפשר להשלים חלקית בימים שנותרו; קלוריות וחלבון לא משלימים בדיעבד.":"Vitamins and minerals can be partly made up in the remaining days; calories and protein aren't made up afterwards."}</div>}
-      {sum.om&&<div style={{marginTop:8}}><OmniSummaryPanel trend={plantTrend} data={sum.om} days={n} target={target} profile={profile} lang={lang} title={he?"🍖 אוכל/ת הכל — השבוע בפועל":"🍖 I eat everything — this week, actual"} note={he?`${n===1?"ביום אחד שתועד":`ב־${n} ימים שתועדו`}${sum.assumed?" (כולל ימים שחושבו לפי התפריט)":""}`:`on ${n} logged days${sum.assumed?" (including days counted from the menu)":""}`}/></div>}
+      {sum.om&&<div style={{marginTop:8}}><OmniSummaryPanel onMed={onMed} trend={plantTrend} data={sum.om} days={n} target={target} profile={profile} lang={lang} title={he?"🍖 אוכל/ת הכל — השבוע בפועל":"🍖 I eat everything — this week, actual"} note={he?`${n===1?"ביום אחד שתועד":`ב־${n} ימים שתועדו`}${sum.assumed?" (כולל ימים שחושבו לפי התפריט)":""}`:`on ${n} logged days${sum.assumed?" (including days counted from the menu)":""}`}/></div>}
       {sum.upfPct!=null&&<div data-upf-week style={{marginTop:8,fontSize:12.5,color:"#1E3A2B",background:"#F5F8F4",border:"1px solid #CFDCCF",borderRadius:10,padding:"7px 10px",lineHeight:1.45}}>🥨 {he?`מזון מעובד מאוד: ${sum.upfPct}% מהקלוריות השבוע`:`Ultra-processed food: ${sum.upfPct}% of calories this week`}<span style={{color:"#6B7C72"}}>{sum.upfPct<=10?(he?" — מעט, כל הכבוד.":" — very little, well done."):sum.upfPct<=25?(he?" — אפשר להחליף חלק במזון מלא.":" — some could be swapped for whole foods."):(he?" — כדאי להחליף חלק במזון מלא: פירות, אגוזים, לחם מלא, מנה ביתית.":" — worth swapping some for whole foods: fruit, nuts, whole bread, a home-cooked dish.")}</span></div>}
     </SimpleShell>); })();
   return (
@@ -22826,7 +22831,7 @@ function WeeklyTrackingPanel({hist,today,lang,dri,profile,alerts,restInfo,onUpda
               <div style={{fontSize:12.5,color:"#256428",fontWeight:700}}>{he?"✓ השבוע בכיוון הנכון — אין צורך לעדכן.":"✓ The week is on track — no update needed."}</div>
             )}
           </div>)}
-        {sum.om&&<div style={{marginTop:8}}><OmniSummaryPanel trend={plantTrend} data={sum.om} days={n} target={target} profile={profile} lang={lang} title={he?"🍖 אוכל/ת הכל — השבוע בפועל":"🍖 I eat everything — this week, actual"} note={he?`${n===1?"ביום אחד שתועד":`ב־${n} ימים שתועדו`}${sum.assumed?" (כולל ימים שחושבו לפי התפריט)":""}`:`on ${n} logged days${sum.assumed?" (including days counted from the menu)":""}`}/></div>}
+        {sum.om&&<div style={{marginTop:8}}><OmniSummaryPanel onMed={onMed} trend={plantTrend} data={sum.om} days={n} target={target} profile={profile} lang={lang} title={he?"🍖 אוכל/ת הכל — השבוע בפועל":"🍖 I eat everything — this week, actual"} note={he?`${n===1?"ביום אחד שתועד":`ב־${n} ימים שתועדו`}${sum.assumed?" (כולל ימים שחושבו לפי התפריט)":""}`:`on ${n} logged days${sum.assumed?" (including days counted from the menu)":""}`}/></div>}
         {sum.upfPct!=null&&<div data-upf-week style={{marginTop:8,fontSize:12.5,color:"#1E3A2B",background:"#F5F8F4",border:"1px solid #CFDCCF",borderRadius:10,padding:"7px 10px",lineHeight:1.45}}>🥨 {he?`מזון מעובד מאוד: ${sum.upfPct}% מהקלוריות השבוע`:`Ultra-processed food: ${sum.upfPct}% of calories this week`}<span style={{color:"#6B7C72"}}>{sum.upfPct<=10?(he?" — מעט, כל הכבוד.":" — very little, well done."):sum.upfPct<=25?(he?" — אפשר להחליף חלק במזון מלא.":" — some could be swapped for whole foods."):(he?" — כדאי להחליף חלק במזון מלא: פירות, אגוזים, לחם מלא, מנה ביתית.":" — worth swapping some for whole foods: fruit, nuts, whole bread, a home-cooked dish.")}</span></div>}
         <div style={card}>
           <div style={{fontSize:13,fontWeight:800,color:"#1E3A2B",marginBottom:4}}>{he?"🍽 מאקרו — מתוכנן מול בפועל":"🍽 Macros — planned vs actual"}</div>
@@ -23415,22 +23420,24 @@ function omniMerge(recs){ const z=()=>({n:0,...Object.fromEntries(OMNI_SUM_KEYS.
   (recs||[]).forEach(r=>{ if (!r) return; any=true; ["n",...OMNI_SUM_KEYS].forEach(k=>{ out.plant[k]+=r.p?.[k]||0; out.omni[k]+=r.o?.[k]||0; }); ["redG","fishN","redN","poultryN","procG","procN","dairyP"].forEach(k=>{ out[k]+=r[k]||0; }); });
   return any&&out.omni.n?out:null; }
 // כרטיס הסיכום — בלשונית התזונה (מתוכנן/בפועל) ובמעקב השבועי. days — מספר ימי השבוע שהסיכום מכסה (לממוצע יומי)
-function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTotals,onGoal}){
+function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTotals,onGoal,onMed}){
   const he=lang==="he"; const [det,setDet]=useState(false); const [open,setOpen]=useState(false); /* מקופל כברירת מחדל (לבקשת המשתמש) */ if (!data||!data.omni.n) return null; /* פירוט מקופל (לבקשת המשתמש: לפשט — רוב המשתמשים מסתפקים בתקציר) */
   const P=data.plant, O=data.omni, tot=k=>(P[k]||0)+(O[k]||0), pct=(a,b)=>b>0?Math.round(a/b*100):0;
   const d=Math.max(1,days||7), f0=v=>fmtN(v,0), f1=v=>fmtN(v,Math.abs(v)<10?1:0);
   const satPct=tot("kcal")>0?tot("satFat")*9/tot("kcal")*100:0, fibDay=tot("fiber")/d, fibT=fiberTargetsOf(target,profile?.age), naDay=tot("sodium")/d;
-  const med=!!profile&&profile.omniMed!==false; /* ים-תיכוני (משרד הבריאות) — רשימה אחת, בלי כפילות WCRF */
+  const med=omniMedOn(profile); /* ים-תיכוני (משרד הבריאות) — רשימה אחת, בלי כפילות WCRF */
   const red7=data.redG*7/d, fish7=data.fishN*7/d, naCapP=resolveHealthProfile(profile||{}).sodiumMax||2300; // תקרת נתרן לפי הפרופיל (יתר לחץ דם / 65+ — 2,000)
   const rows=[["kcal",he?"קלוריות":"Calories",he?"קק״ל":"kcal"],["protein",he?"חלבון":"Protein",he?"גר׳":"g"],["fiber",he?"סיבים":"Fiber",he?"גר׳":"g"],["satFat",he?"שומן רווי":"Saturated fat",he?"גר׳":"g"],["cholesterol",he?"כולסטרול":"Cholesterol",he?"מ״ג":"mg"],["sodium",he?"נתרן":"Sodium",he?"מ״ג":"mg"]];
   const th={fontSize:11.5,color:"#2F3B34",fontWeight:700,padding:"4px 3px",textAlign:"center"}, td={fontSize:12.5,color:"#1E3A2B",padding:"5px 3px",textAlign:"center",borderTop:"1px solid #EFEBE3"};
   const chk=(ok,txt)=><div style={{fontSize:12.5,color:ok==null?"#34443b":ok?"#2e7d32":"#a6440f",lineHeight:1.5,marginTop:3}}>{ok==null?"•":ok?"✓":"⚠"} {txt}</div>;
   const wk=d>=4; // פחות מ-4 ימים — לא מחשבים "לשבוע" (יום אחד עם דג ≠ 7 ארוחות דגים בשבוע); מציגים את מה שהיה בפועל
+  // מספר הפערים מהמומלץ (לבקשת המשתמש — במצב הטיפוסי התפריט כמו שנוהג לאכול, והמשתמש צריך לראות את הפערים גם כשהפאנל מקופל)
+  const gapN=[naDay>naCapP*1.01, data.procG>0, satPct>=10, wk&&(med?data.redG/OMNI_RAW_F*7/d>300:red7>500), fibDay<fibT.min, wk&&fish7<(med?1:2)].filter(Boolean).length;
   const dTxt=he?(d===1?"ביום אחד":`ב־${f0(d)} ימים`):(d===1?"in one day":`in ${f0(d)} days`);
   return(
     <div data-omni-summary style={{background:"#FFFFFF",borderRadius:12,padding:"10px 12px",border:"1px solid #e3cfb2",marginBottom:10}}>
       <div style={{fontSize:14,fontWeight:800,color:"#1E3A2B",marginBottom:2}}>{title||(he?"🌿 צמחי מול 🍖 מן החי — השבוע":"🌿 Plant vs 🍖 animal-based — this week")}</div>
-      {!open?<button data-omni-open onClick={()=>setOpen(true)} aria-expanded={false} style={{width:"100%",display:"flex",alignItems:"center",gap:8,padding:"7px 9px",marginTop:4,borderRadius:9,border:"1px solid #cfe3cb",background:"#EEF6EC",color:"#1E3A2B",fontSize:13,fontWeight:700,cursor:"pointer",textAlign:"start"}}><span style={{fontSize:18,fontWeight:900,color:"#1E5631"}}>{pct(P.kcal,tot("kcal"))}%</span><span style={{flex:1}}>{he?"🌿 חלק צמחי — מהקלוריות":"🌿 Plant share — of calories"}{(+profile?.plantGoal||0)>0&&<span style={{fontWeight:600,color:"#4A5A50"}}>{he?` · יעד ${profile.plantGoal}%`:` · goal ${profile.plantGoal}%`}</span>}</span><span>▼</span></button>:<>
+      {!open?<button data-omni-open onClick={()=>setOpen(true)} aria-expanded={false} style={{width:"100%",display:"flex",alignItems:"center",gap:8,padding:"7px 9px",marginTop:4,borderRadius:9,border:"1px solid #cfe3cb",background:"#EEF6EC",color:"#1E3A2B",fontSize:13,fontWeight:700,cursor:"pointer",textAlign:"start"}}><span style={{fontSize:18,fontWeight:900,color:"#1E5631"}}>{pct(P.kcal,tot("kcal"))}%</span><span style={{flex:1}}>{he?"🌿 חלק צמחי — מהקלוריות":"🌿 Plant share — of calories"}{(+profile?.plantGoal||0)>0&&<span style={{fontWeight:600,color:"#4A5A50"}}>{he?` · יעד ${profile.plantGoal}%`:` · goal ${profile.plantGoal}%`}</span>}{gapN>0&&<span data-omni-gapn style={{fontWeight:700,color:"#a6440f"}}>{he?` · ⚠ ${gapN} ${gapN===1?"פער":"פערים"} מהמומלץ`:` · ⚠ ${gapN} gap${gapN===1?"":"s"} from recommendations`}</span>}</span><span>▼</span></button>:<>
       <button onClick={()=>setOpen(false)} aria-expanded={true} style={{border:"none",background:"none",color:"#15507a",fontSize:12,fontWeight:700,cursor:"pointer",padding:"0 0 4px"}}>{he?"▲ קפל":"▲ Collapse"}</button>
       <div style={{fontSize:11.5,color:"#4A5A50",marginBottom:6,lineHeight:1.45}}>{he?`${P.n===1?"ארוחה צמחית אחת":`${P.n} ארוחות צמחיות`} ו־${O.n===1?"ארוחה אחת מן החי":`${O.n} ארוחות מן החי`}${note?` ${note}`:""}. ערכי המנות מן החי — הערכה לפי מנות נפוצות (מאגר משרד הבריאות; יוד — ממאגר היוד האמריקאי USDA. ערכים חסרים נספרים כאפס).`:`${P.n} plant-based meals and ${O.n} animal-based meals${note?` ${note}`:""}. Animal-based dish values are estimates from common portions (Ministry of Health database; iodine — from the US USDA iodine database. Missing values count as zero).`}</div>
       {/* חלק צמחי — הנתון המרכזי (המלצת דיאטנית): אחוז הקלוריות מארוחות צמחיות, ומגמה שבועית כשיש היסטוריה */}
@@ -23465,6 +23472,9 @@ function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTota
           {(()=>{ if (!wkTotals) return null; const dri=getDRI(profile?.age||35,profile?.sex||"male",profile?.pregnant,menoArgOf(profile)); const und=k=>typeof OMNI_UNDER!=="undefined"&&OMNI_UNDER.has(k);
             const lowM=MICRO_KEYS.filter(k=>!["vitB12","vitD","sodium"].includes(k)&&dri[k]&&!und(k)&&DRI_LABELS[k]&&(wkTotals[k]||0)/d<dri[k].warn);
             return lowM.length?<div data-omni-micro style={{fontWeight:600,color:"#8a3408",marginTop:4}}>💊 {he?`בוויטמינים ובמינרלים: ${lowM.length} לחיזוק — ${lowM.map(k=>DRI_LABELS[k].he).join(", ")} (בפירוט למטה).`:`Vitamins and minerals: ${lowM.length} to boost — ${lowM.map(k=>DRI_LABELS[k].en).join(", ")} (details below).`}</div>:null; })()}</div>; })()}
+      {!med&&onMed&&<div data-omni-mode style={{fontSize:12.5,color:"#1E3A2B",background:"#F7F5EF",border:"1px solid #E2DED4",borderRadius:9,padding:"6px 9px",marginBottom:8,lineHeight:1.5}}>
+        {he?"🍽 התפריט מן החי בנוי כמו שנוהג לאכול בישראל (מצב טיפוסי), ולכן ייתכנו פערים מהמומלץ.":"🍽 The animal-based menu follows how people usually eat in Israel (typical mode), so it may fall short of recommendations."}
+        <button data-omni-to-med onClick={()=>onMed(true)} style={{display:"block",marginTop:5,padding:"5px 10px",borderRadius:9,border:"1px solid #d5e3c4",background:"#F3F7EC",color:"#1E5631",fontSize:12.5,fontWeight:800,cursor:"pointer"}}>🫒 {he?"תפריט ים-תיכוני שסוגר את הפערים (מהתכנון הבא)":"A Mediterranean menu that closes the gaps (from the next plan)"}</button></div>}
       <button data-omni-det onClick={()=>setDet(v=>!v)} aria-expanded={det} style={{width:"100%",padding:"7px 0",borderRadius:9,border:"1px solid #D9D3C5",background:"#FBFAF7",color:"#15507a",fontSize:13,fontWeight:700,cursor:"pointer"}}>{det?(he?"▲ הסתר פירוט":"▲ Hide details"):(he?"▼ פירוט: טבלה, המלצות והשוואה לממוצע בישראל":"▼ Details: table, recommendations, Israeli average")}</button>
       {det&&<>
       <table style={{width:"100%",borderCollapse:"collapse"}}><thead><tr><th style={{...th,textAlign:"start"}}></th><th style={th}>🌿 {he?"צמחי":"Plant"}</th><th style={th}>🍖 {he?"מן החי":"Animal"}</th><th style={th}>{he?"חלק מן החי":"Animal share"}</th></tr></thead>
@@ -26188,14 +26198,14 @@ function AppInner(){
     return w; };
   const menoSoyWeek=w=>{ if (!w||!hp.menopause||!profile.flex) return w; Object.keys(w).filter(k=>/^d\d$/.test(k)&&w[k]).forEach(k=>{ const di=+k.slice(1); if (MEAL_KEYS.every(mk=>flexOwnMeal(di,mk))) return; w[k]=fruitCapDay(w[k],target,dri,userExclFks,mk=>!flexOwnMeal(di,mk)); w[k]=ensureWholeSoyDay(w[k],target,userExclFks,mk=>!flexOwnMeal(di,mk)); }); return w; };
   // מרשם מחקר: כללים קרדיו-מטבוליים על השבוע כולו, כולל ארוחות מן החי (rxCardioWeek); בלי מרשם — לא נוגע
-  const rxCardioApp=w=>(w&&rxActive(profile)&&hp.rx)?rxCardioWeek(w,hp,dri,target,userExclFks,flexOwnMeal,profile.omniMed!==false):w;
+  const rxCardioApp=w=>(w&&rxActive(profile)&&hp.rx)?rxCardioWeek(w,hp,dri,target,userExclFks,flexOwnMeal,omniMedOn(profile)):w;
   const weekGenTok=useRef(0);
   const startWeekGen=()=>{
     const tok=++weekGenTok.current; const cancelled=()=>weekGenTok.current!==tok;
     setWeekPlanLoading(true); setWeekPlanProgress(null);
     generateWeekForModeAsync(weekPlanMode,p=>{ if(!cancelled()) setWeekPlanProgress(p); },cancelled)
       .then(w=>{ if(cancelled()) return; const w1=w?Object.fromEntries(Object.entries(w).map(([k,d])=>[k,flexOwnDay(+String(k).slice(1))?Object.fromEntries(MEAL_KEYS.map(mk=>{ const a0=(meals[k]||{})[mk]||[]; return [mk,weekPlanMode==="completeWeek"?a0:[]]; })) /* יום משלי: בתפריט חדש לשבוע — מנה מן החי חדשה (באג: יום שהיה צמחי ועבר ל"משלי" נשאר צמחי, כי התוכן הקודם נחשב "מה שהמשתמש מילא"); ב"השלם שבוע" — מה שיש נשאר */:(()=>{ const c=consolidateMealSalads(d), di=+String(k).slice(1); return Object.fromEntries(Object.entries(c||{}).map(([mk,a])=>[mk,MEAL_KEYS.includes(mk)&&flexOwnMeal(di,mk)?(weekPlanMode==="completeWeek"&&omniIdOf(meals[k]?.[mk])?meals[k][mk]:[]):a])); })()])):w;
-        const w2=rxCardioApp(menoCalciumWeek(menoSoyWeek(w1&&profile.flex?omniNutsSeedsWeek(omniPlanFill(w1,flexOwnMeal,target,userExclFks,false,profile.omniMed!==false),fk=>!!FDB[fk]&&!userExclFks.has(fk)):w1))); /* ארוחות משלי — הצעת מנה מן החי לפי היעד (נספרת בתזונה) */ setWeekPlanData(w2); /* יום משלי — בתצוגה המקדימה כמו שהוא */ setWeekPlanLoading(false);
+        const w2=rxCardioApp(menoCalciumWeek(menoSoyWeek(w1&&profile.flex?omniNutsSeedsWeek(omniPlanFill(w1,flexOwnMeal,target,userExclFks,false,omniMedOn(profile)),fk=>!!FDB[fk]&&!userExclFks.has(fk)):w1))); /* ארוחות משלי — הצעת מנה מן החי לפי היעד (נספרת בתזונה) */ setWeekPlanData(w2); /* יום משלי — בתצוגה המקדימה כמו שהוא */ setWeekPlanLoading(false);
         if (autoWeek){ if (w2){ handleApplyWeekPlan(weekPlanMode==="completeWeek"?changedDaysOnly(w2):w2,weekPlanMode==="completeWeek"); } setWeekPlanOpen(false); } })
       .catch(e=>{ console.error(e); if(!cancelled()) setWeekPlanLoading(false); });
   };
@@ -26379,7 +26389,7 @@ function AppInner(){
     </details>
   </>);
   const trackPanelNode=(<>
-    <WeeklyTrackingPanel target={target} hist={trackHist} today={trackToday} lang={lang} dri={dri} profile={profile} alerts={trackAlertList} restInfo={trackRest} onUpdateRest={startRestUpdate} mealGapOf={trackMealGap} onReport={wk=>setReportWk(wk)} simple={!detailView}/>
+    <WeeklyTrackingPanel onMed={v=>setProfile(p=>({...p,omniMed:v}))} target={target} hist={trackHist} today={trackToday} lang={lang} dri={dri} profile={profile} alerts={trackAlertList} restInfo={trackRest} onUpdateRest={startRestUpdate} mealGapOf={trackMealGap} onReport={wk=>setReportWk(wk)} simple={!detailView}/>
   </>);
   const dayKey=`d${dayIdx}`;
   function getMeal(mk){return meals[dayKey]?.[mk]||[];}
@@ -26396,7 +26406,7 @@ function AppInner(){
   // כרטיס ארוחה משלי: "הצעה אחרת" / "בחר מנה" (מנה מן החי לפי יעד הארוחה)
   function omniCardApi(mk){ const mt=target?omniDayMealTargets(meals[dayKey]||{},[mk],target)[mk]:null; const oth=sumNuts(MEAL_KEYS.filter(m2=>m2!==mk).flatMap(m2=>(meals[dayKey]||{})[m2]||[]).map(x=>ingNut(x.fk,x.g,x.soaked)));
     const noEgg=MEAL_KEYS.some(m2=>m2!==mk&&omniHasEgg((meals[dayKey]||{})[m2]));
-    const med=profile.omniMed!==false, bo=med?{med:true}:undefined;
+    const med=omniMedOn(profile), bo=med?{med:true}:undefined;
     // מצב ים-תיכוני ב"הצעה אחרת": בשר אדום רק אם השבוע (בלי הארוחה הזו) נשאר עד 300 גרם נא
     const redWeek=med?[0,1,2,3,4,5,6].reduce((a,d)=>a+MEAL_KEYS.reduce((b,m2)=>b+(d===dayIdx&&m2===mk?0:omniRedRawG((meals[`d${d}`]||{})[m2])),0),0):0;
     const allow=med?(x=>omniMedKind(x)!=="red"||((mk==="lunch"||mk==="dinner")&&redWeek<300-120)):null;
@@ -26701,7 +26711,7 @@ function AppInner(){
           day[mk]=flexOwnMeal(di,mk)?(keepOwn&&p0.length&&!omniIdOf(p0)?p0:((week[dk]||{})[mk]||[]).filter(it=>it._omni||it._omniSide).map(it=>({...it,_id:uid()}))):((week[dk]||{})[mk]||[]).map(it=>({fk:it.fk,g:it.g,_id:uid()})); }); /* ארוחה משלי — רק הצעת המנה מן החי */
         next[dk]=day;
       });
-      const filled=rxCardioApp(menoCalciumWeek(menoSoyWeek(profile.flex?omniNutsSeedsWeek({...next,...omniPlanFill(next,flexOwnMeal,target,userExclFks,false,profile.omniMed!==false)},fk=>!!FDB[fk]&&!userExclFks.has(fk)):next))); /* ארוחה משלי ריקה — מקבלת מנה */
+      const filled=rxCardioApp(menoCalciumWeek(menoSoyWeek(profile.flex?omniNutsSeedsWeek({...next,...omniPlanFill(next,flexOwnMeal,target,userExclFks,false,omniMedOn(profile))},fk=>!!FDB[fk]&&!userExclFks.has(fk)):next))); /* ארוחה משלי ריקה — מקבלת מנה */
       save("wfpb_meals",filled);
       return filled;
     });
@@ -27654,7 +27664,7 @@ function AppInner(){
             </div>
           </div>
         )}
-        {(tab==="macros"||tab==="micro")&&displayWeek.omni&&<OmniSummaryPanel onGoal={g=>setProfile(p=>({...p,plantGoal:g}))} wkTotals={dashSource==="actual"?weeklyActualTotals:weeklyPlannedTotals} data={displayWeek.omni} days={displayWeek.n||7} target={target} profile={profile} lang={lang} note={dashSource==="actual"?(lang==="he"?"שנאכלו השבוע (ימים שלא תועדו — לפי התפריט)":"eaten this week (unlogged days — from the menu)"):(lang==="he"?"בתפריט השבוע":"in this week's menu")}/>}
+        {(tab==="macros"||tab==="micro")&&displayWeek.omni&&<OmniSummaryPanel onGoal={g=>setProfile(p=>({...p,plantGoal:g}))} onMed={v=>setProfile(p=>({...p,omniMed:v}))} wkTotals={dashSource==="actual"?weeklyActualTotals:weeklyPlannedTotals} data={displayWeek.omni} days={displayWeek.n||7} target={target} profile={profile} lang={lang} note={dashSource==="actual"?(lang==="he"?"שנאכלו השבוע (ימים שלא תועדו — לפי התפריט)":"eaten this week (unlogged days — from the menu)"):(lang==="he"?"בתפריט השבוע":"in this week's menu")}/>}
         {tab==="macros"&&!isDesktop&&(detailView?(
           <>
             {macroSubChipsNode}
@@ -27847,7 +27857,7 @@ function AppInner(){
         </div>
       )}
       {flexAskOpen&&<FlexPlanDialog lang={lang} grid={flexGridOf(profile)} meno={hp.menopause?Math.round((hp.protPerKgRef||hp.protPerKg)*100)/100:0}
-        med0={profile.omniMed!==false}
+        med0={omniMedOn(profile)}
         onConfirm={(grid,med)=>{ setProfile(p=>({...p,flexGrid:grid,omniMed:!!med})); setFlexAskOpen(false); setFlexGo(x=>x+1); }}
         onCancel={()=>{ setFlexAskOpen(false); setWeekPlanOpen(false); }}/>}
       {weekPlanOpen&&!weekPlanLoading&&!autoWeek&&!flexAskOpen&&(

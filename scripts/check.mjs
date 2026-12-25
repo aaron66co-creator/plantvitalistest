@@ -119,15 +119,16 @@ console.log("🔎 בדיקת תפריטים — סגנון פשוט");
     const k = x.items.reduce((a, [fk, g]) => a + (T.ingNut(fk, g).kcal || 0), 0); if (k < (x.m === "s" ? 80 : 150) || k > 900) { bad++; warn(`מנה ${x.he}: ${Math.round(k)} קק"ל`); } /* מנת ביניים בלבד — מ-80 */
     if (/^x[A-Z]/.test(x.id) && T.omniKosherConflict(x.items)) { bad++; fail(`מנה ${x.he}: בשר וחלב באותה מנה`); } }
   console.log(`  ${bad ? "!" : "✓"} מנות מן החי: ${T.OMNI_MEALS.length} (בוקר ${T.OMNI_MEALS.filter(x => x.m.includes("b")).length}, ביניים ${T.OMNI_MEALS.filter(x => x.m.includes("s")).length}, צהריים ${T.OMNI_MEALS.filter(x => x.m.includes("l")).length}, ערב ${T.OMNI_MEALS.filter(x => x.m.includes("d")).length})${bad ? ` · ${bad} בעיות` : ""}`); }
-// אוכל/ת הכל — שבוע שרובו מן החי (ביניים צמחית אחת בלבד), 3 פרופילים × 2 שבועות: ממוצעי נתרן/שומן רווי/כולסטרול/קלוריות,
-// בשר אדום עד 500 גר׳ מבושל (700 נא), מנה מעובדת אחת לכל היותר, לפחות 2 מנות דג, אף מנה לא יותר מפעמיים
-{ let days = 0; const sum = { kcal: 0, na: 0, sf: 0, ch: 0, pr: 0, tgt: 0, cap: 0 }; const wk = [];
+// אוכל/ת הכל — שבוע שרובו מן החי (ביניים צמחית אחת בלבד), 3 פרופילים × 2 שבועות.
+// טיפוסי (ברירת המחדל): כמו שנוהג לאכול — כשל רק על קלוריות (±5%) ומגוון (מנה עד פעמיים; ים-תיכוני — עד 3); נתרן, שומן רווי, כולסטרול, בשר אדום, מעובד ודג — מידע (הפערים).
+// ים-תיכוני: מחמיר — נתרן עד התקרה, שומן רווי פחות מ-10%, כולסטרול עד 300, בשר אדום עד 300 גר׳ נא, דג לפחות פעם, בלי מעובד
+function omniHeavy(med) { let days = 0; const sum = { kcal: 0, na: 0, sf: 0, ch: 0, pr: 0, tgt: 0, cap: 0 }; const wk = [];
   for (const p0 of PROFILES.slice(0, 3)) for (let r = 0; r < 2; r++) { const p = { ...p0, medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
     const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee))); const own = (d, mk) => !(d === 0 && mk === "snack");
     const W = T.generateSimpleWeekPlan(tgt, T.DEF_RECIPES, dri, p.weight, hp, new Set(), { alaMin: p.sex === "male" ? 1.6 : 1.1 });
     const w1 = Object.fromEntries(Object.entries(W).map(([k, d]) => [k, /^d\d$/.test(k) ? Object.fromEntries(MEALS.map(mk => [mk, own(+k.slice(1), mk) ? [] : d[mk] || []])) : d]));
-    const w2 = T.omniNutsSeedsWeek(T.omniPlanFill(w1, own, tgt, new Set(), false, false), fk => !!T.FDB[fk]);
-    const w = { red: 0, proc: 0, fish: 0, ids: {}, n: p.n };
+    const w2 = T.omniNutsSeedsWeek(T.omniPlanFill(w1, own, tgt, new Set(), false, med), fk => !!T.FDB[fk]);
+    const w = { red: 0, proc: 0, fish: 0, ids: {} };
     for (const [k, d] of Object.entries(w2)) { if (!/^d\d$/.test(k)) continue; days++; sum.tgt += tgt; sum.cap += hp.sodiumMax;
       for (const mk of MEALS) { const a = d[mk] || []; const id = (a.find(it => it._omni) || {})._omni; if (id) { const did = String(id).split(":")[0]; w.ids[did] = (w.ids[did] || 0) + 1; }
         const gs = new Set(); a.forEach(it => { const g = T.OMNI_GROUP[it.fk]; if (!g) return; gs.add(g[0]); if (g[0] === "red") w.red += (it.g || 0) * g[1] / 0.7; }); if (gs.has("processed")) w.proc++; if (gs.has("fish")) w.fish++; }
@@ -136,10 +137,12 @@ console.log("🔎 בדיקת תפריטים — סגנון פשוט");
     wk.push(w); }
   const avg = x => sum[x] / days, sfPct = sum.sf * 9 / sum.kcal * 100, kPct = sum.kcal / sum.tgt * 100, naCap = sum.cap / days;
   const maxRed = Math.max(...wk.map(w => w.red)), maxProc = Math.max(...wk.map(w => w.proc)), minFish = Math.min(...wk.map(w => w.fish)), maxRep = Math.max(...wk.flatMap(w => Object.values(w.ids)));
-  const errs = []; if (avg("na") > naCap) errs.push(`נתרן ${Math.round(avg("na"))} מעל ${Math.round(naCap)}`); if (sfPct >= 10) errs.push(`שומן רווי ${sfPct.toFixed(1)}%`); if (avg("ch") > 300) errs.push(`כולסטרול ${Math.round(avg("ch"))}`);
-  if (Math.abs(kPct - 100) > 5) errs.push(`קלוריות ${Math.round(kPct)}%`); if (maxRed > 700 * 1.05) errs.push(`בשר אדום עד ${Math.round(maxRed)} גר׳ נא בשבוע`); if (maxProc > 1) errs.push(`${maxProc} מנות מעובדות בשבוע`); if (minFish < 2) errs.push(`רק ${minFish} מנות דג בשבוע`); if (maxRep > 2) errs.push(`מנה חוזרת ${maxRep} פעמים`);
-  errs.forEach(e => fail(`רוב מן החי: ${e}`));
-  console.log(`  ${errs.length ? "✗" : "✓"} רוב מן החי (${days} ימים): ${Math.round(kPct)}% מהיעד, חלבון ${Math.round(avg("pr"))} גר׳, נתרן ${Math.round(avg("na"))}, שומן רווי ${sfPct.toFixed(1)}%, כולסטרול ${Math.round(avg("ch"))} · בשר אדום עד ${Math.round(maxRed)} גר׳ נא, מעובד עד ${maxProc}, דג לפחות ${minFish}, חזרה מרבית ${maxRep}`); }
+  const errs = []; if (Math.abs(kPct - 100) > 5) errs.push(`קלוריות ${Math.round(kPct)}%`); if (maxRep > (med ? 3 : 2)) errs.push(`מנה חוזרת ${maxRep} פעמים`); /* ים-תיכוני — מאגר מצומצם יותר (בלי מעובד, בשר אדום מוגבל): עד 3 */
+  if (med) { if (avg("na") > naCap) errs.push(`נתרן ${Math.round(avg("na"))} מעל ${Math.round(naCap)}`); if (sfPct >= 10) errs.push(`שומן רווי ${sfPct.toFixed(1)}%`); if (avg("ch") > 300) errs.push(`כולסטרול ${Math.round(avg("ch"))}`);
+    if (maxRed > 300 * 1.1) errs.push(`בשר אדום עד ${Math.round(maxRed)} גר׳ נא בשבוע`); if (maxProc > 0) errs.push(`${maxProc} מנות מעובדות בשבוע`); if (minFish < 1) errs.push(`רק ${minFish} מנות דג בשבוע`); }
+  const lbl = med ? "ים-תיכוני" : "טיפוסי"; errs.forEach(e => fail(`רוב מן החי (${lbl}): ${e}`));
+  console.log(`  ${errs.length ? "✗" : "✓"} רוב מן החי — ${lbl} (${days} ימים): ${Math.round(kPct)}% מהיעד, חלבון ${Math.round(avg("pr"))} גר׳, נתרן ${Math.round(avg("na"))} (תקרה ${Math.round(naCap)}), שומן רווי ${sfPct.toFixed(1)}%, כולסטרול ${Math.round(avg("ch"))} · בשר אדום עד ${Math.round(maxRed)} גר׳ נא, מעובד עד ${maxProc}, דג לפחות ${minFish}, חזרה מרבית ${maxRep}`); }
+omniHeavy(false); omniHeavy(true);
 // צמחוני/ת עם "יותר חלב וביצים": מוצר חלב או ביצה ברוב הארוחות (6 שבועות, לפחות 65%; ב-24 שבועות: 68%–100%, חציון 79%; בלי האפשרות — כ-43%), קלוריות ביעד
 { let meals = 0, withA = 0, kOut = 0; for (const p0 of PROFILES.slice(0, 3)) { const p = { ...p0, medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
   const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee)));
