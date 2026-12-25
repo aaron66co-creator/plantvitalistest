@@ -127,14 +127,14 @@ console.log("🔎 בדיקת תפריטים — סגנון פשוט");
       if (Math.abs(t.kcal - tgt) > tgt * 0.1) { over.k++; warn(`${p.n} ${k} (רוב מן החי): ${Math.round(t.kcal)} קק״ל מול ${tgt}`); } } }
   w0 = over.na + over.sf + over.ch + over.k;
   console.log(`  ${w0 ? "!" : "✓"} רוב מן החי (${days} ימים): ממוצע ${Math.round(sum.kcal / days)} קק״ל, חלבון ${Math.round(sum.pr / days)} גר׳, נתרן ${Math.round(sum.na / days)}, שומן רווי ${(sum.sf * 9 / sum.kcal * 100).toFixed(1)}%, כולסטרול ${Math.round(sum.ch / days)}${w0 ? ` · ימים חריגים: נתרן ${over.na}, שומן רווי ${over.sf}, כולסטרול ${over.ch}, קלוריות ${over.k}` : ""}`); }
-// צמחוני/ת עם "יותר חלב וביצים": מוצר חלב או ביצה ברוב הארוחות (לפחות 70%; בלי האפשרות — כ-43%), קלוריות ביעד
-{ let meals = 0, withA = 0, kOut = 0; const p = { ...PROFILES[0], medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
+// צמחוני/ת עם "יותר חלב וביצים": מוצר חלב או ביצה ברוב הארוחות (6 שבועות, לפחות 65%; ב-24 שבועות: 68%–100%, חציון 79%; בלי האפשרות — כ-43%), קלוריות ביעד
+{ let meals = 0, withA = 0, kOut = 0; for (const p0 of PROFILES.slice(0, 3)) { const p = { ...p0, medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
   const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee)));
   for (let r = 0; r < 2; r++) { const W = T.simpleAnimalSubsWeek(T.generateSimpleWeekPlan(tgt, T.DEF_RECIPES, dri, p.weight, hp, new Set(), { alaMin: 1.1 }), new Set(), null, false, true);
     for (const [k, d] of Object.entries(W)) { if (!/^d\d$/.test(k)) continue; let kc = 0; for (const mk of MEALS) { const a = d[mk] || []; meals++; if (a.some(it => (T.FDB[it.fk] || {}).cat === "מן החי")) withA++; kc += a.reduce((t, it) => t + (T.ingNut(it.fk, it.g, it.soaked).kcal || 0), 0); }
-      if (Math.abs(kc - tgt) > tgt * 0.08) { kOut++; warn(`יותר חלב וביצים ${k}: ${Math.round(kc)} קק״ל מול ${tgt}`); } } }
-  const share = withA / meals; if (share < 0.7) fail(`יותר חלב וביצים: רק ${Math.round(share * 100)}% מהארוחות עם חלב או ביצים`);
-  console.log(`  ${share >= 0.7 && !kOut ? "✓" : "!"} יותר חלב וביצים: ${Math.round(share * 100)}% מהארוחות עם חלב או ביצים${kOut ? ` · ימים מחוץ ליעד ${kOut}` : ""}`); }
+      if (Math.abs(kc - tgt) > tgt * 0.08) { kOut++; warn(`יותר חלב וביצים ${p.n} ${k}: ${Math.round(kc)} קק״ל מול ${tgt}`); } } } }
+  const share = withA / meals; if (share < 0.65) fail(`יותר חלב וביצים: רק ${Math.round(share * 100)}% מהארוחות עם חלב או ביצים`);
+  console.log(`  ${share >= 0.65 && !kOut ? "✓" : "!"} יותר חלב וביצים: ${Math.round(share * 100)}% מהארוחות עם חלב או ביצים${kOut ? ` · ימים מחוץ ליעד ${kOut}` : ""}`); }
 PROFILES.forEach(p => checkWeek(p.n, { ...p }, "simple"));
 if (FULL) { console.log("🔎 סגנון מלא"); PROFILES.slice(0, FULL).forEach(p => checkWeek(p.n, { ...p }, "full")); }
 console.log(fails ? `\n❌ ${fails} כשלים, ${warns} אזהרות` : `\n✅ הכל תקין (${warns} אזהרות${warns && !process.argv.includes("-v") ? " — פירוט: -v" : ""})`);
