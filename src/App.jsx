@@ -21568,6 +21568,7 @@ function omniPick(mk,excl,used,avoid,noEgg,med,allow,mt,dayIds){ let c=omniCands
   const pool=tries.find(a=>a.length); return pool[Math.floor(Math.random()*pool.length)]; }
 // ממלא את ארוחות "משלי" בשבוע: ריקה → מנה; מנה קיימת נשמרת (fresh=true — מוחלפת במנה חדשה); ארוחה משלי שהמשתמש
 // מילא בעצמו בפריטים צמחיים — לא נוגעים
+const OMNI_TYP_MEAL_NA=2000; const omniMealNa=list=>(list||[]).reduce((a,it)=>a+(ingNut(it.fk,it.g,it.soaked).sodium||0),0);
 function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const used=new Set(); const todo=[]; const bo=med?{med:true}:undefined;
   for (let d=0; d<7; d++){ const dk=`d${d}`; /* יום שכולו "משלי" אצל משתמש חדש עדיין לא קיים — נוצר ריק ומקבל מנות (היה נשאר ריק) */
     if (!week) continue; if (!week[dk]){ if (!MEAL_KEYS.some(mk=>isOwn(d,mk))) continue; out[dk]={breakfast:[],snack:[],lunch:[],dinner:[]}; } else out[dk]={...week[dk]};
@@ -21602,6 +21603,12 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
       const egg=MEAL_KEYS.some(m2=>m2!==mk&&omniHasEgg(out[dk][m2]));
       const fav=MEAL_KEYS.flatMap(m2=>(out[dk][m2]||[]).map(x=>x.fk)).filter(fk=>OMNI_FRUIT.has(fk)), bo1={...(bo||{}),avoid:fav};
       let dish=omniPick(mk,excl,used,null,egg,med,allowFor(dk,mk,mt,egg),mt,dayIdsOf(dk,mk)); let built=dish?omniBuildMeal(dish,mk,target,excl,mt,bo1):[];
+      // תפריט טיפוסי — ארוחה אחת מעל 2,000 מ״ג נתרן (לבקשת המשתמש: "עלי גפן" 2,360 מ״ג, יום של 5,158) מוחלפת במנה אחרת;
+      // עד 3 ניסיונות, ואם אין — הכי מעט נתרן. המנה עצמה זמינה ב"🔄 הצעה אחרת" וב"בנה וערוך"
+      if (!med&&dish&&omniMealNa(built)>OMNI_TYP_MEAL_NA){ const tried=new Set([dish.id]); let best={dish,built,na:omniMealNa(built)};
+        for (let t=0; t<3&&best.na>OMNI_TYP_MEAL_NA; t++){ const alt=omniPick(mk,excl,used,null,egg,med,x=>!tried.has(x.id),mt,dayIdsOf(dk,mk)); if (!alt||tried.has(alt.id)) break; tried.add(alt.id);
+          const b2=omniBuildMeal(alt,mk,target,excl,mt,bo1), na2=omniMealNa(b2); if (na2<best.na) best={dish:alt,built:b2,na:na2}; }
+        dish=best.dish; built=best.built; }
       if (med&&dish&&omniMedKind(dish)==="red"&&redRaw+omniRedRawG(built)>RED_CAP){ const alt=omniPick(mk,excl,used,null,egg,med,x=>{ const k=omniMedKind(x); return (k==="other"||k==="fish"||k==="poultry")&&!(isProcDish(x)&&procN>=PROC_CAP); },mt,dayIdsOf(dk,mk)); if (alt){ dish=alt; built=omniBuildMeal(alt,mk,target,excl,mt,bo1); } }
       if (dish){ redRaw+=omniRedRawG(built); if (isProcDish(dish)) procN++; }
       out[dk][mk]=built; if (dish) used.add(dish.id); });
@@ -21635,6 +21642,7 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
     const T0=target||2000, dayK=()=>MEAL_KEYS.reduce((a,m)=>a+omniK(out[dk][m]),0);
     for (let pass=0; pass<2; pass++){ const dev=dayK()-T0; if (Math.abs(dev)<=0.02*T0) break; let best=null;
       mks.forEach(mk=>{ const cur=out[dk][mk], d=omniById(omniIdOf(cur)); if(!d) return; const fz=(cur.find(it=>it._omniForce)||{})._omniForce; const nb=omniBuildMeal(d,mk,target,excl,Math.max(60,Math.round(omniK(cur)-dev)),med?{med:true,force:fz?fz.split(","):[]}:undefined); const nd=Math.abs(dev-omniK(cur)+omniK(nb));
+        if (!med&&omniMealNa(nb)>Math.max(OMNI_TYP_MEAL_NA,omniMealNa(cur))) return; /* טיפוסי — בלי לעבור את 2,000 מ״ג בארוחה */
         if (nd<Math.abs(dev)&&(!best||nd<best.nd)) best={mk,nb,nd}; });
       if (!best) break; out[dk][best.mk]=best.nb; }
     // סקירת דיאטן: בדיקת נתרן אחרונה (אחרי תיקון הקלוריות) — עד 2,300 מ״ג; מותר להחליף גם למנת דג או מנה צמחית/חלבית
