@@ -154,6 +154,21 @@ omniHeavy(false); omniHeavy(true);
       if (Math.abs(kc - tgt) > tgt * 0.08) { kOut++; warn(`יותר חלב וביצים ${p.n} ${k}: ${Math.round(kc)} קק״ל מול ${tgt}`); } } } }
   const share = withA / meals; if (share < 0.65) fail(`יותר חלב וביצים: רק ${Math.round(share * 100)}% מהארוחות עם חלב או ביצים`);
   console.log(`  ${share >= 0.65 && !kOut ? "✓" : "!"} יותר חלב וביצים: ${Math.round(share * 100)}% מהארוחות עם חלב או ביצים${kOut ? ` · ימים מחוץ ליעד ${kOut}` : ""}`); }
+// צמחוני/ת, תפריט פשוט (בדיקה באתר כצמחוני): אחרי ההחלפות לחלב וביצים — נתרן יומי בתקרה (כשל); מתכון פעמיים ביום, תורמוס
+// מבושל ביותר מ-3 ימים, חלב ליד משקה, ירק לבד מעל 150 גר' (אזהרה)
+{ T.setSeedsOn(false); let naBad = 0, dup = 0, lupBad = 0, milkDr = 0, bigV = 0, n = 0; const isR = fk => T.TEMP_FDB[fk]?._isRecipe;
+  for (const p0 of PROFILES.slice(0, 3)) { const p = { ...p0, medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax; const cap = hp.sodiumMax || 2300;
+    const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee)));
+    for (let r = 0; r < 2; r++) { const W = T.simpleAnimalSubsWeek(T.generateSimpleWeekPlan(tgt, T.DEF_RECIPES, dri, p.weight, hp, new Set(), { alaMin: p.sex === "male" ? 1.6 : 1.1 }), new Set(), null, false, false, hp.sodiumMax); let lupD = 0;
+      for (const [k, d] of Object.entries(W)) { if (!/^d\d$/.test(k)) continue; n++; let na = 0; const rc = {}; let lup = false;
+        for (const mk of MEALS) { const a = d[mk] || []; for (const it of a) { na += T.ingNut(it.fk, it.g, it.soaked).sodium || 0; if (isR(it.fk)) rc[it.fk] = (rc[it.fk] || 0) + 1; if (it.fk === "lupinBeansCooked") lup = true;
+            if (["greenBeans", "carrot", "tomato", "redPepper", "cucumber", "mushroom"].includes(it.fk) && it.g > 150.5) { bigV++; warn(`צמחוני ${p.n} ${k}: ${it.fk} ${it.g} גר׳`); } }
+          const dr = a.filter(x => /^soymilk|^milk|^oatMilk/.test(x.fk) || (isR(x.fk) && T.recipeCatOfFk(x.fk) === "משקאות")); if (dr.length > 1 && dr.some(x => isR(x.fk) || /^milk/.test(x.fk))) { milkDr++; warn(`צמחוני ${p.n} ${k} ${mk}: משקה כפול (שייק/חלב)`); } }
+        if (lup) lupD++; if (na > cap * 1.02) { naBad++; fail(`צמחוני ${p.n} ${k}: נתרן ${Math.round(na)} מעל ${cap}`); }
+        Object.entries(rc).forEach(([fk, c]) => { if (c > 1) { dup++; warn(`צמחוני ${p.n} ${k}: ${T.TEMP_FDB[fk].he} פעמיים ביום`); } }); }
+      if (lupD > 3) { lupBad++; warn(`צמחוני ${p.n}: תורמוס מבושל ב-${lupD} ימים`); } } }
+  T.setSeedsOn(true);
+  console.log(`  ${naBad ? "✗" : dup || lupBad || milkDr || bigV ? "!" : "✓"} צמחוני, תפריט פשוט (${n} ימים): נתרן מעל התקרה ${naBad} · מתכון פעמיים ביום ${dup} · שבועות עם תורמוס ביותר מ-3 ימים ${lupBad} · משקה כפול ${milkDr} · ירק לבד מעל 150 גר׳ ${bigV}`); }
 PROFILES.forEach(p => checkWeek(p.n, { ...p }, "simple"));
 if (FULL) { console.log("🔎 סגנון מלא"); PROFILES.slice(0, FULL).forEach(p => checkWeek(p.n, { ...p }, "full")); }
 console.log(fails ? `\n❌ ${fails} כשלים, ${warns} אזהרות` : `\n✅ הכל תקין (${warns} אזהרות${warns && !process.argv.includes("-v") ? " — פירוט: -v" : ""})`);
