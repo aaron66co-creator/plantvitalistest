@@ -9483,13 +9483,20 @@ const moreDairySubsOf=fk=>{ const fd=FDB[fk]||TEMP_FDB[fk]; if (!fd) return null
   if ((fd._isRecipe&&recipeCatOfFk(fk)==="ממרחים")||/^(tahiniRaw|tahiniFullRaw|peanutButter|almondbutter|avocado)$/.test(fk)) return ["whiteCheese5","cottageCheese5","creamCheese5"];
   if (!fd._isRecipe&&fd.cat==="אגוזים") return ["yogurtGreek","yogurtPlain3"];
   if (!fd._isRecipe&&/תורמוס/.test(fd.he||"")) return ["eggWhole","cottageCheese5"]; return null; };
-function simpleAnimalSubsDay(day, excl, keep, meno, more){ if (!day) return day; let n=0; const used=new Set(); const M4=["breakfast","snack","lunch","dinner"];
+function simpleAnimalSubsDay(day, excl, keep, meno, more, naCap){ if (!day) return day; let n=0; const used=new Set(); const M4=["breakfast","snack","lunch","dinner"];
+  // נתרן (בדיקה כצמחוני, לבקשת המשתמש): ההחלפה רצה אחרי תקרת הנתרן — החלפה שמעלה נתרן מעל התקרה לא נעשית, ובסוף — capSaltDay
+  const dayNa=()=>M4.flatMap(m=>day[m]||[]).reduce((a,x)=>a+(x&&x.fk?(ingNut(x.fk,x.g,x.soaked).sodium||0):0),0), saltNa=()=>M4.flatMap(m=>day[m]||[]).filter(x=>x&&x.fk==="saltIodized"&&!x._user&&!x._keep).reduce((a,x)=>a+(ingNut(x.fk,x.g).sodium||0),0),
+    naOk=(addNa,remNa)=>!naCap||addNa<=remNa||dayNa()-remNa+addNa<=naCap+saltNa(); /* מלח מיודד שאפשר להפחית (capSaltDay בסוף) נספר כמרווח */
+  // משקה בארוחה (שייק / משקה סויה / מתכון "משקאות") — בלי עוד כוס חלב לידו
+  const hasDrink=(a,skip)=>a.some(x=>x&&x!==skip&&(/^soymilk/.test(x.fk)||(TEMP_FDB[x.fk]?._isRecipe&&recipeCatOfFk(x.fk)==="משקאות")||/^milk/.test(x.fk)));
   const soyLeft=()=>M4.flatMap(mk=>day[mk]||[]).filter(x=>x&&recipeHasSoy(x.fk)).length; // גיל המעבר — סויה מלאה נשארת
   // "יותר חלב וביצים" (לבקשת המשתמש): מוצר חלב או ביצה אחד בכל ארוחה — עד 4 ביום במקום 2
   const lim=more?4:2, perMeal=more?1:2, done={};
   for (const mk of M4) { const a=day[mk]||[]; for (let i=0;i<a.length&&n<lim&&(done[mk]||0)<perMeal;i++){ const it=a[i]; if (!it||it._user||(keep&&keep(mk,it))) continue;
-    const opts=PLANT_TO_ANIMAL_SUBS[it.fk]||(more?moreDairySubsOf(it.fk):null); if (!opts) continue; if (meno&&recipeHasSoy(it.fk)&&soyLeft()<=1) continue; const sub=opts.find(fk=>FDB[fk]&&!(excl&&excl.has(fk))&&!used.has(fk))||opts.find(fk=>FDB[fk]&&!(excl&&excl.has(fk))); if (!sub) continue;
+    const opts0=PLANT_TO_ANIMAL_SUBS[it.fk]||(more?moreDairySubsOf(it.fk):null); if (!opts0) continue; if (meno&&recipeHasSoy(it.fk)&&soyLeft()<=1) continue;
+    const opts=hasDrink(a,it)?opts0.filter(fk=>!/^milk/.test(fk)):opts0; const sub=opts.find(fk=>FDB[fk]&&!(excl&&excl.has(fk))&&!used.has(fk))||opts.find(fk=>FDB[fk]&&!(excl&&excl.has(fk))); if (!sub) continue;
     const k0=ingNut(it.fk,it.g).kcal||0, kp=FDB[sub].per100.kcal||0; if (k0<=0||kp<=0) continue; let g=k0/kp*100; if (MORE_DAIRY_MAXG[sub]) g=Math.min(g,MORE_DAIRY_MAXG[sub]); const st=wholeUnitStepG(sub); /* יחידה קטנה (ביצה, פרוסת גבינה) — שלמה; גביע/קופסה (250 גר׳) — לפי משקל, אחרת הקלוריות קופצות */ if (st&&st<=60) g=Math.max(st,Math.round(g/st)*st); else if (st&&g>=st*0.85) g=Math.round(g/st)*st; else g=Math.round(g/10)*10;
+    const remNa=ingNut(it.fk,it.g,it.soaked).sodium||0, addNa=ingNut(sub,g).sodium||0; if (!naOk(addNa,remNa)) continue;
     a[i]={fk:sub,g:Math.round(g*10)/10}; used.add(sub); n++; done[mk]=(done[mk]||0)+1; } }
   // ארוחה בלי פריט סויה להחלפה — מוסיפים מנה קטנה מחלב או ביצים, ומורידים את אותן קלוריות מהדגן המבושל / תפוח האדמה של היום
   if (more) { const ADD={breakfast:[["eggWhole",50],["cottageCheese5",100]],snack:[["yogurtGreek",150],["yogurtPlain3",150]],lunch:[["fetaCheese",30],["eggWhole",50]],dinner:[["eggWhole",50],["yellowCheese",20]]};
@@ -9498,10 +9505,11 @@ function simpleAnimalSubsDay(day, excl, keep, meno, more){ if (!day) return day;
       const pick=(ADD[mk]||[]).find(([fk])=>FDB[fk]&&!(excl&&excl.has(fk))&&!used.has(fk))||(ADD[mk]||[]).find(([fk])=>FDB[fk]&&!(excl&&excl.has(fk))); if (!pick) continue;
       const add=ingNut(pick[0],pick[1]).kcal||0; const srcs=M4.flatMap(m=>day[m]||[]).filter(x=>x&&!x._user&&!x._omni&&(COOKED_GRAIN_FKS.includes(x.fk)||x.fk==="potatoCooked"||x.fk==="oatsCooked")&&x.g>=60).sort((p1,p2)=>p2.g-p1.g);
       const plan=[]; let left=add; for (const x of srcs){ if (left<=5) break; const kp=(ingNut(x.fk,100).kcal||0)/100; if (!(kp>0)) continue; const c=Math.min(x.g*0.35,left/kp); plan.push([x,c]); left-=c*kp; }
-      if (left>add*0.2) continue; plan.forEach(([x,c])=>{ x.g=Math.round(x.g-c); }); a.push({fk:pick[0],g:pick[1]}); used.add(pick[0]); } }
+      if (left>add*0.2) continue; if (!naOk(ingNut(pick[0],pick[1]).sodium||0,0)) continue; plan.forEach(([x,c])=>{ x.g=Math.round(x.g-c); }); a.push({fk:pick[0],g:pick[1]}); used.add(pick[0]); } }
+  if (naCap) capSaltDay(day,naCap);
   return day; }
-function simpleAnimalSubsWeek(week, excl, existingWeek, meno, more){ if (!week) return week; for (const [dk,day] of Object.entries(week)) { const ex=existingWeek&&existingWeek[dk];
-  simpleAnimalSubsDay(day, excl, ex?(mk,it)=>(ex[mk]||[]).some(x=>x.fk===it.fk&&Math.abs((x.g||0)-(it.g||0))<0.01):null, meno, more); } return week; }
+function simpleAnimalSubsWeek(week, excl, existingWeek, meno, more, naCap){ if (!week) return week; for (const [dk,day] of Object.entries(week)) { if (!/^d\d$/.test(dk)||!day) continue; const ex=existingWeek&&existingWeek[dk];
+  simpleAnimalSubsDay(day, excl, ex?(mk,it)=>(ex[mk]||[]).some(x=>x.fk===it.fk&&Math.abs((x.g||0)-(it.g||0))<0.01):null, meno, more, naCap); } return week; }
 function generateMixedDayPlan(...a){ a[3]=planDRI(a[3]); return withAgeMealCaps(a[3], ()=>generateMixedDayPlan__impl(...a)); }
 function generateMixedDayPlan__impl(target,wKg,hp,dri,recipeIds=[],recipeUsage={},excludedFks=new Set(),intensity="moderate"){
   // "intensity" — כמה החלפות לבצע לכל היותר: moderate (ברירת מחדל) = עד 2, generous = עד 4. minSubs=2 קבוע
@@ -10501,6 +10509,32 @@ function capSaltDay(d,naCap){ if (!d||!naCap) return d; const M4=["breakfast","s
   const na=()=>sumNuts(M4.flatMap(m=>d[m]||[]).concat(Object.values(d.__fx||{}).flat()).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))).sodium||0;
   for (let r=0;r<200&&na()>naCap;r++){ const s=M4.flatMap(m=>(d[m]||[]).filter(x=>x&&x.fk==="saltIodized"&&!x._user&&!x._keep&&x.g>0)).sort((a,b)=>b.g-a.g)[0]; if (!s) break; s.g=Math.max(0,Math.round((s.g-0.05)*100)/100); }
   M4.forEach(m=>{ if (d[m]) d[m]=d[m].filter(x=>!(x&&x.fk==="saltIodized"&&!(x.g>0.04))); }); return d; }
+// גיוון שבועי (בדיקה כצמחוני: "סלט תורמוס" פעמיים באותו יום, "תורמוס מבושל" כתוספת ב-5–7 ימים):
+// (א) אותו מתכון בשתי ארוחות באותו יום — השני מוחלף במתכון אחר מאותה קטגוריה (אותן קלוריות, לא חוזר באותו שבוע אם אפשר);
+// (ב) תורמוס מבושל כפריט לבד — עד 3 ימים בשבוע; בשאר — אדממה (אם אין סויה בארוחה ולא גיל המעבר), אפונה ירוקה או חומוס, באותן קלוריות
+function varietyFixWeek(week, recipes, excl, ok, meno){ if (!week) return week; const M4=["breakfast","snack","lunch","dinner"]; const ks=Object.keys(week).filter(k=>/^d\d$/.test(k)&&week[k]);
+  const kpg=fk=>(ingNut(fk,100).kcal||0)/100; const isR=fk=>!!TEMP_FDB[fk]?._isRecipe; const wkCnt={};
+  ks.forEach(k=>M4.forEach(m=>(week[k][m]||[]).forEach(x=>{ if (x&&isR(x.fk)) wkCnt[x.fk]=(wkCnt[x.fk]||0)+1; })));
+  const rs=(recipes||[]).filter(r=>r&&r.ings&&!r.ings.some(i=>excl&&excl.has(i.fk))&&TEMP_FDB[r.id]);
+  for (const k of ks){ const d=week[k]; const seen=new Set();
+    for (const m of M4) (d[m]||[]).forEach(x=>{ if (!x||x._user||x._keep||!isR(x.fk)) return; if (!seen.has(x.fk)){ seen.add(x.fk); return; }
+      const c=recipeCatOfFk(x.fk), r0=rs.find(r=>r.id===x.fk); const dayHas=fk=>M4.some(mm=>(d[mm]||[]).some(y=>y&&y.fk===fk));
+      const cand=rs.filter(r=>r.id!==x.fk&&recipeCatOfFk(r.id)===c&&!!r.onePlate===!!(r0&&r0.onePlate)&&!dayHas(r.id)&&kpg(r.id)>0).sort((a,b)=>(wkCnt[a.id]||0)-(wkCnt[b.id]||0))[0];
+      if (!cand) return; const sv=TEMP_FDB[cand.id]._servingG||100; const g=Math.min(sv*1.5,Math.max(sv*0.5,ingNut(x.fk,x.g).kcal/kpg(cand.id)));
+      wkCnt[x.fk]--; wkCnt[cand.id]=(wkCnt[cand.id]||0)+1; x.fk=cand.id; x.g=Math.round(g*10)/10; seen.add(cand.id); }); }
+  let lupDays=0;
+  for (const k of ks){ const d=week[k]; const items=M4.flatMap(m=>(d[m]||[]).filter(x=>x&&x.fk==="lupinBeansCooked"&&!x._user&&!x._keep).map(x=>[m,x])); if (!items.length) continue;
+    if (lupDays<3){ lupDays++; continue; }
+    for (const [m,x] of items){ const a=d[m]; const soyIn=a.some(y=>y!==x&&(SOY_FKS_ALL.has(y.fk)||(TEMP_FDB[y.fk]?._ings||[]).some(i=>SOY_FKS_ALL.has(i.fk))));
+      const to=[...(!meno&&!soyIn?["edamame"]:[]),"greenPeas","chickpeas"].find(f=>FDB[f]&&ok(f)&&!a.some(y=>y.fk===f)); if (!to) continue;
+      const g=ingNut(x.fk,x.g).kcal/kpg(to); x.fk=to; x.g=Math.round(g*10)/10; delete x.soaked; }
+    if (items.some(([,x])=>x.fk==="lupinBeansCooked")) lupDays++; }
+  // (ג) שייק/משקה מתכון וגם כוס משקה צמחי באותה ארוחה — הכוס הופכת ליוגורט סויה (אותן קלוריות), או נבלעת בשייק אם כבר יש יוגורט
+  for (const k of ks){ const d=week[k]; for (const m of M4){ const a=d[m]||[]; const sh=a.find(x=>x&&isR(x.fk)&&recipeCatOfFk(x.fk)==="משקאות"); if (!sh) continue;
+    a.filter(x=>x&&!x._user&&!x._keep&&/^(soymilk|oatMilk)/.test(x.fk)).forEach(x=>{ const kc=ingNut(x.fk,x.g).kcal||0;
+      const y=["soyYogurtOrgPlain","soyYogurtPlain"].find(f=>FDB[f]&&ok(f)); if (y&&!a.some(z=>/soyYogurt/.test(z.fk))){ x.fk=y; x.g=Math.round(kc/kpg(y)*10)/10; return; }
+      sh.g=Math.round((sh.g+kc/kpg(sh.fk))*10)/10; d[m]=d[m].filter(z=>z!==x); }); } }
+  return week; }
 function culinaryFixDay(d, okF, wkUsed, dayNo, alaMin){ if (!d) return d; const M4=["breakfast","snack","lunch","dinner"]; const ok=okF||(fk=>!!FDB[fk]);
   const kc=x=>ingNut(x.fk,x.g,x.soaked).kcal||0, kpg=fk=>(ingNut(fk,100).kcal||1)/100, isR=fk=>!!TEMP_FDB[fk]?._isRecipe, sv=fk=>TEMP_FDB[fk]?._servingG||FDB[fk]&&getServingUnit(fk,FDB[fk],"he")?.g||100;
   const free=x=>!x._user&&!x._keep; const dayFks=()=>new Set(M4.flatMap(m=>(d[m]||[]).map(x=>x.fk)));
@@ -10521,8 +10555,10 @@ function culinaryFixDay(d, okF, wkUsed, dayNo, alaMin){ if (!d) return d; const 
       if (x.fk==="redLentils"){ d[m]=a2.filter(y=>y!==x); grow(m,k); return; }
       const sal=a2.find(y=>y!==x&&free(y)&&isR(y.fk)&&(SALAD_BOOK_CATS.has(recipeCatOfFk(y.fk))||/סלט/.test(TEMP_FDB[y.fk]?.he||"")));
       if (sal&&sal.g+k/kpg(sal.fk)<=sv(sal.fk)*1.5){ sal.g=Math.round((sal.g+k/kpg(sal.fk))*10)/10; d[m]=a2.filter(y=>y!==x); return; } /* נבלע בסלט שבארוחה */
-      const to=["greenBeans","mushroom","tomato","cucumber","redPepper","carrot"].find(f=>FDB[f]&&ok(f)&&!a2.some(y=>y.fk===f)); /* תוספת ירק שמוגשת לבד, באותם גרמים */
-      if (to){ x.fk=to; delete x.soaked; return; }
+      /* תוספת ירק שמוגשת לבד — בסבב לפי היום (לא פטריות בכל יום), עד 150 גר'; שאר הקלוריות — להשלמה בארוחה */
+      const VR=["greenBeans","carrot","tomato","redPepper","cucumber","mushroom"], o=((dayNo||1)-1)%VR.length, rot=VR.slice(o).concat(VR.slice(0,o));
+      const to=rot.find(f=>FDB[f]&&ok(f)&&!a2.some(y=>y.fk===f));
+      if (to){ const g0=x.g; x.fk=to; delete x.soaked; if (g0>150){ x.g=150; grow(m,k*(g0-150)/g0); } return; }
       d[m]=a2.filter(y=>y!==x); grow(m,k); });
     // (2) לחם בלי ממרח
     const b=d[m]; const br=b.filter(x=>free(x)&&isBreadOrBakeFk(x.fk)); if (!br.length) continue;
@@ -10769,7 +10805,8 @@ function generateSimpleWeekPlan(target, recipes=[], dri=null, wKg=0, hp=null, ex
       for (const [fk,g] of cand) { const old=[x.fk,x.g], e0=avg("vitE"), c0=avg("calcium"), k0=dayN(d).kcal; x.fk=fk; x.g=g;
         if (dayN(d).kcal>Math.max(target*1.05,k0)+0.5||avg("vitE")<e0-0.01||avg("calcium")<c0-0.5) { x.fk=old[0]; x.g=old[1]; } else break; } } }
   { const wkSp=new Set(); Object.keys(week).forEach(k=>MEAL_KEYS.forEach(mk=>(week[k]?.[mk]||[]).forEach(x=>{ if (x&&TEMP_FDB[x.fk]?._isRecipe&&recipeCatOfFk(x.fk)==="ממרחים") wkSp.add(x.fk); })));
-    for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) culinaryFixDay(week[key],P.ok,wkSp,+key.slice(1)||0,opts.alaMin); }
+    for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) culinaryFixDay(week[key],P.ok,wkSp,+key.slice(1)||0,opts.alaMin);
+    varietyFixWeek(week,recipes,excludedFks,P.ok,!!hp?.menopause); }
   simpleTrimWeek(week,target,wKg&&hp?wKg*hp.protPerKg:0);
   for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) wholeUnitsDay(week[key],target,naHard); /* לחם ופרי ביחידות שלמות */
   simpleTrimWeek(week,target,wKg&&hp?wKg*hp.protPerKg:0);
@@ -16587,7 +16624,9 @@ function boostVitEDay(d, target, dri, excl){ if (!d||!dri||!dri.vitE) return d; 
   return d; }
 // כולין (בקרת דיאטן: גבר 70 — 79%–89% מהיעד): ביום מתחת ליעד — ירק עשיר בכולין כתוספת לצהריים/ערב (כרובית, ברוקולי,
 // פטריות, שעועית ירוקה — 150 גר', כמעט בלי קלוריות) או כף נבט חיטה בבוקר; בטווח הקלוריות ובתקרות הסיבים והנתרן
-const CHOL_ADD=[ /* בלי כרובית/ברוקולי כפריט בפני עצמו — רק בתוך מנה (לבקשת המשתמש) */["lunch","mushroom",150],["dinner","mushroom",150],["lunch","greenBeans",150],["dinner","greenBeans",150],["breakfast","wheatGerm",10]];
+const CHOL_ADD=[ /* בלי כרובית/ברוקולי כפריט בפני עצמו — רק בתוך מנה (לבקשת המשתמש); כמויות ביחידות שלמות (2 כוסות פטריות, כוס שעועית) */["lunch","mushroom",140],["dinner","mushroom",140],["lunch","greenBeans",125],["dinner","greenBeans",125],["breakfast","wheatGerm",10]];
+// גיוון (בדיקה כצמחוני: "פטריות 210 גר'" כמעט בכל יום) — הירק מתחלף מיום ליום: ירק שנבחר ביום הקודם נדחה, אם יש חלופה
+let __cholLastVeg=null;
 function boostCholineDay(d, target, dri, excl){ if (!d||!dri||!dri.choline) return d; const ex=excl instanceof Set?excl:new Set(excl||[]); const MEALS=["breakfast","snack","lunch","dinner"];
   const dT=()=>sumNuts(MEALS.flatMap(m=>[...((d.__fx||{})[m]||[]),...(d[m]||[])]).map(x=>ingNut(x.fk,x.g,x.soaked))); const cT=dri.choline.weekDri||dri.choline.dri;
   const naCap=(dri&&dri._naCap)||2300, fibCap=fiberCapOf(dri,target);
@@ -16600,8 +16639,9 @@ function boostCholineDay(d, target, dri, excl){ if (!d||!dri||!dri.choline) retu
         const c=["breakfast","lunch","dinner"].flatMap(mm=>(d[mm]||[]).filter(x=>x&&!x._user&&!x._keep&&!isBowlRecipe(x.fk)&&(TEMP_FDB[x.fk]?._isRecipe||["דגן","שומן","פרי"].includes(FDB[x.fk]?.cat))&&!/bread|pita/i.test(x.fk))).map(x=>({x,kpg:(ingNut(x.fk,100,x.soaked).kcal||0)/100})).filter(o=>o.kpg>0&&need/o.kpg<=o.x.g*lim(o.x)).sort((a,b)=>(ingNut(b.x.fk,b.x.g).kcal||0)-(ingNut(a.x.fk,a.x.g).kcal||0))[0];
         if (!c) continue; comp={x:c.x,g:Math.round((c.x.g-need/c.kpg)*10)/10}; }
       if ((T0.fiber||0)+(n.fiber||0)>Math.max(fibCap,T0.fiber||0)+(g===0?3:0.5)|| /* תוספת ירק אחת — עד 3 גר' סיבים מעבר לתקרה (כולין חשוב יותר) */(T0.sodium||0)+(n.sodium||0)>Math.max(naCap,T0.sodium||0)+1) continue;
-      const gain=n.choline-(comp?((ingNut(comp.x.fk,comp.x.g,comp.x.soaked).choline||0)-(ingNut(comp.x.fk,comp.g,comp.x.soaked).choline||0)):0); if (gain>5&&(!best||gain>best.gain)) best={m,fk,gr,gain,comp}; }
-    if (!best) return d; if (best.comp) best.comp.x.g=best.comp.g; d[best.m].push({fk:best.fk,g:best.gr,_cholAdd:true}); }
+      const gain=n.choline-(comp?((ingNut(comp.x.fk,comp.x.g,comp.x.soaked).choline||0)-(ingNut(comp.x.fk,comp.g,comp.x.soaked).choline||0)):0);
+      const pen=fk===__cholLastVeg?0.4:1; if (gain>5&&(!best||gain*pen>best.score)) best={m,fk,gr,gain,comp,score:gain*pen}; }
+    if (!best) return d; if (best.comp) best.comp.x.g=best.comp.g; d[best.m].push({fk:best.fk,g:best.gr,_cholAdd:true}); if (best.fk!=="wheatGerm") __cholLastVeg=best.fk; }
   return d; }
 // סידן (בקרת דיאטן: נשים 51+ בתפריט דל קלוריות — 78%–84%): ביום מתחת ליעד — משקה/יוגורט סויה לא מועשר ← מועשר (אותן
 // קלוריות, פי 5 סידן); ואם צריך — כוס משקה סויה מועשר (200 מ"ל) לארוחה בלי משקה, והקלוריות יורדות מדגן/שמן/פרי/מתכון
@@ -26142,7 +26182,7 @@ function AppInner(){
   const existingWeekNow=()=>Object.fromEntries([0,1,2,3,4,5,6].map(i=>[`d${i}`,Object.fromEntries(MEAL_KEYS.map(mk=>[mk,(meals[`d${i}`]?.[mk]||[]).map(it=>({fk:it.fk,g:it.g,...(it.soaked?{soaked:it.soaked}:{})}))]))]));
   const animalOn=!!profile.eatsDairyEggs&&!isVegan;
   // יום אחד דרך מחולל השבוע (days:1, לבקשת המשתמש): אותם שלבי סידן, כולין, לאוצין ותמהיל כמו בשבוע; "השלם יום" — כמו "השלם שבוע"
-  const simpleDay=(mode)=>{ const ex=mode==="personal"&&Object.values(allDayMeals||{}).some(a=>(a||[]).length)?allDayMeals:null; const d=generateSimpleWeekPlan(target,recipes,dri,wKg,hp,excludedFks,{...simpleOpts(),days:1,workDays:(simpleOpts().workDays||[]).includes(dayIdx)?[0]:[],...(ex?{existingWeek:{d0:ex}}:{})}).d0||{}; delete d.__onePlate; if (animalOn) simpleAnimalSubsDay(d,excludedFks,mode==="personal"?(mk,it)=>(allDayMeals[mk]||[]).some(x=>x.fk===it.fk&&Math.abs((x.g||0)-(it.g||0))<0.01):null,!!hp.menopause,!!profile.moreDairy); return d; };
+  const simpleDay=(mode)=>{ const ex=mode==="personal"&&Object.values(allDayMeals||{}).some(a=>(a||[]).length)?allDayMeals:null; const d=generateSimpleWeekPlan(target,recipes,dri,wKg,hp,excludedFks,{...simpleOpts(),days:1,workDays:(simpleOpts().workDays||[]).includes(dayIdx)?[0]:[],...(ex?{existingWeek:{d0:ex}}:{})}).d0||{}; delete d.__onePlate; if (animalOn) simpleAnimalSubsDay(d,excludedFks,mode==="personal"?(mk,it)=>(allDayMeals[mk]||[]).some(x=>x.fk===it.fk&&Math.abs((x.g||0)-(it.g||0))<0.01):null,!!hp.menopause,!!profile.moreDairy,hp.sodiumMax); return d; };
   // מצב מלא — אותו ניקוי כמו בשבוע (יוגורט אחד ביום, סלט במקום ירקות בודדים, נבט חיטה ליד מנה מתאימה)
   const tidyFullDay=d=>{ if (d&&d.breakfast) fullModeTidyWeek({d0:d},target,excludedFks); return d; };
   const generateForMode0=(mode)=>simpleMode?simpleDay(mode):withBudgetCtx(budgetCtxNow(), ()=>budgetPick(()=>tidyFullDay(mode==="personal"
@@ -26156,7 +26196,7 @@ function AppInner(){
   // שהמשתמש העלה (recipeIds מועבר הלאה ל-generateDayPlan בכל אחד מ-7 הימים). לצידו נוסף מחולל שבועי שני,
   // recipesNSF, שמריץ את generateRecipesNSFDayPlan (מתכונים+אגוזים/זרעים/פרי בלבד) פעם אחת לכל יום בשבוע
   const generateWeekForMode=(mode)=>{
-    if (simpleMode) { const exW=mode==="completeWeek"?existingWeekNow():null; const w=generateSimpleWeekPlan(target,recipes,dri,wKg,hp,excludedFks,{...simpleOpts(),...(exW?{existingWeek:exW}:{})}); return animalOn?simpleAnimalSubsWeek(w,excludedFks,exW,!!hp.menopause,!!profile.moreDairy):w; }
+    if (simpleMode) { const exW=mode==="completeWeek"?existingWeekNow():null; const w=generateSimpleWeekPlan(target,recipes,dri,wKg,hp,excludedFks,{...simpleOpts(),...(exW?{existingWeek:exW}:{})}); return animalOn?simpleAnimalSubsWeek(w,excludedFks,exW,!!hp.menopause,!!profile.moreDairy,hp.sodiumMax):w; }
     if (mode==="completeWeek") return completeWeekFull(generateWeekForMode("full"),existingWeekNow(),target,planRecipes,recipeIds,dri,wKg,hp,excludedFks);
     if (mode!=="recipesNSF") return withBudgetCtx(budgetCtxNow(), ()=>generateWeekPlan(target,wKg,hp,dri,recipeIds,excludedFks));
     // תיקון (לבקשת המשתמש: "בעיה 2 — אין זיכרון בין שבועות") — טוענים את זיכרון-השימוש שנשמר משבועות קודמים,
@@ -26172,7 +26212,7 @@ function AppInner(){
   };
   // אותו דבר ברקע (לבקשת המשתמש): מחזיר Promise ומדווח התקדמות — המסך לא קופא בזמן החישוב
   const generateWeekForModeAsync=(mode,onProgress,isCancelled)=>{
-    if (simpleMode) { const exW=mode==="completeWeek"?existingWeekNow():null; return new Promise(res=>setTimeout(()=>{ if (isCancelled&&isCancelled()) return res(null); const w=generateSimpleWeekPlan(target,recipes,dri,wKg,hp,excludedFks,{...simpleOpts(),...(exW?{existingWeek:exW}:{})}); res(animalOn?simpleTrimWeek(simpleAnimalSubsWeek(w,excludedFks,exW,!!hp.menopause,!!profile.moreDairy),target,wKg*hp.protPerKg):w); },0)); }
+    if (simpleMode) { const exW=mode==="completeWeek"?existingWeekNow():null; return new Promise(res=>setTimeout(()=>{ if (isCancelled&&isCancelled()) return res(null); const w=generateSimpleWeekPlan(target,recipes,dri,wKg,hp,excludedFks,{...simpleOpts(),...(exW?{existingWeek:exW}:{})}); res(animalOn?simpleTrimWeek(simpleAnimalSubsWeek(w,excludedFks,exW,!!hp.menopause,!!profile.moreDairy,hp.sodiumMax),target,wKg*hp.protPerKg):w); },0)); }
     if (mode==="completeWeek") { const ex=existingWeekNow(); return generateWeekForModeAsync("full",onProgress,isCancelled).then(w=>(!w||(isCancelled&&isCancelled()))?w:completeWeekFull(w,ex,target,planRecipes,recipeIds,dri,wKg,hp,excludedFks)); }
     if (mode!=="recipesNSF") return generateWeekPlanAsync(onProgress,isCancelled,budgetCtxNow(),target,wKg,hp,dri,recipeIds,excludedFks);
     const rawHistory = load(RECIPE_USAGE_HISTORY_STORAGE, {});
