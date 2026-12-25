@@ -21371,8 +21371,11 @@ const OMNI_SALAD_TBSP=15, OMNI_SALAD_CUP=150;
 // יחידה שנספרת (c:1 — משולש פיצה, קציצה, נקניקייה) מעוגלת כבר בבנייה: לחצאים, ויחידה קטנה (מתחת ל-30 גר׳) — לשלמות,
 // כך שהתווית ("2 משולשי פיצה") תואמת את הגרמים והקלוריות
 const isOmniCount=fk=>!!(OMNI_UNITS[fk]&&OMNI_UNITS[fk].c);
-const isOmniSnap=fk=>OMNI_WHOLE.has(fk)||fk==="omIsraeliSalad"||isOmniCount(fk);
+// יוגורט/מעדן בגביע (מזונות "צמרת", יחידה "גביע") — גביע שלם, לא "½ גביע" (בדיקה כאוכל/ת הכל)
+const isOmniCup=fk=>!OMNI_WHOLE.has(fk)&&!isOmniCount(fk)&&OMNI_UNITS[fk]?.he==="גביע"&&OMNI_UNITS[fk].g>0;
+const isOmniSnap=fk=>OMNI_WHOLE.has(fk)||fk==="omIsraeliSalad"||isOmniCount(fk)||isOmniCup(fk);
 function omniSnap(fk,g){
+  if (isOmniCup(fk)){ const u=OMNI_UNITS[fk].g; return Math.max(1,Math.round(g/u))*u; }
   if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); return omniCap(fk,Math.max(st,Math.round(g/st)*st)); }
   if (fk==="omIsraeliSalad"){ const t=Math.round(g/OMNI_SALAD_TBSP); return t<=8?Math.max(2,t)*OMNI_SALAD_TBSP:Math.max(1,Math.round(g/OMNI_SALAD_CUP))*OMNI_SALAD_CUP; }
   if (!OMNI_WHOLE.has(fk)) return g; const su=displayUnit(fk,FDB[fk],"he"); if(!su||!su.g||su.weightOnly) return g; const per=su.g/(su.count||1);
@@ -21531,7 +21534,8 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
   // מנת חלבון מן החי בגודל רגיל (בדיקת תחשיבים, לבקשת המשתמש: חזה עוף 180 גר' ודג 240 גר' — 70–75 גר' חלבון בארוחה): בשר/עוף/דג/ביצים
   // (לפחות 15 גר' חלבון ל-100) — עד פי 1.15 מהמתכון ועד 180 גר', ביחידות שלמות; שאר הקלוריות — מהדגן, הירק והתוספות
   const pcap=fk=>{ const fd=FDB[fk]; if (!fd||fd.cat!=="מן החי"||(ingNut(fk,100).protein||0)<15) return Infinity; const base=(dish.items.find(([k])=>k===fk||(OMNI_MED_SWAPS[k]===fk))||[])[1]||120;
-    let c=Math.min(base*1.15,180); if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); c=Math.max(st,Math.floor(c/st+1e-6)*st); } return c; };
+    /* בדיקה כאוכל/ת הכל ("דניס 100 גר'" ליד "תפוחי אדמה 300 גר'"): המנה העיקרית גדלה עד פי 1.5 — עד 180 גר' דג/עוף, 150 גר' בשר אדום */
+    let c=Math.min(base*1.5,(OMNI_GROUP[fk]||[])[0]==="red"?Math.max(150,base):180); if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); c=Math.max(st,Math.floor(c/st+1e-6)*st); } return c; };
   let items=omniItems(dish,f,sw).map(it=>({...it,g:Math.min(it.g,pcap(it.fk))})); const add2=add.map(it=>({...it,g:Math.round(omniSnap(it.fk,it.g))}));
   { const av=new Set((opts&&opts.avoid)||[]); items=omniVaryFruit(items,av); items.forEach(it=>{ if (OMNI_FRUIT.has(it.fk)) av.add(it.fk); }); const v=omniVaryFruit(add2,av); v.forEach((it,i)=>{ add2[i]=it; }); }
   const freeRaw=dish.items.filter(([fk])=>!isOmniSnap(fk));
@@ -21539,7 +21543,7 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
     const f2=Math.min(OMNI_F_MAX,Math.max(OMNI_F_MIN,(mt-fixedK)/k1)); items=items.map((it,i)=>isOmniSnap(it.fk)?it:{fk:it.fk,g:Math.min(pcap(it.fk),Math.max(1,Math.round(dish.items[i][1]*f2)))}); }
   // יחידות שלמות בלבד (רגל עוף, דג שלם, משולש פיצה) — הסך יכול לסטות מהיעד; מוסיפים/מורידים חצי יחידה (או כף סלט)
   // ברכיב שמקרב הכי הרבה ליעד, עד ±5%
-  const stepOf=fk=>isOmniCount(fk)&&!OMNI_WHOLE.has(fk)?omniCountStep(fk):fk==="omIsraeliSalad"?OMNI_SALAD_TBSP:fk==="almonds"||fk==="walnuts"?10:fk==="avocado"?25:0; // שקדים/אבוקדו — משלימים קלוריות במקום עוד לחם
+  const stepOf=fk=>isOmniCount(fk)&&!OMNI_WHOLE.has(fk)?omniCountStep(fk):isOmniCup(fk)?OMNI_UNITS[fk].g:fk==="omIsraeliSalad"?OMNI_SALAD_TBSP:fk==="almonds"||fk==="walnuts"?10:fk==="avocado"?25:0; // שקדים/אבוקדו — משלימים קלוריות במקום עוד לחם
   const tune=()=>{ for (let guard=0; guard<8; guard++){ const all=[...items,...add2], cur=omniK(all), dev=cur-mt; if (Math.abs(dev)<=0.05*mt) break; let best=null;
     all.forEach((it,i)=>{ const st=stepOf(it.fk); if(!st) return; if (it.fk==="omIsraeliSalad"&&it.g>8*OMNI_SALAD_TBSP) return; const g=it.g+(dev>0?-st:st); if (g<(it.fk==="omIsraeliSalad"?Math.max(2*st,OMNI_VEG_MIN.omIsraeliSalad):st)-0.01) return; if (OMNI_MAXG[it.fk]&&g>OMNI_MAXG[it.fk]+0.01) return; if (g>pcap(it.fk)+0.01) return;
       const nk=cur-omniK([it])+omniK([{fk:it.fk,g}]); if (Math.abs(nk-mt)<Math.abs(dev)&&(!best||Math.abs(nk-mt)<best.d)) best={i,g:Math.round(g),d:Math.abs(nk-mt)}; });
@@ -21658,6 +21662,14 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
       const over=dairyPortions(all())-OMNI_MED_DAIRY[1]; let best=null;
       mks.forEach(m=>(out[dk][m]||[]).forEach(it=>{ const pg=DAIRY_PORTION_G[it.fk]; if (!pg) return; const p=it.g/pg; if (!best||p>best.p) best={it,p,pg}; }));
       if (!best) break; const g0=best.it._g0||best.it.g; best.it._g0=g0; const ng=Math.max(g0*0.5,best.it.g-over*best.pg); if (ng>=best.it.g-0.5) break; best.it.g=Math.round(ng*10)/10; } });
+    // סלט ישראלי עד פעמיים ביום (בדיקה כאוכל/ת הכל: בשלוש ארוחות באותו יום) — מהפעם השלישית ירק אחר בסבב לפי היום;
+    // הקלוריות שנחסכו — לדגן/תפוח האדמה שבאותה ארוחה, אם יש
+  for (const [dk,mks] of Object.entries(byDay)){ if (!out[dk]) continue; let n=0; const dn=+dk.slice(1)||0, VR=[["cucumber",119],["carrot",122],["broccoli",150],["greenBeans",125],["tomato",120]];
+      MEAL_KEYS.forEach(m=>{ const a=out[dk][m]||[]; a.forEach((x,i)=>{ if (!x||x.fk!=="omIsraeliSalad") return; n++; if (n<=2||!mks.includes(m)) return;
+        const pick=[0,1,2,3,4].map(j=>VR[(dn+j)%VR.length]).find(([fk])=>FDB[fk]&&!(excl&&excl.has(fk))&&!a.some(y=>y.fk===fk)); if (!pick) return;
+        const k0=omniK([x]), nx={...x,fk:pick[0],g:pick[1]}; a[i]=nx; const diff=k0-omniK([nx]);
+        const st=a.find(y=>y&&y!==nx&&!isOmniSnap(y.fk)&&(FDB[y.fk]?.cat==="דגן"||/^om(WhiteRice|Pasta|Mashed|RoastPotato|Couscous)$/.test(y.fk)||/^(bulgur|quinoa|brownRice|couscous)/.test(y.fk)));
+        if (st&&diff>0){ const kpg=omniK([{fk:st.fk,g:100}])/100; if (kpg>0) st.g=Math.round(st.g+diff/kpg); } }); }); }
   return out; }
 // חריגה בארוחה מן החי (לבקשת המשתמש), ברמת היום: הארוחה מסומנת רק כשסך היום חורג מהיעד (נתרן מעל התקרה, שומן רווי מעל 10%
 // מהקלוריות, כולסטרול מעל 300 מ״ג — הגבול העליון של טווח הייחוס המוצג) והיא תורמת לחריגה יותר מחלקה מהיום. others — סך שאר
@@ -23573,21 +23585,31 @@ function topSourcesText(items,k,lang,n=2){ const by={}; (items||[]).forEach(x=>{
 const NA_PROC=new Set(["omHotDog","omSalami","omPastrami","omOmeletteDeli","omShawarma","omKebab","omBurgerPatty","omSchnitzel","omMeatballs","omHamin"]);
 const NA_BREAD=new Set(["omWhiteBread","omPita","omBun","omChallah","wholeWheatBread","wholePita","omPizza","omBurekas","omCrackers","omBamba"]);
 const NA_CHEESE=new Set(["yellowCheese","whiteCheese5","creamCheese5","cottageCheese5","fetaCheese","mozzarella","processedCheese"]);
-function sodiumTopFk(items){ const by={}; (items||[]).forEach(x=>{ if(!x||!x.fk) return; by[x.fk]=(by[x.fk]||0)+(ingNut(x.fk,x.g,x.soaked).sodium||0); }); return Object.entries(by).sort((a,b)=>b[1]-a[1])[0]?.[0]||null; }
+function sodiumTopFk(items,i=0){ const by={}; (items||[]).forEach(x=>{ if(!x||!x.fk) return; by[x.fk]=(by[x.fk]||0)+(ingNut(x.fk,x.g,x.soaked).sodium||0); }); return Object.entries(by).sort((a,b)=>b[1]-a[1])[i]?.[0]||null; }
+// גבינה מלוחה — גם גבינות "צמרת" (mz*) שבשמן גבינה או קוטג'
+const naCheese=fk=>NA_CHEESE.has(fk)||(/^mz/.test(fk||"")&&/גבינ|קוטג/.test(FDB[fk]?.he||""));
 function sodiumAdvice(items,lang,scope,val,cap){ const he=lang==="he", src=topSourcesText(items,"sodium",lang), top=sodiumTopFk(items);
   const topNm=top?foodName(top,lang).replace(/\s*\([^)]*\)/g,"").trim():"";
   const tip=top==="saltIodized"?(he?"להפחית מלח בבישול ובשולחן (לא להוסיף מעבר למה שבתפריט)":"cut salt in cooking and at the table (no more than the menu includes)")
     :top==="omIsraeliSalad"||top==="omHummusSalad"?(he?"סלט בלי מלח — לתבל בלימון, שמן זית ועשבי תיבול":"salad without salt — season with lemon, olive oil and herbs")
-    :NA_PROC.has(top)?(he?`להחליף את ה${topNm} בעוף או דג צלויים, או בקטניות — ב״🔄 הצעה אחרת״ בכרטיס, או ארוחה צמחית ב״🍖 ⇄״`:`swap the ${topNm} for grilled chicken or fish, or legumes — '🔄 Another suggestion' on the card, or a plant-based meal with '🍖 ⇄'`)
+    :NA_PROC.has(top)?(he?`להחליף את ${topNm} בעוף או דג צלויים, או בקטניות — ב״🔄 הצעה אחרת״ בכרטיס, או ארוחה צמחית ב״🍖 ⇄״`:`swap the ${topNm} for grilled chicken or fish, or legumes — '🔄 Another suggestion' on the card, or a plant-based meal with '🍖 ⇄'`)
     :NA_BREAD.has(top)?(he?"פחות לחם ומאפים, או לחם שמסומן ״דל נתרן״":"less bread and baked goods, or bread labelled 'low sodium'")
-    :NA_CHEESE.has(top)?(he?"פחות גבינות מלוחות (צהובה, פטה) — במקומן יוגורט או גבינה לבנה":"fewer salty cheeses (yellow, feta) — yogurt or white cheese instead")
-    :FDB[top]?.logOnly?(he?`מנה אחרת במקום ה${topNm} (״🔄 הצעה אחרת״ או ״➖ פחות״ בכרטיס), או ארוחה צמחית ב״🍖 ⇄״`:`another dish instead of the ${topNm} ('🔄 Another suggestion' or '➖ Less' on the card), or a plant-based meal with '🍖 ⇄'`)
+    :naCheese(top)?(he?"פחות גבינות מלוחות (צהובה, פטה) — במקומן יוגורט או גבינה לבנה":"fewer salty cheeses (yellow, feta) — yogurt or white cheese instead")
+    :FDB[top]?.logOnly?(he?`מנה אחרת במקום ${topNm} (״🔄 הצעה אחרת״ או ״➖ פחות״ בכרטיס), או ארוחה צמחית ב״🍖 ⇄״`:`another dish instead of the ${topNm} ('🔄 Another suggestion' or '➖ Less' on the card), or a plant-based meal with '🍖 ⇄'`)
     :(he?"פחות מלח ומזון מעובד":"less salt and processed food");
+  // המקור השני — בשר מעובד או גבינה (בדיקה כאוכל/ת הכל: פיתה ראשונה, נקניקיות שניות — והעצה הייתה רק "פחות לחם")
+  const top2=sodiumTopFk(items,1), nm2=top2?foodName(top2,lang).replace(/\s*\([^)]*\)/g,"").trim():"";
+  const tip2=!top2||NA_PROC.has(top)||naCheese(top)?"":NA_PROC.has(top2)?(he?`; ובמקום ${nm2} — עדיף עוף או הודו טרי`:`; and the ${nm2} — fresh chicken or turkey is better`)
+    :naCheese(top2)?(he?`; ובמקום ${nm2} — גבינה מופחתת נתרן או יוגורט`:`; and instead of ${nm2} — reduced-sodium cheese or yogurt`):"";
   const amt=val!=null&&cap?(he?` (כ־${Math.round(val).toLocaleString("en-US")} מ״ג ביום, תקרה ${Math.round(cap).toLocaleString("en-US")})`:` (about ${Math.round(val).toLocaleString("en-US")} mg a day, ceiling ${Math.round(cap).toLocaleString("en-US")})`):""; /* צריכה בפועל מול התקרה (לבקשת המשתמש) */
-  return he?`נתרן מעל התקרה ${scope}${amt}${src?` — בעיקר מ: ${src}`:""}. הצעה: ${tip}.`:`Sodium above the ${scope} ceiling${amt}${src?` — mainly from: ${src}`:""}. Tip: ${tip}.`; }
+  return he?`נתרן מעל התקרה ${scope}${amt}${src?` — בעיקר מ: ${src}`:""}. הצעה: ${tip}${tip2}.`:`Sodium above the ${scope} ceiling${amt}${src?` — mainly from: ${src}`:""}. Tip: ${tip}${tip2}.`; }
 const kNaLine=lang=>simpleLine("⚖️",lang==="he"?"אשלגן נמוך ביחס לנתרן — כדאי להוסיף ירקות, פירות, קטניות, תפוח אדמה או יוגורט (וגם להפחית נתרן).":"Potassium is low relative to sodium — add vegetables, fruit, legumes, potatoes or yogurt (and cut sodium).","#a6440f");
 // B12 (לבקשת המשתמש: משתמשת טבעונית חדשה לא ידעה שזה חובה) — שורה ברורה לפי סוג התזונה; ב"איך היום שלי" עד שמסמנים B12 ביומן התוספים
 const isVeganProfile=p=>!!p&&!p.flex&&(!p.eatsDairyEggs||(p.sensitivities||[]).includes("vegan"));
+// עצת חלבון לפי סוג התזונה (בדיקה כאוכל/ת הכל: "קטנית, טופו או תורמוס" גם למי שאוכל/ת עוף ודג)
+const protLowText=(p,lang)=>{ const he=lang==="he"; return p?.flex?(he?"חלבון נמוך — כדאי להוסיף עוף, דג, ביצה, יוגורט או קטנית.":"Protein is low — add chicken, fish, egg, yogurt or legumes.")
+  :!isVeganProfile(p)?(he?"חלבון נמוך — כדאי להוסיף ביצה, יוגורט, קוטג׳, קטנית או טופו.":"Protein is low — add egg, yogurt, cottage cheese, legumes or tofu.")
+  :(he?"חלבון נמוך — כדאי להוסיף קטנית, טופו או תורמוס.":"Protein is low — add legumes, tofu or lupins."); };
 // כפתור ישיר ליומן התוספים (בחינת משתמש חדש: "יומן ← משקל ובריאות ← יומן תוספים" — שלושה צעדים)
 const suppBtn=lang=>(<button data-supp-btn onClick={()=>window.dispatchEvent(new CustomEvent("pv-open-supp"))} style={{marginInlineStart:6,padding:"2px 9px",borderRadius:14,border:"1px solid #8C6D53",background:"#FFF8EE",color:"#5a3a10",fontSize:13,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"}}>{lang==="he"?"💊 לסימון ביומן":"💊 Tick in log"}</button>);
 const b12Marked=()=>{ const L=load("wfpb_supp_log",null); return !!L&&Object.values(L.days||{}).some(d=>d&&d.b12); };
@@ -23620,7 +23642,7 @@ function SimpleDaySummary({totals,target,profile,lang,full,week,cost,dailyBudget
     if (naKInRange(totals,hp)===false) lines.push(kNaLine(lang));
     lines.push(simpleLine(pct>=95&&pct<=105?"✓":"•", (fw<1?(he?"הקלוריות של הארוחות הצמחיות ":"Calories of the plant-based meals "):"")+(pct>=95&&pct<=105?(fw<1?(he?"בטווח (ביחס לחלקן מהיום)":"in range (for their share of the day)"):(he?"הקלוריות בטווח":"Calories in range")):pct<95?(fw<1?(he?"מתחת ליעד":"below target"):(he?"הקלוריות מתחת ליעד":"Calories below target")):(fw<1?(he?"מעל היעד":"above target"):(he?"הקלוריות מעל היעד":"Calories above target"))), pct>=95&&pct<=105?"#2e7d32":"#a6440f"));
     if (target&&target<=1350&&effectiveGoal(profile)==="lose") lines.push(simpleLine("ℹ️",he?"ביעד נמוך (עד 1,350 קק״ל) קשה להגיע לכל היעדים בכל יום — מומלץ ליווי דיאטנית.":"At a low target (up to 1,350 kcal) it's hard to meet every goal each day — guidance from a dietitian is recommended.","#4A5A50"));
-    if (w && (totals.protein||0) < w*hp.protPerKg*0.97) lines.push(simpleLine("•",he?"חלבון נמוך — כדאי להוסיף קטנית, טופו או תורמוס.":"Protein is low — add legumes, tofu or lupins.","#a6440f"));
+    if (w && (totals.protein||0) < (hp.protRefKg||+profile.weight||0)*fw*hp.protPerKg*0.95) lines.push(simpleLine("•",protLowText(profile,lang),"#a6440f")); /* אותו חישוב כמו "חלבון ✓" בראש היום */
     { const alaMin=profile?.sex==="male"?1.6:1.1; if (!isVeganProfile(profile)&&(totals.calories||totals.kcal||0)>0&&(totals.omega3||0)<alaMin*0.95) lines.push(simpleLine("•",he?`אומגה 3 (ALA) נמוכה — כ-${fmtN(totals.omega3||0,1)} גר׳ (לפחות ${alaMin}). אפשר להוסיף כף זרעי פשתן או צ׳יה, או חופן אגוזי מלך, ב״✏️ בנה וערוך״.`:`Omega-3 (ALA) is low — about ${fmtN(totals.omega3||0,1)} g (at least ${alaMin}). Add a tablespoon of flax or chia seeds, or a handful of walnuts, in '✏️ Build & edit'.`,"#a6440f")); } /* לא טבעוני/ת — הצעה, לא הוספה אוטומטית (לבקשת המשתמש) */
     // ויטמינים ומינרלים — לפי הממוצע השבועי כשיש 3 ימים ומעלה (לבקשת המשתמש), בניסוח רך: "כדאי לחזק", לא "חסר"
     const useWeek=!!week&&week.n>=WEEK_MIN_DAYS; const mv=k=>useWeek?(week.totals[k]||0)/week.n:(totals[k]||0);
@@ -23650,14 +23672,14 @@ function SimpleMicroPanel({weekTotals,days,profile,lang,full,sourceLabel,weekIte
       if (k==="manganese") { lines.push(simpleLine("ℹ️",he?`מנגן גבוה השבוע${src?` — בעיקר מ: ${src}`:""}. ממזון זה בדרך כלל לא מזיק; אם זה חוזר — אפשר להקטין ב״✏️ בנה וערוך״.`:`Manganese is high this week${src?` — mainly from: ${src}`:""}. From food this is usually harmless; if it keeps happening — reduce it in '✏️ Build & edit'.`,"#1f5f8b")); return; }
       lines.push(simpleLine("⛔",he?`${DRI_LABELS[k].he} מעל התקרה השבועית${src?` — בעיקר מ: ${src}`:""}. אפשר להקטין אותם ב״✏️ בנה וערוך״.`:`${DRI_LABELS[k].en} above the weekly ceiling${src?` — mainly from: ${src}`:""}. You can reduce them in '✏️ Build & edit'.`,"#b3261e")); } });
     if (naKInRange(weekTotals,hp)===false) lines.push(kNaLine(lang));
-    if (!flex&&target>0){ const wkc=calcKcalActual(weekTotals); if (wkc>0){ const r=wkc/days/target, w=+profile.weight||0, wp=(weekTotals.protein||0)/days, okP=w?wp>=w*hp.protPerKg*0.995:(weekTotals.protein||0)*4/wkc*100>=(hp.protMin||18)*0.9; // בחינת משתמש חדש: אבות המזון באותו כרטיס
+    if (!flex&&target>0){ const wkc=calcKcalActual(weekTotals); if (wkc>0){ const r=wkc/days/target, w=hp.protRefKg||+profile.weight||0, wp=(weekTotals.protein||0)/days, okP=w?wp>=w*hp.protPerKg*0.95:(weekTotals.protein||0)*4/wkc*100>=(hp.protMin||18)*0.9; // בחינת משתמש חדש: אבות המזון באותו כרטיס
       // סיבים — חלק מאבות המזון (לבקשת המשתמש): שורה מיד אחרי החלבון, באותו סגנון
       { const fib=(weekTotals.fiber||0)/days, capF=fiberCapOf({_age:+profile.age||35},wkc/days||2000), ai=fibAI(profile,target), f0=Math.round(fib);
         if (fib>0) lines.unshift(fib>capF*1.1?simpleLine("⚠",he?`הרבה סיבים — כ-${f0} גר' ביום (ההמלצה ${ai} לפחות). מי שלא רגיל: להעלות בהדרגה ולשתות מספיק מים.`:`Plenty of fiber — about ${f0} g a day (recommended at least ${ai}). Not used to it? Increase gradually and drink enough water.`,"#a6440f")
           :fib>capF?simpleLine("✓",he?`הסיבים: כ-${f0} גר' ביום — תפריט עשיר בסיבים; מי שלא רגיל: להעלות בהדרגה`:`Fiber: about ${f0} g a day — a high-fiber menu; not used to it? Increase gradually`,"#2e7d32")
           :fib>=ai?simpleLine("✓",he?`הסיבים: כ-${f0} גר' ביום (ההמלצה ${ai} לפחות)`:`Fiber: about ${f0} g a day (recommended at least ${ai})`,"#2e7d32")
           :simpleLine("⚠",he?`הסיבים נמוכים — כ-${f0} גר' ביום (ההמלצה ${ai} לפחות). להשלמה: קטנית, דגן מלא, ירק או פרי בכל ארוחה, וכף זרעי פשתן או צ׳יה.`:`Fiber is low — about ${f0} g a day (recommended at least ${ai}). Add a legume, whole grains, a vegetable or fruit at every meal, and a spoon of flax or chia.`,"#a6440f")); }
-      lines.unshift(okP?simpleLine("✓",he?"החלבון מספיק":"Protein is sufficient","#2e7d32"):simpleLine("⚠",he?"החלבון נמוך — כדאי להוסיף קטנית, טופו או תורמוס.":"Protein is low — add legumes, tofu or lupins.","#a6440f"));
+      lines.unshift(okP?simpleLine("✓",he?"החלבון מספיק":"Protein is sufficient","#2e7d32"):simpleLine("⚠",protLowText(profile,lang),"#a6440f"));
       lines.unshift(Math.abs(r-1)<=0.05?simpleLine("✓",he?"הקלוריות בטווח":"Calories in range","#2e7d32"):simpleLine("⚠",r>1?(he?`הקלוריות מעל היעד (כ-${Math.round((r-1)*100)}%)`:`Calories above target (about ${Math.round((r-1)*100)}%)`):(he?`הקלוריות מתחת ליעד (כ-${Math.round((1-r)*100)}%)`:`Calories below target (about ${Math.round((1-r)*100)}%)`),"#a6440f")); } }
     const low=MICRO_KEYS.filter(k=>k!=="vitB12"&&k!=="vitD"&&k!=="sodium"&&!(k==="iodine"&&iodineSuppOn())&&dri[k]&&(weekTotals[k]||0)<dri[k].warn*days).sort((a,b)=>(weekTotals[a]||0)/wk(a)-(weekTotals[b]||0)/wk(b));
     lines.push(...simpleWeekVerdict(low,lang,naKInRange(weekTotals,hp),flex,(capN>0&&(capT.sodium||0)>(hp.sodiumMax||2300)*capN*1.02)||naKInRange(weekTotals,hp)===false,k=>Math.round((weekTotals[k]||0)/(wk(k)||1)*100)));
