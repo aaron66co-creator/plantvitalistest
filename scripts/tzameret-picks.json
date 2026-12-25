@@ -1,0 +1,9632 @@
+[
+ {
+  "code": 928,
+  "sml": 24198720,
+  "g": "poultry",
+  "fk": "mz928",
+  "he": "בשר עוף, טחון, צלוי",
+  "heFull": "בשר עוף, טחון, צלוי",
+  "en": "Chicken, ground, roasted",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 9755,
+  "sml": 24127128,
+  "g": "poultry",
+  "fk": "mz9755",
+  "he": "שניצל חזה עוף, אפוי",
+  "heFull": "שניצל חזה עוף, אפוי",
+  "en": "Shnitzel, chicken breast, baked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 879,
+  "sml": 24153218,
+  "g": "poultry",
+  "fk": "mz879",
+  "he": "בשר עוף, מבושל עם מיונז",
+  "heFull": "בשר עוף, מבושל עם מיונז",
+  "en": "Chicken, cooked with mayonnaise",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 944,
+  "sml": 24201029,
+  "g": "poultry",
+  "fk": "mz944",
+  "he": "בשר הודו, חזה, לבן, מבושל",
+  "heFull": "בשר הודו, חזה, לבן, מבושל",
+  "en": "Turkey, breast, stewed",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 977,
+  "sml": 24201189,
+  "g": "poultry",
+  "fk": "mz977",
+  "he": "שניצל עוף ותירס, מאמא עוף",
+  "heFull": "שניצל עוף ותירס, מאמא עוף",
+  "en": "Chicken and corn shnitzel, MamaOf",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 811,
+  "sml": 24123148,
+  "g": "poultry",
+  "fk": "mz811",
+  "he": "בשר עוף, חזה אפוי בשמן זית",
+  "heFull": "בשר עוף, חזה אפוי בשמן זית",
+  "en": "Chicken, breast, baked in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 826,
+  "sml": 24127148,
+  "g": "poultry",
+  "fk": "mz826",
+  "he": "בשר עוף, חזה מטוגן בשמן זית",
+  "heFull": "בשר עוף, חזה מטוגן בשמן זית",
+  "en": "Chicken, breast, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 824,
+  "sml": 24126198,
+  "g": "poultry",
+  "fk": "mz824",
+  "he": "שניצל חזה עוף מטוגן בשמן זית",
+  "heFull": "שניצל חזה עוף מטוגן בשמן זית",
+  "en": "Shnitzel, chicken breast, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 964,
+  "sml": 24201128,
+  "g": "poultry",
+  "fk": "mz964",
+  "he": "בשר הודו, חזה מטוגן בשמן זית",
+  "heFull": "בשר הודו, חזה מטוגן בשמן זית",
+  "en": "Turkey, breast, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 975,
+  "sml": 24201169,
+  "g": "poultry",
+  "fk": "mz975",
+  "he": "שניצלונים מבשר הודו, עוף טוב",
+  "heFull": "שניצלונים מבשר הודו, עוף טוב",
+  "en": "Turkey, mini  shnitzels, OfTov",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 987,
+  "sml": 24201248,
+  "g": "poultry",
+  "fk": "mz987",
+  "he": "בשר הודו, ירך, מטוגן בשמן זית",
+  "heFull": "בשר הודו, ירך, מטוגן בשמן זית",
+  "en": "Turkey, thigh, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 1430,
+  "sml": 27240048,
+  "g": "poultry",
+  "fk": "mz1430",
+  "he": "קבב, מבשר הודו, ללא תוספת שמן",
+  "heFull": "קבב, מבשר הודו, ללא תוספת שמן",
+  "en": "Turkey, kabob, fat not added",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 80
+  }
+ },
+ {
+  "code": 950,
+  "sml": 24201069,
+  "g": "poultry",
+  "fk": "mz950",
+  "he": "שניצל אמיתי מבשר הודו, עוף טוב",
+  "heFull": "שניצל אמיתי מבשר הודו, עוף טוב",
+  "en": "Shnitzel, turkey",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 9103,
+  "sml": 24201258,
+  "g": "poultry",
+  "fk": "mz9103",
+  "he": "בשר הודו, ירך מטוגן בשמן קנולה",
+  "heFull": "בשר הודו, ירך מטוגן בשמן קנולה",
+  "en": "Turkey, thigh, fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 966,
+  "sml": 24201130,
+  "g": "poultry",
+  "fk": "mz966",
+  "he": "בשר הודו לבן, צלוי, נאכל עם עור",
+  "heFull": "בשר הודו לבן, צלוי, נאכל עם עור",
+  "en": "Turkey, light meat, roasted",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 1477,
+  "sml": 27416229,
+  "g": "poultry",
+  "fk": "mz1477",
+  "he": "קציצות בשר בקר, מוכנות, עוף טוב",
+  "heFull": "קציצות בשר בקר, מוכנות, עוף טוב",
+  "en": "Beef, patties, prepared",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 945,
+  "sml": 24201030,
+  "g": "poultry",
+  "fk": "mz945",
+  "he": "בשר הודו לבן, מבושל, נאכל עם עור",
+  "heFull": "בשר הודו לבן, מבושל, נאכל עם עור",
+  "en": "Turkey, light meat, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 956,
+  "sml": 24201099,
+  "g": "poultry",
+  "fk": "mz956",
+  "he": "שניצל אמיתי, כולל מעודן, עוף טוב",
+  "heFull": "שניצל אמיתי, כולל מעודן, עוף טוב",
+  "en": "Shnitzel, chicken, OfTov",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 1463,
+  "sml": 27347108,
+  "g": "poultry",
+  "fk": "mz1463",
+  "he": "פאי עוף",
+  "heFull": "פאי עוף",
+  "en": "Pie, chicken",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 200
+  }
+ },
+ {
+  "code": 1384,
+  "sml": 27140098,
+  "g": "poultry",
+  "fk": "mz1384",
+  "he": "קציצות בשר עוף, מבושלות, ללא רוטב",
+  "heFull": "קציצות בשר עוף, מבושלות, ללא רוטב",
+  "en": "Chicken, patties, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 812,
+  "sml": 24123158,
+  "g": "poultry",
+  "fk": "mz812",
+  "he": "בשר עוף, חזה במילוי אורז ושמן סויה",
+  "heFull": "בשר עוף, חזה במילוי אורז ושמן סויה",
+  "en": "Chicken, breast, rice-filled",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 831,
+  "sml": 24127198,
+  "g": "poultry",
+  "fk": "mz831",
+  "he": "בשר עוף, חזה מבושל ברוטב סויה ודבש",
+  "heFull": "בשר עוף, חזה מבושל ברוטב סויה ודבש",
+  "en": "Chicken, breast, cooked in soy sauce and honey",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 942,
+  "sml": 24201018,
+  "g": "poultry",
+  "fk": "mz942",
+  "he": "שניצל הודו, בבלילה, מטוגן בשמן זית",
+  "heFull": "שניצל הודו, בבלילה, מטוגן בשמן זית",
+  "en": "Turkey, shnitzel, coated",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 998,
+  "sml": 24201339,
+  "g": "poultry",
+  "fk": "mz998",
+  "he": "בשר הודו, שווארמה אמיתית, מאמא עוף",
+  "heFull": "בשר הודו, שווארמה אמיתית, מאמא עוף",
+  "en": "Turkey, shawarma, MamaOf",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 1392,
+  "sml": 27148029,
+  "g": "poultry",
+  "fk": "mz1392",
+  "he": "בשר עוף, חזה, במילוי בשר, עוף העמק",
+  "heFull": "בשר עוף, חזה, במילוי בשר, עוף העמק",
+  "en": "Chicken, breast, stuffed with meat",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 1438,
+  "sml": 27240128,
+  "g": "poultry",
+  "fk": "mz1438",
+  "he": "קציצות בשר הודו, מבושלות, ללא רוטב",
+  "heFull": "קציצות בשר הודו, מבושלות, ללא רוטב",
+  "en": "Turkey, patties, cooked without oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 910,
+  "sml": 24172249,
+  "g": "poultry",
+  "fk": "mz910",
+  "he": "קציצות עוף אמיתיות, לחימום, עוף טוב",
+  "heFull": "קציצות עוף אמיתיות, לחימום, עוף טוב",
+  "en": "Chicken patties, ready to heat, OfTov",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 1022,
+  "sml": 24204000,
+  "g": "poultry",
+  "fk": "mz1022",
+  "he": "בשר הודו, לבן או אדום, רולדה, מבושל",
+  "heFull": "בשר הודו, לבן או אדום, רולדה, מבושל",
+  "en": "Turkey, rolled roast, light or dark meat",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 8186,
+  "sml": 24152220,
+  "g": "poultry",
+  "fk": "mz8186",
+  "he": "בשר עוף, ירך, בשר בלבד, מבושל, צלוי",
+  "heFull": "בשר עוף, ירך, בשר בלבד, מבושל, צלוי",
+  "en": "Chicken, thigh, roasted",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 9453,
+  "sml": 24127119,
+  "g": "poultry",
+  "fk": "mz9453",
+  "he": "שניצל דק פריך/מתובל/ צ'יפס,מאמא עוף",
+  "heFull": "שניצל דק פריך/מתובל/ צ'יפס,מאמא עוף",
+  "en": "Shnitzel, chicken breast, baked with crispy/chips/seasoned coating",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 9684,
+  "sml": 27140128,
+  "g": "poultry",
+  "fk": "mz9684",
+  "he": "קציצות בשר עוף, מטוגנות, בשמן קנולה",
+  "heFull": "קציצות בשר עוף, מטוגנות, בשמן קנולה",
+  "en": "Chicken, patties, fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 8626,
+  "sml": 24124119,
+  "g": "poultry",
+  "fk": "mz8626",
+  "he": "שניצל עוף, אפוי ביתי/דגנים, מאמא עוף",
+  "heFull": "שניצל עוף, אפוי ביתי/דגנים, מאמא עוף",
+  "en": "Chicken shnitzel, homemade",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 9513,
+  "sml": 24201259,
+  "g": "poultry",
+  "fk": "mz9513",
+  "he": "שניצל עוף ביתי בציפוי צ'יפס, עוף טוב",
+  "heFull": "שניצל עוף ביתי בציפוי צ'יפס, עוף טוב",
+  "en": "Chicken shnitzel, french fries coating, OfTov",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 9835,
+  "sml": 24207039,
+  "g": "poultry",
+  "fk": "mz9835",
+  "he": "בשר הודו, טחון, עם חלבון סויה, מבושל",
+  "heFull": "בשר הודו, טחון, עם חלבון סויה, מבושל",
+  "en": "Turkey, ground, with soy protein",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "milk",
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 803,
+  "sml": 24121139,
+  "g": "poultry",
+  "fk": "mz803",
+  "he": "בשר עוף, חזה במרינדה, בגריל, מאמא עוף",
+  "heFull": "בשר עוף, חזה במרינדה, בגריל, מאמא עוף",
+  "en": "Chicken, breast, marinated",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 933,
+  "sml": 24198759,
+  "g": "poultry",
+  "fk": "mz933",
+  "he": "בשר עוף, קבב, המבורגר, צלוי, עוף העמק",
+  "heFull": "בשר עוף, קבב, המבורגר, צלוי, עוף העמק",
+  "en": "Chicken, kabob/burger,  roasted",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 80
+  }
+ },
+ {
+  "code": 983,
+  "sml": 24201229,
+  "g": "poultry",
+  "fk": "mz983",
+  "he": "בשר הודו אדום, צלוי, שווארמה, הוד חפר",
+  "heFull": "בשר הודו אדום, צלוי, שווארמה, הוד חפר",
+  "en": "Turkey, dark meat, roasted",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 903,
+  "sml": 24165119,
+  "g": "poultry",
+  "fk": "mz903",
+  "he": "בשר עוף, כנפיים, בתיבול גריל, מאמא עוף",
+  "heFull": "בשר עוף, כנפיים, בתיבול גריל, מאמא עוף",
+  "en": "Chicken, wing, grilled",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "כנף",
+   "hePl": "כנפיים",
+   "en": "wing",
+   "enPl": "wings",
+   "g": 40
+  }
+ },
+ {
+  "code": 1436,
+  "sml": 27240108,
+  "g": "poultry",
+  "fk": "mz1436",
+  "he": "קציצות בשר הודו ועוף, מבושלות, ללא רוטב",
+  "heFull": "קציצות בשר הודו ועוף, מבושלות, ללא רוטב",
+  "en": "Chicken and turkey, patties, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 962,
+  "sml": 24201119,
+  "g": "poultry",
+  "fk": "mz962",
+  "he": "שניצל הודו מצופה שומשום, חטיפים, עוף טוב",
+  "heFull": "שניצל הודו מצופה שומשום, חטיפים, עוף טוב",
+  "en": "Turkey shnitzel, sesame coating, snacks",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten",
+   "sesame"
+  ],
+  "upf": true,
+  "emoji": "🍗",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 723,
+  "sml": 23120138,
+  "g": "beef",
+  "fk": "mz723",
+  "he": "בשר כבש מבושל בלבן",
+  "heFull": "בשר כבש מבושל בלבן",
+  "en": "Lamb, cooked in leben",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 651,
+  "sml": 21417019,
+  "g": "beef",
+  "fk": "mz651",
+  "he": "בשר בקר, חזה, מבושל",
+  "heFull": "בשר בקר, חזה, מבושל",
+  "en": "Beef, breast, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 776,
+  "sml": 23204049,
+  "g": "beef",
+  "fk": "mz776",
+  "he": "בשר עגל, סטייק, מבושל",
+  "heFull": "בשר עגל, סטייק, מבושל",
+  "en": "Veal, steak, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 647,
+  "sml": 21413028,
+  "g": "beef",
+  "fk": "mz647",
+  "he": "בשר בקר, צלי בשמן קנולה",
+  "heFull": "בשר בקר, צלי בשמן קנולה",
+  "en": "Beef, roasted in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 661,
+  "sml": 21501249,
+  "g": "beef",
+  "fk": "mz661",
+  "he": "קבב בקר אמיתי, טיבון ויל",
+  "heFull": "קבב בקר אמיתי, טיבון ויל",
+  "en": "Beef, kabob, raw",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 80
+  }
+ },
+ {
+  "code": 663,
+  "sml": 21501269,
+  "g": "beef",
+  "fk": "mz663",
+  "he": "קציצות בקר מזרחי, זוגלובק",
+  "heFull": "קציצות בקר מזרחי, זוגלובק",
+  "en": "Beef, patties, Zoglobek",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 733,
+  "sml": 23132038,
+  "g": "beef",
+  "fk": "mz733",
+  "he": "קציצות בשר הודו וכבש, בגריל",
+  "heFull": "קציצות בשר הודו וכבש, בגריל",
+  "en": "Beef, turkey and lamb, patties",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 8620,
+  "sml": 23200239,
+  "g": "beef",
+  "fk": "mz8620",
+  "he": "בשר עגל, חזה טרי, אדום-אדום",
+  "heFull": "בשר עגל, חזה טרי, אדום-אדום",
+  "en": "Veal, fresh breast, Adom Adom",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 730,
+  "sml": 23132008,
+  "g": "beef",
+  "fk": "mz730",
+  "he": "קבב, מבשר כבש, ללא תוספת שמן",
+  "heFull": "קבב, מבשר כבש, ללא תוספת שמן",
+  "en": "Lamb, kabob, fat not added",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 80
+  }
+ },
+ {
+  "code": 756,
+  "sml": 23200158,
+  "g": "beef",
+  "fk": "mz756",
+  "he": "קבב, מבשר עגל, ללא תוספת שמן",
+  "heFull": "קבב, מבשר עגל, ללא תוספת שמן",
+  "en": "Veal, kabob, fat not added",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 80
+  }
+ },
+ {
+  "code": 729,
+  "sml": 23132000,
+  "g": "beef",
+  "fk": "mz729",
+  "he": "בשר כבש, טחון או קציצה, מבושל",
+  "heFull": "בשר כבש, טחון או קציצה, מבושל",
+  "en": "Lamb, ground or patty, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 734,
+  "sml": 23132058,
+  "g": "beef",
+  "fk": "mz734",
+  "he": "קציצות בשר כבש, אפויות בטחינה",
+  "heFull": "קציצות בשר כבש, אפויות בטחינה",
+  "en": "Lamb patties, baked in tahini",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 774,
+  "sml": 23204038,
+  "g": "beef",
+  "fk": "mz774",
+  "he": "סטייק בשר עגל, מטוגן בשמן זית",
+  "heFull": "סטייק בשר עגל, מטוגן בשמן זית",
+  "en": "Veal steak, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 782,
+  "sml": 23220010,
+  "g": "beef",
+  "fk": "mz782",
+  "he": "בשר עגל, טחון או קציצה, מבושל",
+  "heFull": "בשר עגל, טחון או קציצה, מבושל",
+  "en": "Veal, ground or patty, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 9081,
+  "sml": 21101168,
+  "g": "beef",
+  "fk": "mz9081",
+  "he": "סטייק בשר בקר מטוגן בשמן קנולה",
+  "heFull": "סטייק בשר בקר מטוגן בשמן קנולה",
+  "en": "Beef, steak, fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 9087,
+  "sml": 21501328,
+  "g": "beef",
+  "fk": "mz9087",
+  "he": "בשר בקר, טחון, מטוגן בשמן קנולה",
+  "heFull": "בשר בקר, טחון, מטוגן בשמן קנולה",
+  "en": "Beef, ground, fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 9423,
+  "sml": 23132028,
+  "g": "beef",
+  "fk": "mz9423",
+  "he": "קציצות בשר כבש מבושלות ללא רוטב",
+  "heFull": "קציצות בשר כבש מבושלות ללא רוטב",
+  "en": "Lamb, patties, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 9428,
+  "sml": 23200138,
+  "g": "beef",
+  "fk": "mz9428",
+  "he": "קציצות בשר עגל מבושלות ללא רוטב",
+  "heFull": "קציצות בשר עגל מבושלות ללא רוטב",
+  "en": "Veal, patties, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 719,
+  "sml": 23120110,
+  "g": "beef",
+  "fk": "mz719",
+  "he": "בשר כבש, צלי, מבושל, נאכל עם שומן",
+  "heFull": "בשר כבש, צלי, מבושל, נאכל עם שומן",
+  "en": "Lamb, roast, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 9160,
+  "sml": 21501408,
+  "g": "beef",
+  "fk": "mz9160",
+  "he": "קציצות בשר בקר, מבושלות, ללא רוטב",
+  "heFull": "קציצות בשר בקר, מבושלות, ללא רוטב",
+  "en": "Beef, patties, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 614,
+  "sml": 21102120,
+  "g": "beef",
+  "fk": "mz614",
+  "he": "סטייק בשר בקר, מטוגן, נאכל עם שומן",
+  "heFull": "סטייק בשר בקר, מטוגן, נאכל עם שומן",
+  "en": "Beef steak, fried, lean and fat eaten",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 616,
+  "sml": 21105120,
+  "g": "beef",
+  "fk": "mz616",
+  "he": "סטייק בשר בקר, מאודה, נאכל עם שומן",
+  "heFull": "סטייק בשר בקר, מאודה, נאכל עם שומן",
+  "en": "Beef steak, braised, lean and fat eaten",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 670,
+  "sml": 21501319,
+  "g": "beef",
+  "fk": "mz670",
+  "he": "קציצות בקר אמיתיות לחימום, עוף טוב",
+  "heFull": "קציצות בקר אמיתיות לחימום, עוף טוב",
+  "en": "Beef, patties, ready to heat",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 765,
+  "sml": 23200199,
+  "g": "beef",
+  "fk": "mz765",
+  "he": "בשר עגל, טחון, קפוא 100%, טיבון ויל",
+  "heFull": "בשר עגל, טחון, קפוא 100%, טיבון ויל",
+  "en": "Veal, ground, 100%",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🥩",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 9425,
+  "sml": 28140808,
+  "g": "beef",
+  "fk": "mz9425",
+  "he": "קציצות בשר בקר ועוף מבושלות ללא רוטב",
+  "heFull": "קציצות בשר בקר ועוף מבושלות ללא רוטב",
+  "en": "Beef and chicken, patties, cooked without sauce",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 9429,
+  "sml": 23200258,
+  "g": "beef",
+  "fk": "mz9429",
+  "he": "קציצות בשר הודו ועגל מבושלות ללא רוטב",
+  "heFull": "קציצות בשר הודו ועגל מבושלות ללא רוטב",
+  "en": "Turkey and veal, patties cooked without sauce",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 9433,
+  "sml": 21501428,
+  "g": "beef",
+  "fk": "mz9433",
+  "he": "קציצות בשר בקר והודו מבושלות ללא רוטב",
+  "heFull": "קציצות בשר בקר והודו מבושלות ללא רוטב",
+  "en": "Beef and turkey, patties, cooked without sauce",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 767,
+  "sml": 23200209,
+  "g": "beef",
+  "fk": "mz767",
+  "he": "בשר עגל, גולש",
+  "heFull": "בשר עגל, גולש",
+  "en": "Veal, goulash",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 779,
+  "sml": 23205108,
+  "g": "beef",
+  "fk": "mz779",
+  "he": "סטייק בשר עגל, אפוי ברסק עגבניות ושמן זית",
+  "heFull": "סטייק בשר עגל, אפוי ברסק עגבניות ושמן זית",
+  "en": "Veal steak, baked in tomato paste, with olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 763,
+  "sml": 23200189,
+  "g": "beef",
+  "fk": "mz763",
+  "he": "בשר עגל, לתנור צלי/רוסטביף /צלי כתף, מעובד",
+  "heFull": "בשר עגל, לתנור צלי/רוסטביף /צלי כתף, מעובד",
+  "en": "Veal, roast, processed",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 9651,
+  "sml": 21501339,
+  "g": "beef",
+  "fk": "mz9651",
+  "he": "בשר בקר, המבורגר/אמיתי/סטייקבורגר, טירת צבי",
+  "heFull": "בשר בקר, המבורגר/אמיתי/סטייקבורגר, טירת צבי",
+  "en": "Beef, hamburger/steakburger, Tirat Zvi",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 80
+  }
+ },
+ {
+  "code": 762,
+  "sml": 23200188,
+  "g": "beef",
+  "fk": "mz762",
+  "he": "קציצות בשר עגל, אפויות ללא תוספת שומן בבישול",
+  "heFull": "קציצות בשר עגל, אפויות ללא תוספת שומן בבישול",
+  "en": "Veal, patties, baked in soy oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 724,
+  "sml": 23120148,
+  "g": "beef",
+  "fk": "mz724",
+  "he": "בשר כבש צלוי בשמן זית",
+  "heFull": "בשר כבש צלוי בשמן זית",
+  "en": "Lamb, roasted in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 9287,
+  "sml": 21414028,
+  "g": "beef",
+  "fk": "mz9287",
+  "he": "בשר בקר, מלית לסמבוסק",
+  "heFull": "בשר בקר, מלית לסמבוסק",
+  "en": "Beef, filling for pastry triangles",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 720,
+  "sml": 23120118,
+  "g": "beef",
+  "fk": "mz720",
+  "he": "בשר כבש מטוגן בשמן זית",
+  "heFull": "בשר כבש מטוגן בשמן זית",
+  "en": "Lamb, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥩",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 120
+  }
+ },
+ {
+  "code": 1047,
+  "sml": 25110120,
+  "g": "offal",
+  "fk": "mz1047",
+  "he": "כבד בקר, מאודה",
+  "heFull": "כבד בקר, מאודה",
+  "en": "Beef, liver, braised",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍖",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 1053,
+  "sml": 25110420,
+  "g": "offal",
+  "fk": "mz1053",
+  "he": "כבד עוף, מאודה",
+  "heFull": "כבד עוף, מאודה",
+  "en": "Chicken, liver, braised",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍖",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 1048,
+  "sml": 25110128,
+  "g": "offal",
+  "fk": "mz1048",
+  "he": "כבד עגל מטוגן בשמן זית",
+  "heFull": "כבד עגל מטוגן בשמן זית",
+  "en": "Veal, liver, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍖",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 9109,
+  "sml": 25110418,
+  "g": "offal",
+  "fk": "mz9109",
+  "he": "כבד עוף מטוגן בשמן קנולה",
+  "heFull": "כבד עוף מטוגן בשמן קנולה",
+  "en": "Chicken, liver, fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍖",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 9576,
+  "sml": 25110800,
+  "g": "offal",
+  "fk": "mz9576",
+  "he": "בשר כבש, כבד, מבושל/צלוי",
+  "heFull": "בשר כבש, כבד, מבושל/צלוי",
+  "en": "Sheep, liver, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍖",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 1299,
+  "sml": 26137109,
+  "g": "fish",
+  "fk": "mz1299",
+  "he": "דג סלמון, קפוא",
+  "heFull": "דג סלמון, קפוא",
+  "en": "Fish, salmon, frozen",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 9867,
+  "sml": 26139110,
+  "g": "fish",
+  "fk": "mz9867",
+  "he": "דג סרדין מבושל",
+  "heFull": "דג סרדין מבושל",
+  "en": "Fish, sardines, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1311,
+  "sml": 26137190,
+  "g": "fish",
+  "fk": "mz1311",
+  "he": "דג סלמון, מעושן",
+  "heFull": "דג סלמון, מעושן",
+  "en": "Fish, salmon, smoked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1350,
+  "sml": 26153190,
+  "g": "fish",
+  "fk": "mz1350",
+  "he": "דג טונה, טרי, מעושן",
+  "heFull": "דג טונה, טרי, מעושן",
+  "en": "Fish, tuna, fresh",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1360,
+  "sml": 26155190,
+  "g": "fish",
+  "fk": "mz1360",
+  "he": "דג טונה, משומר במים",
+  "heFull": "דג טונה, משומר במים",
+  "en": "Fish, tuna, canned in water",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קופסה",
+   "hePl": "קופסאות",
+   "en": "can",
+   "enPl": "cans",
+   "g": 110
+  }
+ },
+ {
+  "code": 9728,
+  "sml": 26153399,
+  "g": "fish",
+  "fk": "mz9728",
+  "he": "ממרח טונה, סטארקיסט",
+  "heFull": "ממרח טונה, סטארקיסט",
+  "en": "Fish, tuna, spread",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🐟",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 1320,
+  "sml": 26139169,
+  "g": "fish",
+  "fk": "mz1320",
+  "he": "דג סרדין מרוקאי, יונה",
+  "heFull": "דג סרדין מרוקאי, יונה",
+  "en": "Fish, sardines, Moroccan-style",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 9850,
+  "sml": 26102218,
+  "g": "fish",
+  "fk": "mz9850",
+  "he": "דג לברק, מבושל עם מלח",
+  "heFull": "דג לברק, מבושל עם מלח",
+  "en": "Fish, European seabass, cooked with salt",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1314,
+  "sml": 26137289,
+  "g": "fish",
+  "fk": "mz1314",
+  "he": "ממרח דג סלמון, מן, יונה",
+  "heFull": "ממרח דג סלמון, מן, יונה",
+  "en": "Fish, salmon spread, Man/Yona",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 1349,
+  "sml": 26153179,
+  "g": "fish",
+  "fk": "mz1349",
+  "he": "סלט טונה פיקנטי, ויליגר",
+  "heFull": "סלט טונה פיקנטי, ויליגר",
+  "en": "Fish, tuna, canned",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 1202,
+  "sml": 26115198,
+  "g": "fish",
+  "fk": "mz1202",
+  "he": "דג סלמון מטוגן בשמן קנולה",
+  "heFull": "דג סלמון מטוגן בשמן קנולה",
+  "en": "Fish, salmon, fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1310,
+  "sml": 26137180,
+  "g": "fish",
+  "fk": "mz1310",
+  "he": "דג סלמון, משומר, עם עצמות",
+  "heFull": "דג סלמון, משומר, עם עצמות",
+  "en": "Fish, salmon, canned",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קופסה",
+   "hePl": "קופסאות",
+   "en": "can",
+   "enPl": "cans",
+   "g": 110
+  }
+ },
+ {
+  "code": 1355,
+  "sml": 26153299,
+  "g": "fish",
+  "fk": "mz1355",
+  "he": "דג טונה, מעושן בשמן, יונה",
+  "heFull": "דג טונה, מעושן בשמן, יונה",
+  "en": "Fish, tuna, smoked in oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קופסה",
+   "hePl": "קופסאות",
+   "en": "can",
+   "enPl": "cans",
+   "g": 110
+  }
+ },
+ {
+  "code": 1357,
+  "sml": 26153389,
+  "g": "fish",
+  "fk": "mz1357",
+  "he": "סלט טונה עם עגבניות, יונה",
+  "heFull": "סלט טונה עם עגבניות, יונה",
+  "en": "Fish, tuna salad with tomatoes, canned",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 1313,
+  "sml": 26137268,
+  "g": "fish",
+  "fk": "mz1313",
+  "he": "דג סלמון מבושל עם שמן סויה",
+  "heFull": "דג סלמון מבושל עם שמן סויה",
+  "en": "Fish, salmon, cooked with soy oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1316,
+  "sml": 26139120,
+  "g": "fish",
+  "fk": "mz1316",
+  "he": "דג סרדין, בגריל, ללא עצמות",
+  "heFull": "דג סרדין, בגריל, ללא עצמות",
+  "en": "Fish, sardines, grilled",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1339,
+  "sml": 26153009,
+  "g": "fish",
+  "fk": "mz1339",
+  "he": "דג טונה, סטייק קפוא, תנובה",
+  "heFull": "דג טונה, סטייק קפוא, תנובה",
+  "en": "Fish, tuna, frozen steak",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 8433,
+  "sml": 26137169,
+  "g": "fish",
+  "fk": "mz8433",
+  "he": "סלט דג סלמון, נורבגי, מיקי",
+  "heFull": "סלט דג סלמון, נורבגי, מיקי",
+  "en": "Fish, salmon, salad",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 9635,
+  "sml": 26115108,
+  "g": "fish",
+  "fk": "mz9635",
+  "he": "דג סלמון מטוגן ללא תוספת שמן",
+  "heFull": "דג סלמון מטוגן ללא תוספת שמן",
+  "en": "Fish, salmon, fried without oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 9838,
+  "sml": 26127339,
+  "g": "fish",
+  "fk": "mz9838",
+  "he": "שניצל דג נסיכת הנילוס, דלידג",
+  "heFull": "שניצל דג נסיכת הנילוס, דלידג",
+  "en": "Fish, Nile perch, shnitzel  with vegetable protein",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🐟",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 9691,
+  "sml": 26100208,
+  "g": "fish",
+  "fk": "mz9691",
+  "he": "דג דניס-צ'יפורה, מבושל עם מלח",
+  "heFull": "דג דניס-צ'יפורה, מבושל עם מלח",
+  "en": "Fish, sea bream, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1150,
+  "sml": 26102109,
+  "g": "fish",
+  "fk": "mz1150",
+  "he": "דג אמנון-מושט, פילה קפוא, תנובה",
+  "heFull": "דג אמנון-מושט, פילה קפוא, תנובה",
+  "en": "Fish, tilapia, frozen fillet",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1352,
+  "sml": 26153229,
+  "g": "fish",
+  "fk": "mz1352",
+  "he": "קציצות דג טונה, המבורגר, שף הים",
+  "heFull": "קציצות דג טונה, המבורגר, שף הים",
+  "en": "Fish, tuna, patties",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 1321,
+  "sml": 26139179,
+  "g": "fish",
+  "fk": "mz1321",
+  "he": "דג סרדין ברוטב עגבניות, וילי פוד",
+  "heFull": "דג סרדין ברוטב עגבניות, וילי פוד",
+  "en": "Fish, sardines, in tomato sauce",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קופסה",
+   "hePl": "קופסאות",
+   "en": "can",
+   "enPl": "cans",
+   "g": 110
+  }
+ },
+ {
+  "code": 1323,
+  "sml": 26139189,
+  "g": "fish",
+  "fk": "mz1323",
+  "he": "דג סרדין, משומר בשמן, כנרת, יונה",
+  "heFull": "דג סרדין, משומר בשמן, כנרת, יונה",
+  "en": "Fish, sardines,  Kinneret",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קופסה",
+   "hePl": "קופסאות",
+   "en": "can",
+   "enPl": "cans",
+   "g": 110
+  }
+ },
+ {
+  "code": 9123,
+  "sml": 26117188,
+  "g": "fish",
+  "fk": "mz9123",
+  "he": "דג בקלה מטוגן בשמן קנולה, מקומח",
+  "heFull": "דג בקלה מטוגן בשמן קנולה, מקומח",
+  "en": "Fish, hake, fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1140,
+  "sml": 26100238,
+  "g": "fish",
+  "fk": "mz1140",
+  "he": "קציצות דג בקלה מטוגנות בשמן קנולה",
+  "heFull": "קציצות דג בקלה מטוגנות בשמן קנולה",
+  "en": "Fish, hake,  patties",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 1304,
+  "sml": 26137139,
+  "g": "fish",
+  "fk": "mz1304",
+  "he": "שניצל דג סלמון, אילתית, מצופה, מן",
+  "heFull": "שניצל דג סלמון, אילתית, מצופה, מן",
+  "en": "Fish, salmon, shnitzel",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🐟",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 110
+  }
+ },
+ {
+  "code": 1309,
+  "sml": 26137168,
+  "g": "fish",
+  "fk": "mz1309",
+  "he": "מרק דגים",
+  "heFull": "מרק דגים",
+  "en": "Soup, fish",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 8508,
+  "sml": 26153279,
+  "g": "fish",
+  "fk": "mz8508",
+  "he": "דג טונה בשמן צמחי, 10% שומן, יונה",
+  "heFull": "דג טונה בשמן צמחי, 10% שומן, יונה",
+  "en": "Fish, tuna, in vegetable oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קופסה",
+   "hePl": "קופסאות",
+   "en": "can",
+   "enPl": "cans",
+   "g": 110
+  }
+ },
+ {
+  "code": 9112,
+  "sml": 26100118,
+  "g": "fish",
+  "fk": "mz9112",
+  "he": "דג דניס, מטוגן בשמן קנולה, בבלילה",
+  "heFull": "דג דניס, מטוגן בשמן קנולה, בבלילה",
+  "en": "Fish, sea bream, coated",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 9124,
+  "sml": 26117198,
+  "g": "fish",
+  "fk": "mz9124",
+  "he": "דג בקלה, מטוגן בשמן קנולה, בבלילה",
+  "heFull": "דג בקלה, מטוגן בשמן קנולה, בבלילה",
+  "en": "Fish, hake, coated",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 9135,
+  "sml": 26153068,
+  "g": "fish",
+  "fk": "mz9135",
+  "he": "קציצות דג טונה מטוגנות בשמן קנולה",
+  "heFull": "קציצות דג טונה מטוגנות בשמן קנולה",
+  "en": "Fish, tuna loaf, fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🐟",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 1182,
+  "sml": 26109160,
+  "g": "fish",
+  "fk": "mz1182",
+  "he": "דג קוד (בקלה) מבושל במים או באדים",
+  "heFull": "דג קוד (בקלה) מבושל במים או באדים",
+  "en": "Fish, cod (hake), steamed or poached",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1207,
+  "sml": 26117058,
+  "g": "fish",
+  "fk": "mz1207",
+  "he": "דג בקלה מבושל עם בצל גזר ושמן סויה",
+  "heFull": "דג בקלה מבושל עם בצל גזר ושמן סויה",
+  "en": "Fish, hake, cooked with onion",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1219,
+  "sml": 26117158,
+  "g": "fish",
+  "fk": "mz1219",
+  "he": "דג בקלה אפוי עם מיץ לימון ושמן זית",
+  "heFull": "דג בקלה אפוי עם מיץ לימון ושמן זית",
+  "en": "Fish, hake, baked with lemon juice and olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1210,
+  "sml": 26117088,
+  "g": "fish",
+  "fk": "mz1210",
+  "he": "דג בקלה מטוגן בשמן קנולה,ללא ציפוי",
+  "heFull": "דג בקלה מטוגן בשמן קנולה,ללא ציפוי",
+  "en": "Fish, hake, not coated",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1213,
+  "sml": 26117109,
+  "g": "fish",
+  "fk": "mz1213",
+  "he": "דג מרלוזה (בקלה) , פילה קפוא, תנובה",
+  "heFull": "דג מרלוזה (בקלה) , פילה קפוא, תנובה",
+  "en": "Fish, hake, frozen fillet",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "nuts"
+  ],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1303,
+  "sml": 26137138,
+  "g": "fish",
+  "fk": "mz1303",
+  "he": "דג סלמון אפוי עם מיץ לימון ושמן זית",
+  "heFull": "דג סלמון אפוי עם מיץ לימון ושמן זית",
+  "en": "Fish, salmon, baked with lemon juice and olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1209,
+  "sml": 26117078,
+  "g": "fish",
+  "fk": "mz1209",
+  "he": "דג בקלה מטוגן בשמן זית עם יין ולימון",
+  "heFull": "דג בקלה מטוגן בשמן זית עם יין ולימון",
+  "en": "Fish, hake, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "פילה",
+   "hePl": "פילה",
+   "en": "fillet",
+   "enPl": "fillets",
+   "g": 150
+  }
+ },
+ {
+  "code": 1570,
+  "sml": 31105038,
+  "g": "eggs",
+  "fk": "mz1570",
+  "he": "ביצה או חביתה מטוגנת בשמן זית",
+  "heFull": "ביצה או חביתה מטוגנת בשמן זית",
+  "en": "Egg or omelet, fried in olive oil",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "חביתה",
+   "hePl": "חביתות",
+   "en": "omelette",
+   "enPl": "omelettes",
+   "g": 60
+  }
+ },
+ {
+  "code": 9176,
+  "sml": 31105068,
+  "g": "eggs",
+  "fk": "mz9176",
+  "he": "ביצה או חביתה עם חלב בשמן קנולה",
+  "heFull": "ביצה או חביתה עם חלב בשמן קנולה",
+  "en": "Egg or omelet with milk in canola oil",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "חביתה",
+   "hePl": "חביתות",
+   "en": "omelette",
+   "enPl": "omelettes",
+   "g": 60
+  }
+ },
+ {
+  "code": 8425,
+  "sml": 32103009,
+  "g": "eggs",
+  "fk": "mz8425",
+  "he": "סלט ביצים, מיקי",
+  "heFull": "סלט ביצים, מיקי",
+  "en": "Egg salad, Miki",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 9180,
+  "sml": 31105108,
+  "g": "eggs",
+  "fk": "mz9180",
+  "he": "ביצה או חביתה עם פטריות וחלב 3% בשמן קנולה",
+  "heFull": "ביצה או חביתה עם פטריות וחלב 3% בשמן קנולה",
+  "en": "Egg or omelet with mushrooms, milk and canola oil",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "חביתה",
+   "hePl": "חביתות",
+   "en": "omelette",
+   "enPl": "omelettes",
+   "g": 60
+  }
+ },
+ {
+  "code": 1561,
+  "sml": 31101010,
+  "g": "eggs",
+  "fk": "mz1561",
+  "he": "ביצה שלמה בלי קליפה",
+  "heFull": "ביצה שלמה בלי קליפה",
+  "en": "Egg, whole, raw",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "ביצה",
+   "hePl": "ביצים",
+   "en": "egg",
+   "enPl": "eggs",
+   "g": 50
+  }
+ },
+ {
+  "code": 9178,
+  "sml": 31105088,
+  "g": "eggs",
+  "fk": "mz9178",
+  "he": "ביצה או חביתה עם נקניק סלמי מטוגן בשמן קנולה",
+  "heFull": "ביצה או חביתה עם נקניק סלמי מטוגן בשמן קנולה",
+  "en": "Egg or omelet with salami, in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥚",
+  "unit": {
+   "he": "חביתה",
+   "hePl": "חביתות",
+   "en": "omelette",
+   "enPl": "omelettes",
+   "g": 60
+  }
+ },
+ {
+  "code": 1589,
+  "sml": 32105088,
+  "g": "eggs",
+  "fk": "mz1589",
+  "he": "ביצה, חביתה עם פטריות גבינה צהובה חלב 1% וחמאה",
+  "heFull": "ביצה, חביתה עם פטריות גבינה צהובה חלב 1% וחמאה",
+  "en": "Egg or omelet with mushrooms, yellow cheese, milk 1% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "חביתה",
+   "hePl": "חביתות",
+   "en": "omelette",
+   "enPl": "omelettes",
+   "g": 60
+  }
+ },
+ {
+  "code": 1566,
+  "sml": 31103010,
+  "g": "eggs",
+  "fk": "mz1566",
+  "he": "ביצה רכה שלמה, ללא קליפה",
+  "heFull": "ביצה רכה שלמה, ללא קליפה",
+  "en": "Egg, whole, boiled or poached",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "ביצה",
+   "hePl": "ביצים",
+   "en": "egg",
+   "enPl": "eggs",
+   "g": 50
+  }
+ },
+ {
+  "code": 1586,
+  "sml": 32105058,
+  "g": "eggs",
+  "fk": "mz1586",
+  "he": "ביצה או חביתה עם פטריות גבינה צהובה חלב 3% וחמאה",
+  "heFull": "ביצה או חביתה עם פטריות גבינה צהובה חלב 3% וחמאה",
+  "en": "Egg or omelet with mushrooms, yellow cheese, milk 3% fat and butter",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "חביתה",
+   "hePl": "חביתות",
+   "en": "omelette",
+   "enPl": "omelettes",
+   "g": 60
+  }
+ },
+ {
+  "code": 1583,
+  "sml": 32105018,
+  "g": "eggs",
+  "fk": "mz1583",
+  "he": "ביצה או חביתה עם פטריות גבינה צהובה חלב 3% ושמן סויה",
+  "heFull": "ביצה או חביתה עם פטריות גבינה צהובה חלב 3% ושמן סויה",
+  "en": "Egg or omelet with mushrooms, yellow cheese, milk and soy oil",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "חביתה",
+   "hePl": "חביתות",
+   "en": "omelette",
+   "enPl": "omelettes",
+   "g": 60
+  }
+ },
+ {
+  "code": 9177,
+  "sml": 31105078,
+  "g": "eggs",
+  "fk": "mz9177",
+  "he": "ביצה או חביתה עם פטריות גבינה צהובה",
+  "heFull": "ביצה או חביתה עם פטריות גבינה צהובה, חלב 3% ושמן קנולה",
+  "en": "Egg or omelet with mushrooms, yellow cheese, milk and canola oil",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "חביתה",
+   "hePl": "חביתות",
+   "en": "omelette",
+   "enPl": "omelettes",
+   "g": 60
+  }
+ },
+ {
+  "code": 8840,
+  "sml": 31104000,
+  "g": "eggs",
+  "fk": "mz8840",
+  "he": "ביצה שלוקה שלמה, ללא קליפה, עם מלח",
+  "heFull": "ביצה שלוקה שלמה, ללא קליפה, עם מלח",
+  "en": "Egg, whole, cooked",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥚",
+  "unit": {
+   "he": "ביצה",
+   "hePl": "ביצים",
+   "en": "egg",
+   "enPl": "eggs",
+   "g": 50
+  }
+ },
+ {
+  "code": 96,
+  "sml": 11412228,
+  "g": "milk",
+  "fk": "mz96",
+  "he": "לבן מבושל",
+  "heFull": "לבן מבושל",
+  "en": "Leben, cooked",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 83,
+  "sml": 11411699,
+  "g": "milk",
+  "fk": "mz83",
+  "he": "יוגורט 7%,תנובה",
+  "heFull": "יוגורט 7%,תנובה",
+  "en": "Yoghurt, cow milk, 7% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 98,
+  "sml": 11412238,
+  "g": "milk",
+  "fk": "mz98",
+  "he": "לבן מבושל עם בצל",
+  "heFull": "לבן מבושל עם בצל",
+  "en": "Leben, cooked with onion",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 62,
+  "sml": 11411409,
+  "g": "milk",
+  "fk": "mz62",
+  "he": "יוגורט 3% שומן תנובה",
+  "heFull": "יוגורט 3% שומן תנובה",
+  "en": "Yoghurt, cow milk, 3% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 82,
+  "sml": 11411689,
+  "g": "milk",
+  "fk": "mz82",
+  "he": "יוגורט 1.7% שומן, מולר",
+  "heFull": "יוגורט 1.7% שומן, מולר",
+  "en": "Yoghurt, cow milk, 1.7% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 40,
+  "sml": 11411109,
+  "g": "milk",
+  "fk": "mz40",
+  "he": "יוגורט 4.5% שומן, תנובה",
+  "heFull": "יוגורט 4.5% שומן, תנובה",
+  "en": "Yoghurt, cow milk, 4.5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 84,
+  "sml": 11412109,
+  "g": "milk",
+  "fk": "mz84",
+  "he": "לבן 4.5% שומן, אשל,תנובה",
+  "heFull": "לבן 4.5% שומן, אשל,תנובה",
+  "en": "Leben, 4.5% fat, unflavored",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 41,
+  "sml": 11411119,
+  "g": "milk",
+  "fk": "mz41",
+  "he": "יוגורט ביו 3% שומן, תנובה",
+  "heFull": "יוגורט ביו 3% שומן, תנובה",
+  "en": "Yoghurt, cow milk, bio",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 88,
+  "sml": 11412149,
+  "g": "milk",
+  "fk": "mz88",
+  "he": "יוגורט 3% שומן, איירן , גד",
+  "heFull": "יוגורט 3% שומן, איירן , גד",
+  "en": "Yoghurt, cow milk, 3% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 8958,
+  "sml": 11412399,
+  "g": "milk",
+  "fk": "mz8958",
+  "he": "יוגורט טבעי, 2% שומן, מולר",
+  "heFull": "יוגורט טבעי, 2% שומן, מולר",
+  "en": "Yoghurt, cow milk, 2% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 94,
+  "sml": 11412209,
+  "g": "milk",
+  "fk": "mz94",
+  "he": "לבן 3% שומן, גיל,טרה, תנובה",
+  "heFull": "לבן 3% שומן, גיל,טרה, תנובה",
+  "en": "Leben, 3% fat, Gil",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 100,
+  "sml": 11412269,
+  "g": "milk",
+  "fk": "mz100",
+  "he": "יוגורט אקטיביה 1.5%, שטראוס",
+  "heFull": "יוגורט אקטיביה 1.5%, שטראוס",
+  "en": "Yoghurt, cow milk, 1.5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 85,
+  "sml": 11412119,
+  "g": "milk",
+  "fk": "mz85",
+  "he": "יוגורט 4% שומן, דנובה, תנובה",
+  "heFull": "יוגורט 4% שומן, דנובה, תנובה",
+  "en": "Yoghurt, cow milk, 4.5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 86,
+  "sml": 11412129,
+  "g": "milk",
+  "fk": "mz86",
+  "he": "יוגורט 3% שומן, אקטיביה, טבעי",
+  "heFull": "יוגורט 3% שומן, אקטיביה, טבעי",
+  "en": "Yoghurt, cow milk, 3% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 110,
+  "sml": 11433019,
+  "g": "milk",
+  "fk": "mz110",
+  "he": "יוגורט ביופרו 0% שומן, שטראוס",
+  "heFull": "יוגורט ביופרו 0% שומן, שטראוס",
+  "en": "Yoghurt, cow milk, 0% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 45,
+  "sml": 11411219,
+  "g": "milk",
+  "fk": "mz45",
+  "he": "יוגורט של פעם 3% שומן, השומרון",
+  "heFull": "יוגורט של פעם 3% שומן, השומרון",
+  "en": "Yoghurt, cow milk, 4% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 43,
+  "sml": 11411149,
+  "g": "milk",
+  "fk": "mz43",
+  "he": "יוגורט, 1.5% שומן, רויון, תנובה",
+  "heFull": "יוגורט, 1.5% שומן, רויון, תנובה",
+  "en": "Buttermilk, cow, 1.5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 91,
+  "sml": 11412179,
+  "g": "milk",
+  "fk": "mz91",
+  "he": "יוגורט 3% שומן, בטעמי פרי,שטראוס",
+  "heFull": "יוגורט 3% שומן, בטעמי פרי,שטראוס",
+  "en": "Yoghurt, cow milk, 3% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 48,
+  "sml": 11411249,
+  "g": "milk",
+  "fk": "mz48",
+  "he": "יוגורט ביו 3% שומן,דנונה, שטראוס",
+  "heFull": "יוגורט ביו 3% שומן,דנונה, שטראוס",
+  "en": "Yoghurt, cow milk, 3% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 69,
+  "sml": 11411479,
+  "g": "milk",
+  "fk": "mz69",
+  "he": "משקה יוגורט ביו 0%, תות, אננס,טרה",
+  "heFull": "משקה יוגורט ביו 0%, תות, אננס,טרה",
+  "en": "Yoghurt drink, Bio, cow milk",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 105,
+  "sml": 11413409,
+  "g": "milk",
+  "fk": "mz105",
+  "he": "לבן בטעם אפרסק/תות 3% שומן, יטבתה",
+  "heFull": "לבן בטעם אפרסק/תות 3% שומן, יטבתה",
+  "en": "Leben, 3% fat, sweetened",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 8614,
+  "sml": 11411609,
+  "g": "milk",
+  "fk": "mz8614",
+  "he": "יוגורט, 5% שומן,תאומים תות, תנובה",
+  "heFull": "יוגורט, 5% שומן,תאומים תות, תנובה",
+  "en": "Yoghurt, cow milk, 5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 50,
+  "sml": 11411279,
+  "g": "milk",
+  "fk": "mz50",
+  "he": "יוגורט ביו 3%, תות/אפרסק/שזיף/מנגו",
+  "heFull": "יוגורט ביו 3%, תות/אפרסק/שזיף/מנגו",
+  "en": "Yoghurt, cow milk, 3% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 56,
+  "sml": 11411339,
+  "g": "milk",
+  "fk": "mz56",
+  "he": "יוגורט 0% שומן, יופלה, טבעי, תנובה",
+  "heFull": "יוגורט 0% שומן, יופלה, טבעי, תנובה",
+  "en": "Yoghurt, cow milk, 0% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 115,
+  "sml": 11433079,
+  "g": "milk",
+  "fk": "mz115",
+  "he": "יוגורט יופלה לבן, 1.5% שומן, תנובה",
+  "heFull": "יוגורט יופלה לבן, 1.5% שומן, תנובה",
+  "en": "Yoghurt, cow milk, 1.5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 154,
+  "sml": 11512128,
+  "g": "milk",
+  "fk": "mz154",
+  "he": "מילקשייק פירות על בסיס חלב 3% שומן",
+  "heFull": "מילקשייק פירות על בסיס חלב 3% שומן",
+  "en": "Milkshake, fruit, with 3% fat milk",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 9074,
+  "sml": 11411179,
+  "g": "milk",
+  "fk": "mz9074",
+  "he": "יוגורט טבעי, 1.5% שומן, מולר/שטראוס",
+  "heFull": "יוגורט טבעי, 1.5% שומן, מולר/שטראוס",
+  "en": "Yoghurt, cow milk, 1.5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 15,
+  "sml": 11111009,
+  "g": "milk",
+  "fk": "mz15",
+  "he": "חלב 3% שומן, תנובה, טרה, הרדוף, יטבתה",
+  "heFull": "חלב 3% שומן, תנובה, טרה, הרדוף, יטבתה",
+  "en": "Milk, cow, 3% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 61,
+  "sml": 11411399,
+  "g": "milk",
+  "fk": "mz61",
+  "he": "משקה יוגורט 0% שומן אקטימל דיאט,שטראוס",
+  "heFull": "משקה יוגורט 0% שומן אקטימל דיאט,שטראוס",
+  "en": "Yoghurt drink, cow milk, 0% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 8954,
+  "sml": 11411709,
+  "g": "milk",
+  "fk": "mz8954",
+  "he": "יוגורט, מולר מיקס, טעמים שונים, MUELLER",
+  "heFull": "יוגורט, מולר מיקס, טעמים שונים, MUELLER",
+  "en": "Yoghurt, cow milk, various flavors",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "גביע",
+   "hePl": "גביעים",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 284,
+  "sml": 12310219,
+  "g": "cream",
+  "fk": "mz284",
+  "he": "שמנת חמוצה 9% שומן, תנובה",
+  "heFull": "שמנת חמוצה 9% שומן, תנובה",
+  "en": "Cream, 9% fat, Tnuva",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 268,
+  "sml": 12120119,
+  "g": "cream",
+  "fk": "mz268",
+  "he": "שמנת לבישול 15% שומן, תנובה",
+  "heFull": "שמנת לבישול 15% שומן, תנובה",
+  "en": "Cream, 15% fat, for cooking",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 8615,
+  "sml": 12120129,
+  "g": "cream",
+  "fk": "mz8615",
+  "he": "שמנת לבישול 10% שומן, השף הלבן",
+  "heFull": "שמנת לבישול 10% שומן, השף הלבן",
+  "en": "Cream, 10% fat, for cooking",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 9843,
+  "sml": 12310329,
+  "g": "cream",
+  "fk": "mz9843",
+  "he": "שמנת חמוצה מועשרת בסידן 15% שומן, יטבתה",
+  "heFull": "שמנת חמוצה מועשרת בסידן 15% שומן, יטבתה",
+  "en": "Cream, sour, 15% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 286,
+  "sml": 12310409,
+  "g": "cream",
+  "fk": "mz286",
+  "he": "שמנת חמוצה 27% שומן, שמנת של פעם, תנובה",
+  "heFull": "שמנת חמוצה 27% שומן, שמנת של פעם, תנובה",
+  "en": "Cream, sour, 27% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 290,
+  "sml": 13110108,
+  "g": "icecream",
+  "fk": "mz290",
+  "he": "גלידת שמנת ביתית",
+  "heFull": "גלידת שמנת ביתית",
+  "en": "Ice cream, homemade",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🍨",
+  "unit": {
+   "he": "כדור",
+   "hePl": "כדורים",
+   "en": "scoop",
+   "enPl": "scoops",
+   "g": 70
+  }
+ },
+ {
+  "code": 311,
+  "sml": 13110519,
+  "g": "icecream",
+  "fk": "mz311",
+  "he": "גלידה, שלגון, מיני וניל עם עוגיות, לייט",
+  "heFull": "גלידה, שלגון, מיני וניל עם עוגיות, לייט, שטראוס",
+  "en": "Popsicle, yogurt, mini vanilla with cookies",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍨",
+  "unit": {
+   "he": "כדור",
+   "hePl": "כדורים",
+   "en": "scoop",
+   "enPl": "scoops",
+   "g": 70
+  }
+ },
+ {
+  "code": 8949,
+  "sml": 13110039,
+  "g": "icecream",
+  "fk": "mz8949",
+  "he": "גלידה, טילון צ'אנקי מנקי, קרם עוגיות",
+  "heFull": "גלידה, טילון צ'אנקי מנקי, קרם עוגיות, בן & ג'ריס",
+  "en": "Popsicle/ice cream, single serve, Chunky Monkey/Oreo",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍨",
+  "unit": {
+   "he": "כדור",
+   "hePl": "כדורים",
+   "en": "scoop",
+   "enPl": "scoops",
+   "g": 70
+  }
+ },
+ {
+  "code": 327,
+  "sml": 13120209,
+  "g": "icecream",
+  "fk": "mz327",
+  "he": "גלידה אישית, טילון מגנום שמנת, טעמים שונים",
+  "heFull": "גלידה אישית, טילון מגנום שמנת, טעמים שונים, שטראוס",
+  "en": "Popsicle/ice cream, flavored, coated with chocolate",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🍨",
+  "unit": {
+   "he": "כדור",
+   "hePl": "כדורים",
+   "en": "scoop",
+   "enPl": "scoops",
+   "g": 70
+  }
+ },
+ {
+  "code": 503,
+  "sml": 14201119,
+  "g": "cheese",
+  "fk": "mz503",
+  "he": "גבינת קוטג' 5%, שטראוס",
+  "heFull": "גבינת קוטג' 5%, שטראוס",
+  "en": "Cheese, cow milk, cottage",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 8952,
+  "sml": 14210099,
+  "g": "cheese",
+  "fk": "mz8952",
+  "he": "גבינה לבנה 5% שומן, טרה",
+  "heFull": "גבינה לבנה 5% שומן, טרה",
+  "en": "Cheese, white, 5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 8608,
+  "sml": 14105079,
+  "g": "cheese",
+  "fk": "mz8608",
+  "he": "גבינה צהובה 5% שומן, עמק",
+  "heFull": "גבינה צהובה 5% שומן, עמק",
+  "en": "Cheese, yellow, 5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 20
+  }
+ },
+ {
+  "code": 500,
+  "sml": 14201079,
+  "g": "cheese",
+  "fk": "mz500",
+  "he": "גבינת קוטג' 3% שומן, תנובה",
+  "heFull": "גבינת קוטג' 3% שומן, תנובה",
+  "en": "Cheese, cow milk, cottage",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 543,
+  "sml": 14210219,
+  "g": "cheese",
+  "fk": "mz543",
+  "he": "גבינת שמנת 9% שומן, שטראוס",
+  "heFull": "גבינת שמנת 9% שומן, שטראוס",
+  "en": "Cheese, cow milk, cream",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 423,
+  "sml": 14103039,
+  "g": "cheese",
+  "fk": "mz423",
+  "he": "גבינת מוצרלה 22% שומן, טרה",
+  "heFull": "גבינת מוצרלה 22% שומן, טרה",
+  "en": "Cheese, cow milk, mozzarella",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 20
+  }
+ },
+ {
+  "code": 437,
+  "sml": 14104309,
+  "g": "cheese",
+  "fk": "mz437",
+  "he": "גבינה בולגרית, 24% שומן, שטראוס",
+  "heFull": "גבינה בולגרית, 24% שומן, שטראוס",
+  "en": "Cheese, cow milk, Bulgarian",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 544,
+  "sml": 14210239,
+  "g": "cheese",
+  "fk": "mz544",
+  "he": "גבינת שמנת זיתים 5% שומן, תנובה",
+  "heFull": "גבינת שמנת זיתים 5% שומן, תנובה",
+  "en": "Cheese, cow milk, cream",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 533,
+  "sml": 14210119,
+  "g": "cheese",
+  "fk": "mz533",
+  "he": "גבינה לבנה 3% שומן, טוב טעם, טרה",
+  "heFull": "גבינה לבנה 3% שומן, טוב טעם, טרה",
+  "en": "Cheese, cow milk, white",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 8677,
+  "sml": 14104199,
+  "g": "cheese",
+  "fk": "mz8677",
+  "he": "גבינה בולגרית למריחה 5% שומן, גד",
+  "heFull": "גבינה בולגרית למריחה 5% שומן, גד",
+  "en": "Cheese, Bulgarian, 5% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 419,
+  "sml": 14101129,
+  "g": "cheese",
+  "fk": "mz419",
+  "he": "גבינה בולגרית 3% שומן, מעודנת, גד",
+  "heFull": "גבינה בולגרית 3% שומן, מעודנת, גד",
+  "en": "Cheese, cow milk, Bulgarian",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 413,
+  "sml": 14010109,
+  "g": "cheese",
+  "fk": "mz413",
+  "he": "גבינה צהובה 32% שומן, צ'דר, תנובה",
+  "heFull": "גבינה צהובה 32% שומן, צ'דר, תנובה",
+  "en": "Cheese, cow milk, cheddar",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 20
+  }
+ },
+ {
+  "code": 522,
+  "sml": 14202199,
+  "g": "cheese",
+  "fk": "mz522",
+  "he": "גבינה לבנה 5% שומן, כנען, השף הלבן",
+  "heFull": "גבינה לבנה 5% שומן, כנען, השף הלבן",
+  "en": "Cheese, cow milk, white",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 9289,
+  "sml": 14660258,
+  "g": "cheese",
+  "fk": "mz9289",
+  "he": "גבינה, לבנה ובולגרית, מלית לסמבוסק",
+  "heFull": "גבינה, לבנה ובולגרית, מלית לסמבוסק",
+  "en": "Cheese, white and salty, filling for pastry triangles",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 435,
+  "sml": 14104289,
+  "g": "cheese",
+  "fk": "mz435",
+  "he": "גבינה בולגרית 5% שומן, מחלב בקר, גד",
+  "heFull": "גבינה בולגרית 5% שומן, מחלב בקר, גד",
+  "en": "Cheese, cow milk, Bulgarian",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 549,
+  "sml": 14301010,
+  "g": "cheese",
+  "fk": "mz549",
+  "he": "גבינת שמנת 35% שומן, כולל פילדלפיה",
+  "heFull": "גבינת שמנת 35% שומן, כולל פילדלפיה",
+  "en": "Cheese, cream, 35% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 9852,
+  "sml": 14211249,
+  "g": "cheese",
+  "fk": "mz9852",
+  "he": "ממרח על בסיס גבינה ושוקולד, מו, טרה",
+  "heFull": "ממרח על בסיס גבינה ושוקולד, מו, טרה",
+  "en": "Cheese, white, with chocolate",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 426,
+  "sml": 14104019,
+  "g": "cheese",
+  "fk": "mz426",
+  "he": "גבינה צהובה 32% שומן, טל העמק, תנובה",
+  "heFull": "גבינה צהובה 32% שומן, טל העמק, תנובה",
+  "en": "Cheese, cow milk, yellow",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 20
+  }
+ },
+ {
+  "code": 501,
+  "sml": 14201089,
+  "g": "cheese",
+  "fk": "mz501",
+  "he": "גבינת קוטג' 5% שומן, עם זיתים, תנובה",
+  "heFull": "גבינת קוטג' 5% שומן, עם זיתים, תנובה",
+  "en": "Cheese, cow milk, cottage",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 534,
+  "sml": 14210129,
+  "g": "cheese",
+  "fk": "mz534",
+  "he": "גבינה לבנה 5% שומן, עם זיתים, תנובה",
+  "heFull": "גבינה לבנה 5% שומן, עם זיתים, תנובה",
+  "en": "Cheese, cow milk, white",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 553,
+  "sml": 14301049,
+  "g": "cheese",
+  "fk": "mz553",
+  "he": "גבינה לבנה מצופה שוקולד, חטיף אצבעות",
+  "heFull": "גבינה לבנה מצופה שוקולד, חטיף אצבעות",
+  "en": "Cheese, cow milk, white",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 579,
+  "sml": 14660219,
+  "g": "cheese",
+  "fk": "mz579",
+  "he": "גבינת מוצרלה 22% שומן, צורת גליל, גד",
+  "heFull": "גבינת מוצרלה 22% שומן, צורת גליל, גד",
+  "en": "Cheese, mozzarella, 22% fat",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 20
+  }
+ },
+ {
+  "code": 443,
+  "sml": 14104369,
+  "g": "cheese",
+  "fk": "mz443",
+  "he": "גבינה בולגרית 16% שומן, פיראוס, תנובה",
+  "heFull": "גבינה בולגרית 16% שומן, פיראוס, תנובה",
+  "en": "Cheese, cow milk, Bulgarian",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 486,
+  "sml": 14106309,
+  "g": "cheese",
+  "fk": "mz486",
+  "he": "גבינה לבנה 5% שומן, קשה, תבור, צוריאל",
+  "heFull": "גבינה לבנה 5% שומן, קשה, תבור, צוריאל",
+  "en": "Cheese, cow milk, white",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 505,
+  "sml": 14201309,
+  "g": "cheese",
+  "fk": "mz505",
+  "he": "גבינת קוטג' 5% שומן, מועשר בסידן, טרה",
+  "heFull": "גבינת קוטג' 5% שומן, מועשר בסידן, טרה",
+  "en": "Cheese, cow milk, cottage",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 1099,
+  "sml": 25210319,
+  "g": "deli",
+  "fk": "mz1099",
+  "he": "נקניקיות עוף, יחיעם",
+  "heFull": "נקניקיות עוף, יחיעם",
+  "en": "Frankfurter, chicken, Yechiam",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "נקניקייה",
+   "hePl": "נקניקיות",
+   "en": "sausage",
+   "enPl": "sausages",
+   "g": 40
+  }
+ },
+ {
+  "code": 8806,
+  "sml": 25210709,
+  "g": "deli",
+  "fk": "mz8806",
+  "he": "נקניקיות עגל, יחיעם",
+  "heFull": "נקניקיות עגל, יחיעם",
+  "en": "Frankfurter, veal, Yechiam",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "נקניקייה",
+   "hePl": "נקניקיות",
+   "en": "sausage",
+   "enPl": "sausages",
+   "g": 40
+  }
+ },
+ {
+  "code": 1118,
+  "sml": 25221519,
+  "g": "deli",
+  "fk": "mz1118",
+  "he": "נקניק, סלמי, מעדני מזרע",
+  "heFull": "נקניק, סלמי, מעדני מזרע",
+  "en": "Salami, Maadanei Mizra",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 1791,
+  "sml": 41811409,
+  "g": "deli",
+  "fk": "mz1791",
+  "he": "נקניקיות מן הצומח, טבעול",
+  "heFull": "נקניקיות מן הצומח, טבעול",
+  "en": "Sausages, vegetarian, Tivall",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "נקניקייה",
+   "hePl": "נקניקיות",
+   "en": "sausage",
+   "enPl": "sausages",
+   "g": 40
+  }
+ },
+ {
+  "code": 1111,
+  "sml": 25221289,
+  "g": "deli",
+  "fk": "mz1111",
+  "he": "נקניק, סלמי כפרי, עוף טוב",
+  "heFull": "נקניק, סלמי כפרי, עוף טוב",
+  "en": "Salami, OfTov",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 1548,
+  "sml": 28340808,
+  "g": "deli",
+  "fk": "mz1548",
+  "he": "מרק נקניקיות עם תפוחי אדמה",
+  "heFull": "מרק נקניקיות עם תפוחי אדמה",
+  "en": "Soup, sausages with potatoes",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 200
+  }
+ },
+ {
+  "code": 1792,
+  "sml": 41811419,
+  "g": "deli",
+  "fk": "mz1792",
+  "he": "נקניקיות מן הצומח, זוגלובק",
+  "heFull": "נקניקיות מן הצומח, זוגלובק",
+  "en": "Sausages, vegetarian, Soglowek",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "נקניקייה",
+   "hePl": "נקניקיות",
+   "en": "sausage",
+   "enPl": "sausages",
+   "g": 40
+  }
+ },
+ {
+  "code": 8738,
+  "sml": 25221199,
+  "g": "deli",
+  "fk": "mz8738",
+  "he": "נקניק, סלמי קוניאק, טירת צבי",
+  "heFull": "נקניק, סלמי קוניאק, טירת צבי",
+  "en": "Salami, cognac, Tirat Tzvi",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 8720,
+  "sml": 25221349,
+  "g": "deli",
+  "fk": "mz8720",
+  "he": "נקניק, סלמי מעושן, יחיעם/זוגלובק",
+  "heFull": "נקניק, סלמי מעושן, יחיעם/זוגלובק",
+  "en": "Salami, smoked, Yechiam/Soglowek",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 1096,
+  "sml": 25210269,
+  "g": "deli",
+  "fk": "mz1096",
+  "he": "נקניקיות עוף והודו/ וינר, עוף טוב",
+  "heFull": "נקניקיות עוף והודו/ וינר, עוף טוב",
+  "en": "Frankfurter, chicken and turkey, OfTov",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "נקניקייה",
+   "hePl": "נקניקיות",
+   "en": "sausage",
+   "enPl": "sausages",
+   "g": 40
+  }
+ },
+ {
+  "code": 1101,
+  "sml": 25210429,
+  "g": "deli",
+  "fk": "mz1101",
+  "he": "נקניקיות הודו ועגל, קנקרס, עוף טוב",
+  "heFull": "נקניקיות הודו ועגל, קנקרס, עוף טוב",
+  "en": "Frankfurter, turkey and veal, knackers",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "נקניקייה",
+   "hePl": "נקניקיות",
+   "en": "sausage",
+   "enPl": "sausages",
+   "g": 40
+  }
+ },
+ {
+  "code": 1699,
+  "sml": 41420209,
+  "g": "deli",
+  "fk": "mz1699",
+  "he": "סייטן, פרוסות בסגנון סלמי, טבע דלי",
+  "heFull": "סייטן, פרוסות בסגנון סלמי, טבע דלי",
+  "en": "Saitan, sliced salami style, Teva Deli",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 1091,
+  "sml": 25210219,
+  "g": "deli",
+  "fk": "mz1091",
+  "he": "נקניקיות אמריקאיות מבשר בקר, טירת צבי",
+  "heFull": "נקניקיות אמריקאיות מבשר בקר, טירת צבי",
+  "en": "Frankfurter, beef, American style",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "נקניקייה",
+   "hePl": "נקניקיות",
+   "en": "sausage",
+   "enPl": "sausages",
+   "g": 40
+  }
+ },
+ {
+  "code": 8740,
+  "sml": 21601539,
+  "g": "deli",
+  "fk": "mz8740",
+  "he": "נקניק, פסטרמה הודו בפפריקה, טירת צבי",
+  "heFull": "נקניק, פסטרמה הודו בפפריקה, טירת צבי",
+  "en": "Pastrami turkey with paprika, Tirat Tzvi",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 681,
+  "sml": 21601509,
+  "g": "deli",
+  "fk": "mz681",
+  "he": "נקניק, פסטרמה בקר, כתף בקר פרוס, יחיעם",
+  "heFull": "נקניק, פסטרמה בקר, כתף בקר פרוס, יחיעם",
+  "en": "Pastrami, beef, shoulder",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 1093,
+  "sml": 25210239,
+  "g": "deli",
+  "fk": "mz1093",
+  "he": "נקניקיות מרגז, מרוקאית חריפה /צ'וריסוס",
+  "heFull": "נקניקיות מרגז, מרוקאית חריפה /צ'וריסוס",
+  "en": "Frankfurter, margaz, spicy Moroccan/chorizos",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "נקניקייה",
+   "hePl": "נקניקיות",
+   "en": "sausage",
+   "enPl": "sausages",
+   "g": 40
+  }
+ },
+ {
+  "code": 1121,
+  "sml": 25230819,
+  "g": "deli",
+  "fk": "mz1121",
+  "he": "נקניק, פסטרמה 5% שומן, בטעמים, עוף טוב",
+  "heFull": "נקניק, פסטרמה 5% שומן, בטעמים, עוף טוב",
+  "en": "Pastrami, turkey, 5% fat",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 8445,
+  "sml": 25221209,
+  "g": "deli",
+  "fk": "mz8445",
+  "he": "נקניק, סלמי ירדן/הונגרי מפולפל, עוף טוב",
+  "heFull": "נקניק, סלמי ירדן/הונגרי מפולפל, עוף טוב",
+  "en": "Salami,  Jordan/Hungarian spicy, OfTov",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 1119,
+  "sml": 25230799,
+  "g": "deli",
+  "fk": "mz1119",
+  "he": "נקניק, פסטרמה הודו דל שומן, זוגלובק, יחיעם",
+  "heFull": "נקניק, פסטרמה הודו דל שומן, זוגלובק, יחיעם",
+  "en": "Pastrami, turkey, low fat",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 1116,
+  "sml": 25221329,
+  "g": "deli",
+  "fk": "mz1116",
+  "he": "נקניק, תה, עוף טוב",
+  "heFull": "נקניק, תה, עוף טוב",
+  "en": "Salami, tea, OfTov",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": true,
+  "emoji": "🌭",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 10
+  }
+ },
+ {
+  "code": 1478,
+  "sml": 27416239,
+  "g": "meatdish",
+  "fk": "mz1478",
+  "he": "בשר בקר, טחון, מבושל",
+  "heFull": "בשר בקר, טחון, מבושל",
+  "en": "Beef, ground, cooked",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 250
+  }
+ },
+ {
+  "code": 3004,
+  "sml": 58124348,
+  "g": "meatdish",
+  "fk": "mz3004",
+  "he": "בורקס במילוי בשר בקר",
+  "heFull": "בורקס במילוי בשר בקר",
+  "en": "Burekas, beef filling",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 90
+  }
+ },
+ {
+  "code": 3005,
+  "sml": 58124358,
+  "g": "meatdish",
+  "fk": "mz3005",
+  "he": "בורקס בצק עלים במילוי בשר הודו",
+  "heFull": "בורקס בצק עלים במילוי בשר הודו",
+  "en": "Burekas, puff pastry, turkey filling",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 90
+  }
+ },
+ {
+  "code": 1475,
+  "sml": 27416218,
+  "g": "meatdish",
+  "fk": "mz1475",
+  "he": "קציצות בשר בקר, אפויות, ברוטב טחינה",
+  "heFull": "קציצות בשר בקר, אפויות, ברוטב טחינה",
+  "en": "Beef, patties baked in tahini",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 9664,
+  "sml": 27200138,
+  "g": "meatdish",
+  "fk": "mz9664",
+  "he": "קציצות בשר בקר, מטוגנות, עם שמן סויה",
+  "heFull": "קציצות בשר בקר, מטוגנות, עם שמן סויה",
+  "en": "Beef, patties (meatballs), fried with soy oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 1520,
+  "sml": 28310110,
+  "g": "meatdish",
+  "fk": "mz1520",
+  "he": "מרק בשר צלול",
+  "heFull": "מרק בשר צלול",
+  "en": "Soup, beef, broth",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "celery"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 1401,
+  "sml": 27150178,
+  "g": "meatdish",
+  "fk": "mz1401",
+  "he": "בשר עוף, מבושל עם גזר כרוב סלרי ושמן קנולה",
+  "heFull": "בשר עוף, מבושל עם גזר כרוב סלרי ושמן קנולה",
+  "en": "Chicken, cooked with carrots, cabbage",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "celery"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 250
+  }
+ },
+ {
+  "code": 1403,
+  "sml": 27160109,
+  "g": "meatdish",
+  "fk": "mz1403",
+  "he": "קציצות בשר בקר, מבושלות ברוטב עגבניות, שגב",
+  "heFull": "קציצות בשר בקר, מבושלות ברוטב עגבניות, שגב",
+  "en": "Beef, patties, cooked in sauce",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 9139,
+  "sml": 27141508,
+  "g": "meatdish",
+  "fk": "mz9139",
+  "he": "בשר עוף, חזה אפוי עם ירקות, קטשופ ושמן קנולה",
+  "heFull": "בשר עוף, חזה אפוי עם ירקות, קטשופ ושמן קנולה",
+  "en": "Chicken breast, baked with vegetables, ketchup and canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 250
+  }
+ },
+ {
+  "code": 1535,
+  "sml": 28340148,
+  "g": "meatdish",
+  "fk": "mz1535",
+  "he": "מרק, מוכן מאבקת מרק עוף עם כנפי עוף, בצל וגזר",
+  "heFull": "מרק, מוכן מאבקת מרק עוף עם כנפי עוף, בצל וגזר",
+  "en": "Soup, chicken, prepared from powder",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "celery"
+  ],
+  "upf": true,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 1451,
+  "sml": 27243628,
+  "g": "meatdish",
+  "fk": "mz1451",
+  "he": "בשר הודו, חזה ממולא עם אורז, צנוברים ושמן סויה",
+  "heFull": "בשר הודו, חזה ממולא עם אורז, צנוברים ושמן סויה",
+  "en": "Turkey breast, filled with rice, pinenuts",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 250
+  }
+ },
+ {
+  "code": 2936,
+  "sml": 58110468,
+  "g": "meatdish",
+  "fk": "mz2936",
+  "he": "בלינצ'ס במילוי בשר עוף",
+  "heFull": "בלינצ'ס במילוי בשר עוף",
+  "en": "Blintzes, with chicken filling",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 90
+  }
+ },
+ {
+  "code": 2652,
+  "sml": 56112578,
+  "g": "meatdish",
+  "fk": "mz2652",
+  "he": "אטריות ביצים מוקפצות עם ירקות וחזה עוף",
+  "heFull": "אטריות ביצים מוקפצות עם ירקות וחזה עוף, סגנון סיני",
+  "en": "Noodles, egg, stir-fried with vegetables and chicken breast",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 250
+  }
+ },
+ {
+  "code": 2946,
+  "sml": 58117348,
+  "g": "meatdish",
+  "fk": "mz2946",
+  "he": "קובה סולת עם בשר עוף למרק",
+  "heFull": "קובה סולת עם בשר עוף למרק",
+  "en": "Kubbeh, semolina with chicken for soup, homemade",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 1434,
+  "sml": 27240088,
+  "g": "meatdish",
+  "fk": "mz1434",
+  "he": "קציצות בשר הודו, עם תפוחי אדמה, מטוגנות",
+  "heFull": "קציצות בשר הודו, עם תפוחי אדמה, מטוגנות, בשמן קנולה",
+  "en": "Turkey and potato,patties fried in canola oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 9216,
+  "sml": 58117438,
+  "g": "meatdish",
+  "fk": "mz9216",
+  "he": "קובה סולת עם בשר כבש למרק",
+  "heFull": "קובה סולת עם בשר כבש למרק",
+  "en": "Kubbeh, semolina, with lamb",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 1431,
+  "sml": 27240058,
+  "g": "meatdish",
+  "fk": "mz1431",
+  "he": "קציצות בשר הודו ועוף, מטוגנות",
+  "heFull": "קציצות בשר הודו ועוף, מטוגנות, ללא תוספת שומן בבישול",
+  "en": "Chicken and turkey, patties fried in soy oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 60
+  }
+ },
+ {
+  "code": 1458,
+  "sml": 27341318,
+  "g": "meatdish",
+  "fk": "mz1458",
+  "he": "בשר הודו, חזה",
+  "heFull": "בשר הודו, חזה, מוקפץ עם ירקות ושמן סויה בסגנון סיני",
+  "en": "Turkey, breast, stir-fried with vegetables and soy oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 250
+  }
+ },
+ {
+  "code": 1537,
+  "sml": 28340168,
+  "g": "meatdish",
+  "fk": "mz1537",
+  "he": "מרק עוף בסגנון סיני עם תירס",
+  "heFull": "מרק עוף בסגנון סיני עם תירס",
+  "en": "Soup, chicken, Asian style with corn",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "celery"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 2952,
+  "sml": 58117378,
+  "g": "meatdish",
+  "fk": "mz2952",
+  "he": "קובה בורגול עם בשר כבש למרק",
+  "heFull": "קובה בורגול עם בשר כבש למרק",
+  "en": "Kubbeh, bulgur, with lamb",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 9138,
+  "sml": 27148028,
+  "g": "meatdish",
+  "fk": "mz9138",
+  "he": "בשר עוף",
+  "heFull": "בשר עוף, חזה מבושל עם בצל מטוגן בשמן קנולה ועגבניות",
+  "en": "Chicken, breast, cooked with fried onion in canola oil and tomatoes",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 250
+  }
+ },
+ {
+  "code": 9215,
+  "sml": 58117418,
+  "g": "meatdish",
+  "fk": "mz9215",
+  "he": "קובה בורגול עם בשר עוף למרק",
+  "heFull": "קובה בורגול עם בשר עוף למרק",
+  "en": "Kubbeh, bulgur, with chicken",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 9288,
+  "sml": 58131708,
+  "g": "meatdish",
+  "fk": "mz9288",
+  "he": "סמבוסק במילוי בשר בקר, מטוגן",
+  "heFull": "סמבוסק במילוי בשר בקר, מטוגן",
+  "en": "Sambousek, beef filling, fried",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 90
+  }
+ },
+ {
+  "code": 1547,
+  "sml": 28340618,
+  "g": "meatdish",
+  "fk": "mz1547",
+  "he": "מרק הודו עם בשר הודו,גזר ובצל",
+  "heFull": "מרק הודו עם בשר הודו,גזר ובצל",
+  "en": "Soup, turkey, with carrots and onions",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "celery"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 3003,
+  "sml": 58124338,
+  "g": "meatdish",
+  "fk": "mz3003",
+  "he": "פסטלים במילוי בשר עם שמן סויה",
+  "heFull": "פסטלים במילוי בשר עם שמן סויה",
+  "en": "Pastilles, meat filling, with soy oil",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten",
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 90
+  }
+ },
+ {
+  "code": 9585,
+  "sml": 58117328,
+  "g": "meatdish",
+  "fk": "mz9585",
+  "he": "קובה בורגול עם בשר בקר למרק",
+  "heFull": "קובה בורגול עם בשר בקר למרק",
+  "en": "Kubbeh, bulgur, with beef",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 1522,
+  "sml": 28310128,
+  "g": "meatdish",
+  "fk": "mz1522",
+  "he": "מרק בשר עם תפוחי אדמה ועגבניות",
+  "heFull": "מרק בשר עם תפוחי אדמה ועגבניות",
+  "en": "Soup, beef with potatoes and tomatoes",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "celery"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 3085,
+  "sml": 58160148,
+  "g": "meatdish",
+  "fk": "mz3085",
+  "he": "מקלובה עם ירך עוף כרובית וצנוברים ובצל מטוגן בשמן קנולה",
+  "heFull": "מקלובה עם ירך עוף כרובית וצנוברים ובצל מטוגן בשמן קנולה",
+  "en": "Maklubeh, with chicken thighs, cauliflower and pinenuts",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 250
+  }
+ },
+ {
+  "code": 9526,
+  "sml": 28501009,
+  "g": "meatdish",
+  "fk": "mz9526",
+  "he": "ציר בקר/עוף, מוכן עם מים, קנור",
+  "heFull": "ציר בקר/עוף, מוכן עם מים, קנור",
+  "en": "Soup, beef/chicken bouillon, prepared with water",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "celery"
+  ],
+  "upf": true,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 250
+  }
+ },
+ {
+  "code": 3049,
+  "sml": 58131308,
+  "g": "meatdish",
+  "fk": "mz3049",
+  "he": "כיסוני בצק, קרפלך במילוי כבד עוף",
+  "heFull": "כיסוני בצק, קרפלך במילוי כבד עוף",
+  "en": "Dumpling (kreplach), chicken liver filling, homemade",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 90
+  }
+ },
+ {
+  "code": 2585,
+  "sml": 54402309,
+  "g": "snack",
+  "fk": "mz2585",
+  "he": "חטיף מלוח, ביסלי, אסם",
+  "heFull": "חטיף מלוח, ביסלי, אסם",
+  "en": "Snack, wheat-based, salty",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2485,
+  "sml": 53544200,
+  "g": "snack",
+  "fk": "mz2485",
+  "he": "חטיף גרנולה, מצופה שוקולד",
+  "heFull": "חטיף גרנולה, מצופה שוקולד",
+  "en": "Granola, chocolate-coated",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2487,
+  "sml": 53544400,
+  "g": "snack",
+  "fk": "mz2487",
+  "he": "חטיף גרנולה, עם דגני אורז",
+  "heFull": "חטיף גרנולה, עם דגני אורז",
+  "en": "Granola bar, with rice cereal",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2250,
+  "sml": 53206019,
+  "g": "snack",
+  "fk": "mz2250",
+  "he": "עוגיות שוקולד צ'יפס, אנג'ל",
+  "heFull": "עוגיות שוקולד צ'יפס, אנג'ל",
+  "en": "Cookies, chocolate chips, Angel",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "עוגייה",
+   "hePl": "עוגיות",
+   "en": "cookie",
+   "enPl": "cookies",
+   "g": 15
+  }
+ },
+ {
+  "code": 2583,
+  "sml": 54401079,
+  "g": "snack",
+  "fk": "mz2583",
+  "he": "חטיף מתוק, במבה מתוקה, אסם",
+  "heFull": "חטיף מתוק, במבה מתוקה, אסם",
+  "en": "Snack, extruded peants and corn-based, sweetened",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "peanut"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 9202,
+  "sml": 53206018,
+  "g": "snack",
+  "fk": "mz9202",
+  "he": "עוגיות שוקולד צ'יפס עם חמאה",
+  "heFull": "עוגיות שוקולד צ'יפס עם חמאה",
+  "en": "Cookies, chocolate chip, butter-based",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "עוגייה",
+   "hePl": "עוגיות",
+   "en": "cookie",
+   "enPl": "cookies",
+   "g": 15
+  }
+ },
+ {
+  "code": 8760,
+  "sml": 54408009,
+  "g": "snack",
+  "fk": "mz8760",
+  "he": "בייגלה, שטוחים עם שומשום, אסם",
+  "heFull": "בייגלה, שטוחים עם שומשום, אסם",
+  "en": "Pretzels, flat type with sesame seeds, Osem",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten",
+   "sesame"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 8984,
+  "sml": 53206089,
+  "g": "snack",
+  "fk": "mz8984",
+  "he": "עוגיות מיני שוקולד צ'יפס, אסם",
+  "heFull": "עוגיות מיני שוקולד צ'יפס, אסם",
+  "en": "Cookies, mini,  chocolate chip",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "עוגייה",
+   "hePl": "עוגיות",
+   "en": "cookie",
+   "enPl": "cookies",
+   "g": 15
+  }
+ },
+ {
+  "code": 2248,
+  "sml": 53206008,
+  "g": "snack",
+  "fk": "mz2248",
+  "he": "עוגיות שוקולד צ'יפס עם מרגרינה",
+  "heFull": "עוגיות שוקולד צ'יפס עם מרגרינה",
+  "en": "Cookies, chocolate chip, margarine-based",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "עוגייה",
+   "hePl": "עוגיות",
+   "en": "cookie",
+   "enPl": "cookies",
+   "g": 15
+  }
+ },
+ {
+  "code": 2249,
+  "sml": 53206009,
+  "g": "snack",
+  "fk": "mz2249",
+  "he": "עוגיות שוקולד צ'יפס, אפיפית, אסם",
+  "heFull": "עוגיות שוקולד צ'יפס, אפיפית, אסם",
+  "en": "Cookies, chocolate chips, Osem/Afifit",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "עוגייה",
+   "hePl": "עוגיות",
+   "en": "cookie",
+   "enPl": "cookies",
+   "g": 15
+  }
+ },
+ {
+  "code": 9644,
+  "sml": 54408139,
+  "g": "snack",
+  "fk": "mz9644",
+  "he": "בייגלה שמיניות עם מלח, ללא גלוטן",
+  "heFull": "בייגלה שמיניות עם מלח, ללא גלוטן",
+  "en": "Pretzels, salty, gluten-free",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2486,
+  "sml": 53544210,
+  "g": "snack",
+  "fk": "mz2486",
+  "he": "חטיף גרנולה, מצופה שוקולד עם קוקוס",
+  "heFull": "חטיף גרנולה, מצופה שוקולד עם קוקוס",
+  "en": "Granola bar, with coconut, chocolate-coated",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2553,
+  "sml": 54319049,
+  "g": "snack",
+  "fk": "mz2553",
+  "he": "פריכיות אורז בציפוי שוקולד חלב/מריר",
+  "heFull": "פריכיות אורז בציפוי שוקולד חלב/מריר",
+  "en": "Rice cakes, milk/dark chocolate-coated",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 8
+  }
+ },
+ {
+  "code": 8538,
+  "sml": 53211029,
+  "g": "snack",
+  "fk": "mz8538",
+  "he": "חטיף מתוק, מקופלת,מריר/חלב/לבן, מגדים",
+  "heFull": "חטיף מתוק, מקופלת,מריר/חלב/לבן, מגדים",
+  "en": "Candy bar, Flake type, Mekupelet",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2599,
+  "sml": 54408029,
+  "g": "snack",
+  "fk": "mz2599",
+  "he": "בייגלה, שטוחים עם מלח/ שמנת בצל/ צ'ילי",
+  "heFull": "בייגלה, שטוחים עם מלח/ שמנת בצל/ צ'ילי",
+  "en": "Pretzels, flat, with salt",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2603,
+  "sml": 54408069,
+  "g": "snack",
+  "fk": "mz2603",
+  "he": "בייגלה, חיטה מלאה, שטוחלה, מאיר בייגל",
+  "heFull": "בייגלה, חיטה מלאה, שטוחלה, מאיר בייגל",
+  "en": "Pretzels, whole wheat, flat",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 8745,
+  "sml": 54408119,
+  "g": "snack",
+  "fk": "mz8745",
+  "he": "בייגלה, דקים דקים, גבינת צ'דר/שמנת בצל",
+  "heFull": "בייגלה, דקים דקים, גבינת צ'דר/שמנת בצל",
+  "en": "Pretzel sticks, cheddar cheese/onion and cream, very thin",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2584,
+  "sml": 54401089,
+  "g": "snack",
+  "fk": "mz2584",
+  "he": "חטיף בוטנים, במבה במילוי נוגט/חלבה, אסם",
+  "heFull": "חטיף בוטנים, במבה במילוי נוגט/חלבה, אסם",
+  "en": "Snack, extruded peanuts and corn-based, with nougat filling",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "sesame",
+   "peanut"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2600,
+  "sml": 54408039,
+  "g": "snack",
+  "fk": "mz2600",
+  "he": "בייגלה, מקלות ללא תוספת מלח, בייגל בייגל",
+  "heFull": "בייגלה, מקלות ללא תוספת מלח, בייגל בייגל",
+  "en": "Pretzels, sticks, no added salt",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 8852,
+  "sml": 54403049,
+  "g": "snack",
+  "fk": "mz8852",
+  "he": "פופקורן טבעי, חמאה",
+  "heFull": "פופקורן טבעי, חמאה",
+  "en": "Popcorn, buttered",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 2504,
+  "sml": 54204109,
+  "g": "snack",
+  "fk": "mz2504",
+  "he": "קרקר טוסטעים, פרומין",
+  "heFull": "קרקר טוסטעים, פרומין",
+  "en": "Crackers, Toastaim, Froumin",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 8
+  }
+ },
+ {
+  "code": 2574,
+  "sml": 54325819,
+  "g": "snack",
+  "fk": "mz2574",
+  "he": "קרקר סובין חיטה, אסם",
+  "heFull": "קרקר סובין חיטה, אסם",
+  "en": "Crackers, wheat bran",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 8
+  }
+ },
+ {
+  "code": 8397,
+  "sml": 71201029,
+  "g": "snack",
+  "fk": "mz8397",
+  "he": "תפוחי אדמה, חטיף,תפוצ'יפס/אקסטרה/מלח, שטראוס",
+  "heFull": "תפוחי אדמה, חטיף,תפוצ'יפס/אקסטרה/מלח, שטראוס",
+  "en": "Potato chips/crisps, extra/salt, Strauss",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "שקית קטנה",
+   "hePl": "שקיות קטנות",
+   "en": "small bag",
+   "enPl": "small bags",
+   "g": 25
+  }
+ },
+ {
+  "code": 8995,
+  "sml": 54204199,
+  "g": "snack",
+  "fk": "mz8995",
+  "he": "קרקר, פתית בצל, תלמה",
+  "heFull": "קרקר, פתית בצל, תלמה",
+  "en": "Cracker, onion flake, Telma",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 8
+  }
+ },
+ {
+  "code": 2566,
+  "sml": 54319239,
+  "g": "snack",
+  "fk": "mz2566",
+  "he": "פריכיות אורז מלא, אסם",
+  "heFull": "פריכיות אורז מלא, אסם",
+  "en": "Rice cakes, brown rice, Osem",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🥨",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 8
+  }
+ },
+ {
+  "code": 2849,
+  "sml": 57227000,
+  "g": "cereal",
+  "fk": "mz2849",
+  "he": "דגני בוקר, גרנולה",
+  "heFull": "דגני בוקר, גרנולה",
+  "en": "Breakfast Cereal, granola, NFS",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2831,
+  "sml": 57135000,
+  "g": "cereal",
+  "fk": "mz2831",
+  "he": "דגני בוקר, קורנפלקס UK ,KELLOGGS",
+  "heFull": "דגני בוקר, קורנפלקס UK ,KELLOGGS",
+  "en": "Breakfast cereal, Corn flakes, Kellogg's (UK)",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 9809,
+  "sml": 57134069,
+  "g": "cereal",
+  "fk": "mz9809",
+  "he": "דגני בוקר, קורנפלקס, עם דבש, תלמה",
+  "heFull": "דגני בוקר, קורנפלקס, עם דבש, תלמה",
+  "en": "Breakfast cereal, Cornflakes with honey, Telma",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2856,
+  "sml": 57227069,
+  "g": "cereal",
+  "fk": "mz2856",
+  "he": "דגני בוקר,גרנולה עם דבש וצימוקים, B&D",
+  "heFull": "דגני בוקר,גרנולה עם דבש וצימוקים, B&D",
+  "en": "Breakfast cereal, granola with honey and raisins, B&D",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2823,
+  "sml": 57124219,
+  "g": "cereal",
+  "fk": "mz2823",
+  "he": "דגני בוקר, כריות - דגנים ממולאים, תלמה",
+  "heFull": "דגני בוקר, כריות - דגנים ממולאים, תלמה",
+  "en": "Breakfast cereal, Kariot, cream-filled squares",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2880,
+  "sml": 57340000,
+  "g": "cereal",
+  "fk": "mz2880",
+  "he": "דגני בוקר, אורז תפוח",
+  "heFull": "דגני בוקר, אורז תפוח",
+  "en": "Breakfast cereal, rice, puffed",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2854,
+  "sml": 57227049,
+  "g": "cereal",
+  "fk": "mz2854",
+  "he": "דגני בוקר, גרנולה קינואה ופשתן ,ללא תוספת סוכר",
+  "heFull": "דגני בוקר, גרנולה קינואה ופשתן ,ללא תוספת סוכר",
+  "en": "Breakfast cereal, granola, with quinoa and flaxseed",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 8557,
+  "sml": 57339000,
+  "g": "cereal",
+  "fk": "mz8557",
+  "he": "דגני בוקר, רייס קריספיס",
+  "heFull": "דגני בוקר, רייס קריספיס",
+  "en": "Breakfast cereal, Rice Krispies, Kellogg's",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2828,
+  "sml": 57134029,
+  "g": "cereal",
+  "fk": "mz2828",
+  "he": "דגני בוקר, קורנפלקס ללא סוכר ומלח, ללא גלוטן",
+  "heFull": "דגני בוקר, קורנפלקס ללא סוכר ומלח, ללא גלוטן, דגש",
+  "en": "Breakfast cereal, Cornflakes, no added sugar",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2837,
+  "sml": 57208009,
+  "g": "cereal",
+  "fk": "mz2837",
+  "he": "דגני בוקר, ברנפלקס, תלמה",
+  "heFull": "דגני בוקר, ברנפלקס, תלמה",
+  "en": "Breakfast cereal, Branflakes,Telma",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2889,
+  "sml": 57349000,
+  "g": "cereal",
+  "fk": "mz2889",
+  "he": "דגני בוקר, קורנפלקס מסוכרים",
+  "heFull": "דגני בוקר, קורנפלקס מסוכרים, KELLOGGS UK FROSTIES",
+  "en": "Breakfast cereal, Frosted Flakes, Kellogg's",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 8758,
+  "sml": 57224010,
+  "g": "cereal",
+  "fk": "mz8758",
+  "he": "דגני בוקר, CRUNCH, נסטלה",
+  "heFull": "דגני בוקר, CRUNCH, נסטלה",
+  "en": "Breakfast cereal, Crunch, Telma",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2821,
+  "sml": 57123000,
+  "g": "cereal",
+  "fk": "mz2821",
+  "he": "דגני בוקר, צ'יריוס, נסטלה",
+  "heFull": "דגני בוקר, צ'יריוס, נסטלה",
+  "en": "Breakfast cereal, Cheerios, Nestle",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2834,
+  "sml": 57205129,
+  "g": "cereal",
+  "fk": "mz2834",
+  "he": "דגני בוקר, נסקוויק, נסטלה",
+  "heFull": "דגני בוקר, נסקוויק, נסטלה",
+  "en": "Breakfast cereals, Nesquik, Nestle",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 2835,
+  "sml": 57206700,
+  "g": "cereal",
+  "fk": "mz2835",
+  "he": "דגני בוקר, FIBER ONE, נסטלה",
+  "heFull": "דגני בוקר, FIBER ONE, נסטלה",
+  "en": "Breakfast cereal, Fiber One, Nestle",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🥣",
+  "unit": {
+   "he": "קערית",
+   "hePl": "קעריות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 30
+  }
+ },
+ {
+  "code": 9205,
+  "sml": 53241518,
+  "g": "cake",
+  "fk": "mz9205",
+  "he": "עוגיות חמאה",
+  "heFull": "עוגיות חמאה",
+  "en": "Cookies, butter, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2289,
+  "sml": 53225008,
+  "g": "cake",
+  "fk": "mz2289",
+  "he": "עוגיות קוקוס",
+  "heFull": "עוגיות קוקוס",
+  "en": "Cookies, coconut, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2351,
+  "sml": 53241538,
+  "g": "cake",
+  "fk": "mz2351",
+  "he": "עוגיות שקדים",
+  "heFull": "עוגיות שקדים",
+  "en": "Cookies, almond, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten",
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2432,
+  "sml": 53452138,
+  "g": "cake",
+  "fk": "mz2432",
+  "he": "עוגיות תמרים",
+  "heFull": "עוגיות תמרים",
+  "en": "Cookies, date, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2446,
+  "sml": 53510029,
+  "g": "cake",
+  "fk": "mz2446",
+  "he": "רוגלך קקאו אנגל",
+  "heFull": "רוגלך קקאו אנגל",
+  "en": "Yeast roll, individual, cinnamon (rugelach)",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2438,
+  "sml": 53452408,
+  "g": "cake",
+  "fk": "mz2438",
+  "he": "עוגיות אוזני פיל",
+  "heFull": "עוגיות אוזני פיל",
+  "en": "Cookies, palmieres, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2244,
+  "sml": 53203129,
+  "g": "cake",
+  "fk": "mz2244",
+  "he": "עוגיות שוקולד, מן",
+  "heFull": "עוגיות שוקולד, מן",
+  "en": "Cookies, chocolate, Man",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2445,
+  "sml": 53510019,
+  "g": "cake",
+  "fk": "mz2445",
+  "he": "רוגלך קנמון, אנגל",
+  "heFull": "רוגלך קנמון, אנגל",
+  "en": "Yeast roll, individual, chocolate (rugelach)",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 8337,
+  "sml": 53203149,
+  "g": "cake",
+  "fk": "mz8337",
+  "he": "עוגיות טחינה, לחמי",
+  "heFull": "עוגיות טחינה, לחמי",
+  "en": "Cookies, tahini, Lahmi",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten",
+   "sesame"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2102,
+  "sml": 53104108,
+  "g": "cake",
+  "fk": "mz2102",
+  "he": "עוגת גזר עם קמח לבן",
+  "heFull": "עוגת גזר עם קמח לבן",
+  "en": "Cake, carrot, white flour",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 60
+  }
+ },
+ {
+  "code": 2270,
+  "sml": 53215509,
+  "g": "cake",
+  "fk": "mz2270",
+  "he": "עוגיות קוקוס, גטניו",
+  "heFull": "עוגיות קוקוס, גטניו",
+  "en": "Cookies, coconut, Gattenou",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 9845,
+  "sml": 53241568,
+  "g": "cake",
+  "fk": "mz9845",
+  "he": "עוגיות שקדים, מקרון",
+  "heFull": "עוגיות שקדים, מקרון",
+  "en": "Cookies, almond macarons, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten",
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2271,
+  "sml": 53216009,
+  "g": "cake",
+  "fk": "mz2271",
+  "he": "עוגיות אגוזים, פפושדו",
+  "heFull": "עוגיות אגוזים, פפושדו",
+  "en": "Cookies, nut, Papouchado",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten",
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2301,
+  "sml": 53231428,
+  "g": "cake",
+  "fk": "mz2301",
+  "he": "עוגיות מקמח חיטה מלאה",
+  "heFull": "עוגיות מקמח חיטה מלאה",
+  "en": "Cookies, whole wheat, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2354,
+  "sml": 53241549,
+  "g": "cake",
+  "fk": "mz2354",
+  "he": "עוגיות בטעם לימון, מן",
+  "heFull": "עוגיות בטעם לימון, מן",
+  "en": "Cookies, lemon flavor, Man",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2290,
+  "sml": 53231009,
+  "g": "cake",
+  "fk": "mz2290",
+  "he": "עוגיות דובשניות, האחים",
+  "heFull": "עוגיות דובשניות, האחים",
+  "en": "Cookies, honey, coated",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2296,
+  "sml": 53231069,
+  "g": "cake",
+  "fk": "mz2296",
+  "he": "עוגיות מרוקאיות, אנג'ל",
+  "heFull": "עוגיות מרוקאיות, אנג'ל",
+  "en": "Cookies, Moroccan style, Angel",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2359,
+  "sml": 53241599,
+  "g": "cake",
+  "fk": "mz2359",
+  "he": "עוגיות קפה אגוז,קוקימן",
+  "heFull": "עוגיות קפה אגוז,קוקימן",
+  "en": "Cookies, coffee, nuts",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten",
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2305,
+  "sml": 53231459,
+  "g": "cake",
+  "fk": "mz2305",
+  "he": "עוגיות מקמח מלא, שומשום",
+  "heFull": "עוגיות מקמח מלא, שומשום",
+  "en": "Cookies, whole wheat, sesame",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten",
+   "sesame"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 2392,
+  "sml": 53270108,
+  "g": "cake",
+  "fk": "mz2392",
+  "he": "עוגיות בטעם חמאה, פרווה",
+  "heFull": "עוגיות בטעם חמאה, פרווה",
+  "en": "Cookies, butter flavor, non-dairy",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍰",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 1962,
+  "sml": 51141059,
+  "g": "bread",
+  "fk": "mz1962",
+  "he": "חלה, קלויה",
+  "heFull": "חלה, קלויה",
+  "en": "Bread, challah, toasted",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 1940,
+  "sml": 51122609,
+  "g": "bread",
+  "fk": "mz1940",
+  "he": "לחם קל, לבן",
+  "heFull": "לחם קל, לבן",
+  "en": "Bread, energy-reduced, white",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 1949,
+  "sml": 51140559,
+  "g": "bread",
+  "fk": "mz1949",
+  "he": "פיתה, קלויה",
+  "heFull": "פיתה, קלויה",
+  "en": "Pita, toasted",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פיתה",
+   "hePl": "פיתות",
+   "en": "pita",
+   "enPl": "pitas",
+   "g": 90
+  }
+ },
+ {
+  "code": 1954,
+  "sml": 51140628,
+  "g": "bread",
+  "fk": "mz1954",
+  "he": "פיתה דרוזית",
+  "heFull": "פיתה דרוזית",
+  "en": "Pita, Druze, homemade",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פיתה",
+   "hePl": "פיתות",
+   "en": "pita",
+   "enPl": "pitas",
+   "g": 90
+  }
+ },
+ {
+  "code": 1921,
+  "sml": 51101029,
+  "g": "bread",
+  "fk": "mz1921",
+  "he": "לחם לבן, קלוי",
+  "heFull": "לחם לבן, קלוי",
+  "en": "Bread, white, toasted",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 8579,
+  "sml": 51150019,
+  "g": "bread",
+  "fk": "mz8579",
+  "he": "לחמניה, דגני קלות",
+  "heFull": "לחמניה, דגני קלות",
+  "en": "Roll, energy-reduced, Dignei Kalot",
+  "cat": "מאפה",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "roll",
+   "enPl": "rolls",
+   "g": 80
+  }
+ },
+ {
+  "code": 1951,
+  "sml": 51140609,
+  "g": "bread",
+  "fk": "mz1951",
+  "he": "פיתה, מיני, אורגני",
+  "heFull": "פיתה, מיני, אורגני",
+  "en": "Pita, mini, organic",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פיתה",
+   "hePl": "פיתות",
+   "en": "pita",
+   "enPl": "pitas",
+   "g": 90
+  }
+ },
+ {
+  "code": 1956,
+  "sml": 51140638,
+  "g": "bread",
+  "fk": "mz1956",
+  "he": "פיתה תימנית, סאלוף",
+  "heFull": "פיתה תימנית, סאלוף",
+  "en": "Pita, Yemenite, saluf",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פיתה",
+   "hePl": "פיתות",
+   "en": "pita",
+   "enPl": "pitas",
+   "g": 90
+  }
+ },
+ {
+  "code": 1957,
+  "sml": 51140648,
+  "g": "bread",
+  "fk": "mz1957",
+  "he": "פיתה הודית, צ'פאטי",
+  "heFull": "פיתה הודית, צ'פאטי",
+  "en": "Pita, Indian, chapati",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פיתה",
+   "hePl": "פיתות",
+   "en": "pita",
+   "enPl": "pitas",
+   "g": 90
+  }
+ },
+ {
+  "code": 1945,
+  "sml": 51130529,
+  "g": "bread",
+  "fk": "mz1945",
+  "he": "לחם לבן, ללא גלוטן",
+  "heFull": "לחם לבן, ללא גלוטן",
+  "en": "Bread, white, gluten-free",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 1961,
+  "sml": 51141049,
+  "g": "bread",
+  "fk": "mz1961",
+  "he": "לחם, חלה קלה, אנג'ל",
+  "heFull": "לחם, חלה קלה, אנג'ל",
+  "en": "Bread, challah, energy-reduced",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 1974,
+  "sml": 51160009,
+  "g": "bread",
+  "fk": "mz1974",
+  "he": "לחמניה מתוקה /קלועה",
+  "heFull": "לחמניה מתוקה /קלועה",
+  "en": "Roll, sweet, plaited",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "roll",
+   "enPl": "rolls",
+   "g": 80
+  }
+ },
+ {
+  "code": 1975,
+  "sml": 51160078,
+  "g": "bread",
+  "fk": "mz1975",
+  "he": "לחמניה לבנה, קלוייה",
+  "heFull": "לחמניה לבנה, קלוייה",
+  "en": "Roll, white, toasted",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "roll",
+   "enPl": "rolls",
+   "g": 80
+  }
+ },
+ {
+  "code": 8886,
+  "sml": 51140539,
+  "g": "bread",
+  "fk": "mz8886",
+  "he": "פיתה, ג'פיתה, אנג'ל",
+  "heFull": "פיתה, ג'פיתה, אנג'ל",
+  "en": "Pita, ciabatta, Angel",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פיתה",
+   "hePl": "פיתות",
+   "en": "pita",
+   "enPl": "pitas",
+   "g": 90
+  }
+ },
+ {
+  "code": 9666,
+  "sml": 51140668,
+  "g": "bread",
+  "fk": "mz9666",
+  "he": "פיתה ביתית מקמח מלא",
+  "heFull": "פיתה ביתית מקמח מלא",
+  "en": "Pita, whole-wheat flour, homemade",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פיתה",
+   "hePl": "פיתות",
+   "en": "pita",
+   "enPl": "pitas",
+   "g": 90
+  }
+ },
+ {
+  "code": 4678,
+  "sml": 91705400,
+  "g": "sweets",
+  "fk": "mz4678",
+  "he": "שוקולד לבן",
+  "heFull": "שוקולד לבן",
+  "en": "Chocolate, white",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "שורה",
+   "hePl": "שורות",
+   "en": "row",
+   "enPl": "rows",
+   "g": 20
+  }
+ },
+ {
+  "code": 4765,
+  "sml": 91745010,
+  "g": "sweets",
+  "fk": "mz4765",
+  "he": "סוכריות גומי",
+  "heFull": "סוכריות גומי",
+  "en": "Candy, gumdrops, starch jelly pieces",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "חופן",
+   "hePl": "חופנים",
+   "en": "handful",
+   "enPl": "handfuls",
+   "g": 20
+  }
+ },
+ {
+  "code": 4767,
+  "sml": 91745020,
+  "g": "sweets",
+  "fk": "mz4767",
+  "he": "סוכריות קשות",
+  "heFull": "סוכריות קשות",
+  "en": "Candy, hard",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "חופן",
+   "hePl": "חופנים",
+   "en": "handful",
+   "enPl": "handfuls",
+   "g": 20
+  }
+ },
+ {
+  "code": 4644,
+  "sml": 91705010,
+  "g": "sweets",
+  "fk": "mz4644",
+  "he": "שוקולד חלב פשוט",
+  "heFull": "שוקולד חלב פשוט",
+  "en": "Chocolate, milk  plain",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "שורה",
+   "hePl": "שורות",
+   "en": "row",
+   "enPl": "rows",
+   "g": 20
+  }
+ },
+ {
+  "code": 4597,
+  "sml": 91702010,
+  "g": "sweets",
+  "fk": "mz4597",
+  "he": "סוכריות טופי חמאה",
+  "heFull": "סוכריות טופי חמאה",
+  "en": "Candy, butterscotch morsels",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "חופן",
+   "hePl": "חופנים",
+   "en": "handful",
+   "enPl": "handfuls",
+   "g": 20
+  }
+ },
+ {
+  "code": 8660,
+  "sml": 91705409,
+  "g": "sweets",
+  "fk": "mz8660",
+  "he": "שוקולד לבן, כרמית",
+  "heFull": "שוקולד לבן, כרמית",
+  "en": "Chocolate, white, Carmit",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "שורה",
+   "hePl": "שורות",
+   "en": "row",
+   "enPl": "rows",
+   "g": 20
+  }
+ },
+ {
+  "code": 4764,
+  "sml": 91745009,
+  "g": "sweets",
+  "fk": "mz4764",
+  "he": "סוכריות ג'לי, עלית",
+  "heFull": "סוכריות ג'לי, עלית",
+  "en": "Candy, jellybeans, Elite",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "חופן",
+   "hePl": "חופנים",
+   "en": "handful",
+   "enPl": "handfuls",
+   "g": 20
+  }
+ },
+ {
+  "code": 4646,
+  "sml": 91705020,
+  "g": "sweets",
+  "fk": "mz4646",
+  "he": "שוקולד חלב עם דגנים",
+  "heFull": "שוקולד חלב עם דגנים",
+  "en": "Chocolate, milk, with cereal",
+  "cat": "מעובד",
+  "vis": "meat",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "שורה",
+   "hePl": "שורות",
+   "en": "row",
+   "enPl": "rows",
+   "g": 20
+  }
+ },
+ {
+  "code": 4654,
+  "sml": 91705060,
+  "g": "sweets",
+  "fk": "mz4654",
+  "he": "שוקולד חלב עם שקדים",
+  "heFull": "שוקולד חלב עם שקדים",
+  "en": "Chocolate, milk, with almonds",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "שורה",
+   "hePl": "שורות",
+   "en": "row",
+   "enPl": "rows",
+   "g": 20
+  }
+ },
+ {
+  "code": 4679,
+  "sml": 91705410,
+  "g": "sweets",
+  "fk": "mz4679",
+  "he": "שוקולד לבן עם שקדים",
+  "heFull": "שוקולד לבן עם שקדים",
+  "en": "Chocolate, white, with almonds",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "שורה",
+   "hePl": "שורות",
+   "en": "row",
+   "enPl": "rows",
+   "g": 20
+  }
+ },
+ {
+  "code": 4778,
+  "sml": 91760000,
+  "g": "sweets",
+  "fk": "mz4778",
+  "he": "סוכריות טופי פשוטות",
+  "heFull": "סוכריות טופי פשוטות",
+  "en": "Candy, toffee, plain",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "חופן",
+   "hePl": "חופנים",
+   "en": "handful",
+   "enPl": "handfuls",
+   "g": 20
+  }
+ },
+ {
+  "code": 4656,
+  "sml": 91705070,
+  "g": "sweets",
+  "fk": "mz4656",
+  "he": "שוקולד חלב עם בוטנים",
+  "heFull": "שוקולד חלב עם בוטנים",
+  "en": "Chocolate, milk, with peanuts",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "peanut"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "שורה",
+   "hePl": "שורות",
+   "en": "row",
+   "enPl": "rows",
+   "g": 20
+  }
+ },
+ {
+  "code": 4768,
+  "sml": 91745039,
+  "g": "sweets",
+  "fk": "mz4768",
+  "he": "סוכריות מנטוס MENTOS",
+  "heFull": "סוכריות מנטוס MENTOS",
+  "en": "Candy, Mentos",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "חופן",
+   "hePl": "חופנים",
+   "en": "handful",
+   "enPl": "handfuls",
+   "g": 20
+  }
+ },
+ {
+  "code": 4776,
+  "sml": 91746100,
+  "g": "sweets",
+  "fk": "mz4776",
+  "he": "סוכריות M&M's שוקולד",
+  "heFull": "סוכריות M&M's שוקולד",
+  "en": "Candy, M&M's Milk Chocolate Candies",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "שורה",
+   "hePl": "שורות",
+   "en": "row",
+   "enPl": "rows",
+   "g": 20
+  }
+ },
+ {
+  "code": 4600,
+  "sml": 91703030,
+  "g": "sweets",
+  "fk": "mz4600",
+  "he": "סוכריות קרמל עם אגוזים",
+  "heFull": "סוכריות קרמל עם אגוזים",
+  "en": "Candy, caramel, with nuts",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "חופן",
+   "hePl": "חופנים",
+   "en": "handful",
+   "enPl": "handfuls",
+   "g": 20
+  }
+ },
+ {
+  "code": 4866,
+  "sml": 92511010,
+  "g": "drinks",
+  "fk": "mz4866",
+  "he": "משקה קל, לימונדה",
+  "heFull": "משקה קל, לימונדה",
+  "en": "Fruit drink, lemonade",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4868,
+  "sml": 92511029,
+  "g": "drinks",
+  "fk": "mz4868",
+  "he": "משקה לימונדה, גניר",
+  "heFull": "משקה לימונדה, גניר",
+  "en": "Fruit drink, lemonade, Ganir",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4864,
+  "sml": 92511000,
+  "g": "drinks",
+  "fk": "mz4864",
+  "he": "משקה לימונדה, תרכיז קפוא",
+  "heFull": "משקה לימונדה, תרכיז קפוא",
+  "en": "Soft drink, lemonade, frozen concentrate",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4845,
+  "sml": 92410340,
+  "g": "drinks",
+  "fk": "mz4845",
+  "he": "משקה קל, קולה, נטול קפאין",
+  "heFull": "משקה קל, קולה, נטול קפאין",
+  "en": "Soft drink, cola-type, decaffeinated",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 8649,
+  "sml": 92511039,
+  "g": "drinks",
+  "fk": "mz8649",
+  "he": "משקה, לימונדה סחוט, פריגת",
+  "heFull": "משקה, לימונדה סחוט, פריגת",
+  "en": "Fruit drink, lemonade, Prigat",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4831,
+  "sml": 92301119,
+  "g": "drinks",
+  "fk": "mz4831",
+  "he": "משקה קל, תה קר, פיוז, גת, קוקה קולה",
+  "heFull": "משקה קל, תה קר, פיוז, גת, קוקה קולה",
+  "en": "Soft drink, ice tea, Fuze",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4861,
+  "sml": 92510950,
+  "g": "drinks",
+  "fk": "mz4861",
+  "he": "משקה קל, גויאבה",
+  "heFull": "משקה קל, גויאבה",
+  "en": "Soft drink, guava",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4857,
+  "sml": 92510820,
+  "g": "drinks",
+  "fk": "mz4857",
+  "he": "משקה קל, מיץ ענבים",
+  "heFull": "משקה קל, מיץ ענבים",
+  "en": "Soft drink, grape-flavored",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4875,
+  "sml": 92511310,
+  "g": "drinks",
+  "fk": "mz4875",
+  "he": "מיץ אננס 100% סחוט",
+  "heFull": "מיץ אננס 100% סחוט",
+  "en": "Juice, pineapple",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4891,
+  "sml": 92530229,
+  "g": "drinks",
+  "fk": "mz4891",
+  "he": "משקה קל מנגו, פריגת",
+  "heFull": "משקה קל מנגו, פריגת",
+  "en": "Soft drink, mango, Prigat",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4853,
+  "sml": 92410610,
+  "g": "drinks",
+  "fk": "mz4853",
+  "he": "משקה קל, גינג'ר אייל",
+  "heFull": "משקה קל, גינג'ר אייל",
+  "en": "Soft drink, ginger ale",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 8256,
+  "sml": 92530510,
+  "g": "drinks",
+  "fk": "mz8256",
+  "he": "מיץ חמוציות, קוקטייל",
+  "heFull": "מיץ חמוציות, קוקטייל",
+  "en": "Juice, cranberry, cocktail",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4893,
+  "sml": 92530249,
+  "g": "drinks",
+  "fk": "mz4893",
+  "he": "משקה קל תפוחים, פריגת",
+  "heFull": "משקה קל תפוחים, פריגת",
+  "en": "Soft drink, apple, Prigat",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 4856,
+  "sml": 92510619,
+  "g": "drinks",
+  "fk": "mz4856",
+  "he": "משקה קל אשכולית, פריגת",
+  "heFull": "משקה קל אשכולית, פריגת",
+  "en": "Soft drink, grapefruit, Prigat",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 8546,
+  "sml": 92560030,
+  "g": "drinks",
+  "fk": "mz8546",
+  "he": "משקה אנרגיה, טעמי פירות",
+  "heFull": "משקה אנרגיה, טעמי פירות",
+  "en": "Energy drink, fruit flavored",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🧃",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "glass",
+   "enPl": "glasss",
+   "g": 240
+  }
+ },
+ {
+  "code": 1887,
+  "sml": 43103109,
+  "g": "salads",
+  "fk": "mz1887",
+  "he": "סלט טחינה",
+  "heFull": "סלט טחינה",
+  "en": "Tahini salad",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 8368,
+  "sml": 74207049,
+  "g": "salads",
+  "fk": "mz8368",
+  "he": "סלט מטבוחה, צבר",
+  "heFull": "סלט מטבוחה, צבר",
+  "en": "Salad, matbucha, spicy tomato and peppers",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 4254,
+  "sml": 75500258,
+  "g": "salads",
+  "fk": "mz4254",
+  "he": "סלט סלק עם מיונז",
+  "heFull": "סלט סלק עם מיונז",
+  "en": "Salad, beet, with mayonnaise",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 4202,
+  "sml": 75412048,
+  "g": "salads",
+  "fk": "mz4202",
+  "he": "סלט חצילים במיונז",
+  "heFull": "סלט חצילים במיונז",
+  "en": "Salad, eggplant with mayonnaise, homemade",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 9777,
+  "sml": 74207028,
+  "g": "salads",
+  "fk": "mz9777",
+  "he": "סלט מטבוחה בשמן זית",
+  "heFull": "סלט מטבוחה בשמן זית",
+  "en": "Salad, matbucha, with olive oil",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3533,
+  "sml": 71603009,
+  "g": "salads",
+  "fk": "mz3533",
+  "he": "סלט תפוחי אדמה, אחלה",
+  "heFull": "סלט תפוחי אדמה, אחלה",
+  "en": "Salad, potato, Achla",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3641,
+  "sml": 73102239,
+  "g": "salads",
+  "fk": "mz3641",
+  "he": "סלט גזר מרוקאי, אחלה",
+  "heFull": "סלט גזר מרוקאי, אחלה",
+  "en": "Salad, carrot, Moroccan",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3880,
+  "sml": 75142508,
+  "g": "salads",
+  "fk": "mz3880",
+  "he": "סלט מלפפונים ביוגורט",
+  "heFull": "סלט מלפפונים ביוגורט",
+  "en": "Salad, cucumbers in yoghurt",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 1889,
+  "sml": 43103118,
+  "g": "salads",
+  "fk": "mz1889",
+  "he": "סלט טחינה ירוקה, ביתי",
+  "heFull": "סלט טחינה ירוקה, ביתי",
+  "en": "Tahini, green sald",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 4208,
+  "sml": 75412079,
+  "g": "salads",
+  "fk": "mz4208",
+  "he": "סלט חציל על האש, שמיר",
+  "heFull": "סלט חציל על האש, שמיר",
+  "en": "Salad, eggplant, grilled",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 8366,
+  "sml": 43103169,
+  "g": "salads",
+  "fk": "mz8366",
+  "he": "סלט טחינה, בלאדי, צבר",
+  "heFull": "סלט טחינה, בלאדי, צבר",
+  "en": "Tahini salad, baladi, Tzabar",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3878,
+  "sml": 75141459,
+  "g": "salads",
+  "fk": "mz3878",
+  "he": "סלט כרוב קולסלאו, שמיר",
+  "heFull": "סלט כרוב קולסלאו, שמיר",
+  "en": "Salad, coleslaw, Shamir",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 4219,
+  "sml": 75412139,
+  "g": "salads",
+  "fk": "mz4219",
+  "he": "סלט חצילים רומני, מיקי",
+  "heFull": "סלט חצילים רומני, מיקי",
+  "en": "Salad, eggplant, spicy",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 8424,
+  "sml": 75412029,
+  "g": "salads",
+  "fk": "mz8424",
+  "he": "סלט, חציל בטחינה, מיקי",
+  "heFull": "סלט, חציל בטחינה, מיקי",
+  "en": "Salad, eggplant in tahini, Miki",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 8947,
+  "sml": 75412159,
+  "g": "salads",
+  "fk": "mz8947",
+  "he": "סלט חציל סלוניקי, שמיר",
+  "heFull": "סלט חציל סלוניקי, שמיר",
+  "en": "Salad, eggplant, Saloniki style",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3681,
+  "sml": 74207008,
+  "g": "salads",
+  "fk": "mz3681",
+  "he": "סלט מטבוחה עם שמן קנולה",
+  "heFull": "סלט מטבוחה עם שמן קנולה",
+  "en": "Salad, matbucha, with canola oil",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 4200,
+  "sml": 75412038,
+  "g": "salads",
+  "fk": "mz4200",
+  "he": "סלט חצילים קלויים בטחינה",
+  "heFull": "סלט חצילים קלויים בטחינה",
+  "en": "Salad, eggplant, grilled",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3968,
+  "sml": 75216418,
+  "g": "salads",
+  "fk": "mz3968",
+  "he": "סלט תירס עם פטריות ומיונז",
+  "heFull": "סלט תירס עם פטריות ומיונז",
+  "en": "Salad, corn with mushrooms and mayonnaise",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 4209,
+  "sml": 75412089,
+  "g": "salads",
+  "fk": "mz4209",
+  "he": "סלט חצילים בטחינה, שמיר/צבר",
+  "heFull": "סלט חצילים בטחינה, שמיר/צבר",
+  "en": "Salad, eggplant in tahini, Tzabar/Shamir",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3874,
+  "sml": 75141409,
+  "g": "salads",
+  "fk": "mz3874",
+  "he": "סלט כרוב אדום במיונז, שטראוס",
+  "heFull": "סלט כרוב אדום במיונז, שטראוס",
+  "en": "Salad, cabbage, red",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3971,
+  "sml": 75216458,
+  "g": "salads",
+  "fk": "mz3971",
+  "he": "סלט תירס עם גזר, פלפל ומיונז",
+  "heFull": "סלט תירס עם גזר, פלפל ומיונז",
+  "en": "Salad, corn with carrots, peppers and mayonnaise",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 9325,
+  "sml": 75141138,
+  "g": "salads",
+  "fk": "mz9325",
+  "he": "סלט כרוב גזר ובצל בשמן קנולה",
+  "heFull": "סלט כרוב גזר ובצל בשמן קנולה",
+  "en": "Salad, cabbage, carrot with onion and canola oil",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3536,
+  "sml": 71604009,
+  "g": "salads",
+  "fk": "mz3536",
+  "he": "סלט תפוחי אדמה במיונז, שטראוס",
+  "heFull": "סלט תפוחי אדמה במיונז, שטראוס",
+  "en": "Salad, potato, in mayonnaise",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3865,
+  "sml": 75141078,
+  "g": "salads",
+  "fk": "mz3865",
+  "he": "סלט כרוב עם בצל ירוק ושמן זית",
+  "heFull": "סלט כרוב עם בצל ירוק ושמן זית",
+  "en": "Salad, cabbage with green onion, with olive oil",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3872,
+  "sml": 75141309,
+  "g": "salads",
+  "fk": "mz3872",
+  "he": "סלט כרוב לבן, כרוב סיני, מיקי",
+  "heFull": "סלט כרוב לבן, כרוב סיני, מיקי",
+  "en": "Salad, cabbage, white/Chinese",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3858,
+  "sml": 75141019,
+  "g": "salads",
+  "fk": "mz3858",
+  "he": "סלט כרוב עם מיונז, שוודי, מיקי",
+  "heFull": "סלט כרוב עם מיונז, שוודי, מיקי",
+  "en": "Salad, cabbage, in mayonnaise",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3815,
+  "sml": 75115038,
+  "g": "salads",
+  "fk": "mz3815",
+  "he": "סלט פטריות טריות עם ביצה ומיונז",
+  "heFull": "סלט פטריות טריות עם ביצה ומיונז",
+  "en": "Salad, mushroom (fresh) with egg and mayonnaise",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3862,
+  "sml": 75141048,
+  "g": "salads",
+  "fk": "mz3862",
+  "he": "סלט כרוב עם מיץ לימון ושמן סויה",
+  "heFull": "סלט כרוב עם מיץ לימון ושמן סויה",
+  "en": "Salad, cabbage with lemon juice, with soy oil",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3875,
+  "sml": 75141429,
+  "g": "salads",
+  "fk": "mz3875",
+  "he": "סלט כרוב אדום במיונז, צבר, שמיר",
+  "heFull": "סלט כרוב אדום במיונז, צבר, שמיר",
+  "en": "Salad, red cabbage and mayonnaise, Tzabar/Shamir",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 4041,
+  "sml": 75226159,
+  "g": "salads",
+  "fk": "mz4041",
+  "he": "סלט פלפלים צלויים, אחלה, שטראוס",
+  "heFull": "סלט פלפלים צלויים, אחלה, שטראוס",
+  "en": "Salad, red peppers, roasted",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 4466,
+  "sml": 83107000,
+  "g": "spreads",
+  "fk": "mz4466",
+  "he": "מיונז רגיל",
+  "heFull": "מיונז רגיל",
+  "en": "Mayonnaise, regular",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4468,
+  "sml": 83107009,
+  "g": "spreads",
+  "fk": "mz4468",
+  "he": "מיונז, תלמה, אסם",
+  "heFull": "מיונז, תלמה, אסם",
+  "en": "Mayonnaise, Telma/Osem",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4476,
+  "sml": 83110009,
+  "g": "spreads",
+  "fk": "mz4476",
+  "he": "ממרח סנדויץ, תלמה",
+  "heFull": "ממרח סנדויץ, תלמה",
+  "en": "Spread, sandwich, Telma",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4469,
+  "sml": 83107029,
+  "g": "spreads",
+  "fk": "mz4469",
+  "he": "מיונז אמיתי, שופרסל",
+  "heFull": "מיונז אמיתי, שופרסל",
+  "en": "Mayonnaise, Shufersal",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4473,
+  "sml": 83108109,
+  "g": "spreads",
+  "fk": "mz4473",
+  "he": "מיונז, כמויונז, תלמה",
+  "heFull": "מיונז, כמויונז, תלמה",
+  "en": "Mayonnaise, energy-reduced, Telma",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4472,
+  "sml": 83108108,
+  "g": "spreads",
+  "fk": "mz4472",
+  "he": "מיונז משמן קנולה ביתי",
+  "heFull": "מיונז משמן קנולה ביתי",
+  "en": "Mayonnaise from canola oil, homemade",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4470,
+  "sml": 83107039,
+  "g": "spreads",
+  "fk": "mz4470",
+  "he": "מיונז משמן קנולה, תלמה",
+  "heFull": "מיונז משמן קנולה, תלמה",
+  "en": "Mayonnaise, from canola oil, Telma",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4483,
+  "sml": 83204029,
+  "g": "spreads",
+  "fk": "mz4483",
+  "he": "מיונז, לייט, הלמנס, תלמה",
+  "heFull": "מיונז, לייט, הלמנס, תלמה",
+  "en": "Mayonnaise, light, Hellmann's/Telma",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg"
+  ],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4485,
+  "sml": 83204049,
+  "g": "spreads",
+  "fk": "mz4485",
+  "he": "ממרח מיוקל 5% שומן, תלמה",
+  "heFull": "ממרח מיוקל 5% שומן, תלמה",
+  "en": "Spread, mayonnaise type, 5% fat",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4412,
+  "sml": 81104059,
+  "g": "spreads",
+  "fk": "mz4412",
+  "he": "ממרח משמן זית, אוליביה, ויקול",
+  "heFull": "ממרח משמן זית, אוליביה, ויקול",
+  "en": "Spread, olive oil, Olivia/Vicol",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4427,
+  "sml": 81302050,
+  "g": "spreads",
+  "fk": "mz4427",
+  "he": "רוטב טרטר",
+  "heFull": "רוטב טרטר",
+  "en": "Sauce, tartar",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4429,
+  "sml": 81302060,
+  "g": "spreads",
+  "fk": "mz4429",
+  "he": "רוטב חזרת",
+  "heFull": "רוטב חזרת",
+  "en": "Sauce, horseradish",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4484,
+  "sml": 83204039,
+  "g": "spreads",
+  "fk": "mz4484",
+  "he": "ממרח מיוקל 5% שומן, משמן זית, תלמה",
+  "heFull": "ממרח מיוקל 5% שומן, משמן זית, תלמה",
+  "en": "Spread, mayonnaise type, from olive oil",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4463,
+  "sml": 83105500,
+  "g": "spreads",
+  "fk": "mz4463",
+  "he": "רוטב דבש וחרדל",
+  "heFull": "רוטב דבש וחרדל",
+  "en": "Salad dressing, honey mustard",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 4461,
+  "sml": 83100108,
+  "g": "spreads",
+  "fk": "mz4461",
+  "he": "רוטב ויניגרט ביתי",
+  "heFull": "רוטב ויניגרט ביתי",
+  "en": "Salad dressing, vinaigrette, homemade",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🫙",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 15
+  }
+ },
+ {
+  "code": 3984,
+  "sml": 75217569,
+  "g": "plantmeat",
+  "fk": "mz3984",
+  "he": "חטיפי תירס, טבעול",
+  "heFull": "חטיפי תירס, טבעול",
+  "en": "Corn, nuggets, Tivall",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 1790,
+  "sml": 41802009,
+  "g": "plantmeat",
+  "fk": "mz1790",
+  "he": "טחון צמחוני, טבעול",
+  "heFull": "טחון צמחוני, טבעול",
+  "en": "Meat substitute, ground, Tivall",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 4185,
+  "sml": 75409089,
+  "g": "plantmeat",
+  "fk": "mz4185",
+  "he": "חטיפי כרובית, טבעול",
+  "heFull": "חטיפי כרובית, טבעול",
+  "en": "Cauliflower, nuggets, Tivall",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 4151,
+  "sml": 75340089,
+  "g": "plantmeat",
+  "fk": "mz4151",
+  "he": "קציצות קישואים, טבעול",
+  "heFull": "קציצות קישואים, טבעול",
+  "en": "Zucchini, patties, Tivall",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten",
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 80
+  }
+ },
+ {
+  "code": 9768,
+  "sml": 41818129,
+  "g": "plantmeat",
+  "fk": "mz9768",
+  "he": "שווארמה מן הצומח, טבעול",
+  "heFull": "שווארמה מן הצומח, טבעול",
+  "en": "Shawarma, vegetarian, Tivall",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 3978,
+  "sml": 75216559,
+  "g": "plantmeat",
+  "fk": "mz3978",
+  "he": "שניצל תירס, זוגלובק/ טבעול",
+  "heFull": "שניצל תירס, זוגלובק/ טבעול",
+  "en": "Corn, shnitzel, Tivall/Soglowek",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten",
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 100
+  }
+ },
+ {
+  "code": 8860,
+  "sml": 41811849,
+  "g": "plantmeat",
+  "fk": "mz8860",
+  "he": "קציצות עדשים כתומות, טבעול",
+  "heFull": "קציצות עדשים כתומות, טבעול",
+  "en": "Lentils, orange,  patties",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "קציצה",
+   "hePl": "קציצות",
+   "en": "patty",
+   "enPl": "patties",
+   "g": 80
+  }
+ },
+ {
+  "code": 8871,
+  "sml": 75216539,
+  "g": "plantmeat",
+  "fk": "mz8871",
+  "he": "שניצל תירס ללא גלוטן, טבעול",
+  "heFull": "שניצל תירס ללא גלוטן, טבעול",
+  "en": "Corn, shnitzel, gluten-free",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten",
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 100
+  }
+ },
+ {
+  "code": 1800,
+  "sml": 41811919,
+  "g": "plantmeat",
+  "fk": "mz1800",
+  "he": "שניצל מן הצומח, סנפרוסט, טבעול",
+  "heFull": "שניצל מן הצומח, סנפרוסט, טבעול",
+  "en": "Shnitzel, vegetarian, Tivall/Sunfrost",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten",
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 100
+  }
+ },
+ {
+  "code": 8868,
+  "sml": 41812049,
+  "g": "plantmeat",
+  "fk": "mz8868",
+  "he": "קבב מן הצומח, מופחת שומן/99, טבעול",
+  "heFull": "קבב מן הצומח, מופחת שומן/99, טבעול",
+  "en": "Kabob, vegetarian, reduced fat/99",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 1810,
+  "sml": 41812029,
+  "g": "plantmeat",
+  "fk": "mz1810",
+  "he": "שניצל מן הצומח מופחת שומן/99, טבעול",
+  "heFull": "שניצל מן הצומח מופחת שומן/99, טבעול",
+  "en": "Shnitzel, vegetarian, reduced fat/99",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten",
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "שניצל",
+   "hePl": "שניצלים",
+   "en": "schnitzel",
+   "enPl": "schnitzels",
+   "g": 100
+  }
+ },
+ {
+  "code": 4189,
+  "sml": 75409119,
+  "g": "plantmeat",
+  "fk": "mz4189",
+  "he": "חטיפי ברוקולי עם נגיעות גבינה, טבעול",
+  "heFull": "חטיפי ברוקולי עם נגיעות גבינה, טבעול",
+  "en": "Broccoli, nuggets with cheese, Tivall",
+  "cat": "מעובד",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "soy"
+  ],
+  "upf": true,
+  "emoji": "🌱",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 100
+  }
+ },
+ {
+  "code": 3030,
+  "sml": 58126219,
+  "g": "ready",
+  "fk": "mz3030",
+  "he": "ג'חנון תימני אפוי",
+  "heFull": "ג'חנון תימני אפוי",
+  "en": "Jachnun, Yemenite dish, baked",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍕",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 110
+  }
+ },
+ {
+  "code": 9860,
+  "sml": 58124259,
+  "g": "ready",
+  "fk": "mz9860",
+  "he": "בורקס פיצה, מעדנות",
+  "heFull": "בורקס פיצה, מעדנות",
+  "en": "Burekas, pizza filling, Maadanot",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "משולש",
+   "hePl": "משולשים",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 2915,
+  "sml": 58106238,
+  "g": "ready",
+  "fk": "mz2915",
+  "he": "פיצה בסיסית עם תירס",
+  "heFull": "פיצה בסיסית עם תירס",
+  "en": "Pizza with corn, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "משולש",
+   "hePl": "משולשים",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 2988,
+  "sml": 58124239,
+  "g": "ready",
+  "fk": "mz2988",
+  "he": "בורקס גבינה, שופרסל",
+  "heFull": "בורקס גבינה, שופרסל",
+  "en": "Burekas, cheese filling, Shufersal",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍕",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 100
+  }
+ },
+ {
+  "code": 2914,
+  "sml": 58106228,
+  "g": "ready",
+  "fk": "mz2914",
+  "he": "פיצה בסיסית עם זיתים",
+  "heFull": "פיצה בסיסית עם זיתים",
+  "en": "Pizza, with olives, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "משולש",
+   "hePl": "משולשים",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 3025,
+  "sml": 58126148,
+  "g": "ready",
+  "fk": "mz3025",
+  "he": "מלאווח מטוגן בשמן קנולה",
+  "heFull": "מלאווח מטוגן בשמן קנולה",
+  "en": "Melawech, fried in canola oil, homemade",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍕",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 110
+  }
+ },
+ {
+  "code": 2997,
+  "sml": 58124298,
+  "g": "ready",
+  "fk": "mz2997",
+  "he": "בורקס בצק עלים במילוי פיצה",
+  "heFull": "בורקס בצק עלים במילוי פיצה",
+  "en": "Burekas, puff pastry, pizza filling",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "משולש",
+   "hePl": "משולשים",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 2919,
+  "sml": 58106278,
+  "g": "ready",
+  "fk": "mz2919",
+  "he": "פיצה ללא גבינה עם פלפל אדום",
+  "heFull": "פיצה ללא גבינה עם פלפל אדום",
+  "en": "Pizza without cheese, with red peppers, homemade",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "משולש",
+   "hePl": "משולשים",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 8641,
+  "sml": 58124479,
+  "g": "ready",
+  "fk": "mz8641",
+  "he": "בורקס פילו תרד, קפוא, מעדנות",
+  "heFull": "בורקס פילו תרד, קפוא, מעדנות",
+  "en": "Burekas, phyllo pastry, spinach filling",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 100
+  }
+ },
+ {
+  "code": 2911,
+  "sml": 58106119,
+  "g": "ready",
+  "fk": "mz2911",
+  "he": "פיצה, מוכנה לאפיה, מעדנות דקו",
+  "heFull": "פיצה, מוכנה לאפיה, מעדנות דקו",
+  "en": "Pizza, ready to bake, Maadanot Deko",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "משולש",
+   "hePl": "משולשים",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 8537,
+  "sml": 58106129,
+  "g": "ready",
+  "fk": "mz8537",
+  "he": "פיצה משפחתית מקמח מלא, מעדנות",
+  "heFull": "פיצה משפחתית מקמח מלא, מעדנות",
+  "en": "Pizza, whole-wheat, family size",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "משולש",
+   "hePl": "משולשים",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 9590,
+  "sml": 58124299,
+  "g": "ready",
+  "fk": "mz9590",
+  "he": "בורקס פילו פיצה, קפוא, מעדנות",
+  "heFull": "בורקס פילו פיצה, קפוא, מעדנות",
+  "en": "Burekas, phyllo pastry,  pizza filling",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "משולש",
+   "hePl": "משולשים",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 2983,
+  "sml": 58124208,
+  "g": "ready",
+  "fk": "mz2983",
+  "he": "בורקס בצק שמרים עם גבינה מלוחה",
+  "heFull": "בורקס בצק שמרים עם גבינה מלוחה",
+  "en": "Burekas, yeast pastry, with salty cheese",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍕",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 100
+  }
+ },
+ {
+  "code": 2993,
+  "sml": 58124269,
+  "g": "ready",
+  "fk": "mz2993",
+  "he": "בורקס פטריות, לאפיה, יעל אופרה",
+  "heFull": "בורקס פטריות, לאפיה, יעל אופרה",
+  "en": "Burekas, with mushroom filling, for baking",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍕",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 100
+  }
+ },
+ {
+  "code": 8634,
+  "sml": 58124379,
+  "g": "ready",
+  "fk": "mz8634",
+  "he": "בורקס פילו גבינה, קפוא, מעדנות",
+  "heFull": "בורקס פילו גבינה, קפוא, מעדנות",
+  "en": "Burekas, phyllo pastry, cheese filling",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": true,
+  "emoji": "🍕",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 100
+  }
+ }
+]
