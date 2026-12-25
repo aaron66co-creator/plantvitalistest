@@ -10,7 +10,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FULL = process.argv.includes("--quick") ? 0 : 2; // --quick: בלי הסגנון המלא (איטי)
 const src = readFileSync(path.join(root, "src/App.jsx"), "utf8") +
-  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS,omniPlanFill,omniNutsSeedsWeek,isBakeBreadFk,bakeUnitG,SENS_GROUPS};\n";
+  "\nexport const __t={generateSimpleWeekPlan,generateWeekPlan,FDB,TEMP_FDB,DEF_RECIPES,recipeToFdbEntry,resolveHealthProfile,getDRI,ingNut,calcTDEE,goalPctOf,displayUnit,displayQtyG,recipeCatOfFk,RECIPE_ONLY_FKS,omniPlanFill,omniNutsSeedsWeek,isBakeBreadFk,bakeUnitG,SENS_GROUPS,simpleAnimalSubsWeek};\n";
 const out = buildSync({ stdin: { contents: src, loader: "jsx", resolveDir: path.join(root, "src") }, bundle: true, write: false, format: "cjs", platform: "node",
   external: ["react", "react-dom"], logLevel: "silent", define: { "import.meta.env": JSON.stringify({ VITE_VARIANT: process.env.VITE_VARIANT || "" }) } });
 globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -112,6 +112,29 @@ console.log("🔎 בדיקת תפריטים — סגנון פשוט");
       const hit = ex.has(it.fk) ? it.fk : ((T.TEMP_FDB[it.fk] || {})._ings || []).map(i => i.fk).find(f => ex.has(f));
       if (hit) { bad++; fail(`רגישות ${T.SENS_GROUPS[k].he}: ${d}.${mk} — ${(T.FDB[hit] || {}).he || hit}${hit !== it.fk ? ` (בתוך ${(T.TEMP_FDB[it.fk] || {}).he || it.fk})` : ""}`); } } } }
   console.log(`  ${bad ? "✗" : "✓"} אלרגיות ורגישויות — חלבון החלב, ביצים, סלרי, פול, לקטוז: ${bad ? bad + " חריגות" : "אין מזון מוחרג בתפריט"}`); }
+// אוכל/ת הכל — שבוע שרובו מן החי (ביניים צמחית אחת בלבד): נתרן, שומן רווי, כולסטרול, קלוריות וחלבון (בשלב זה — אזהרות, לא כשל)
+{ let w0 = 0, days = 0; const sum = { kcal: 0, na: 0, sf: 0, ch: 0, pr: 0 }, over = { na: 0, sf: 0, ch: 0, k: 0 };
+  for (const p0 of PROFILES.slice(0, 3)) { const p = { ...p0, medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
+    const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee))); const own = (d, mk) => !(d === 0 && mk === "snack");
+    const W = T.generateSimpleWeekPlan(tgt, T.DEF_RECIPES, dri, p.weight, hp, new Set(), { alaMin: p.sex === "male" ? 1.6 : 1.1 });
+    const w1 = Object.fromEntries(Object.entries(W).map(([k, d]) => [k, /^d\d$/.test(k) ? Object.fromEntries(MEALS.map(mk => [mk, own(+k.slice(1), mk) ? [] : d[mk] || []])) : d]));
+    const w2 = T.omniNutsSeedsWeek(T.omniPlanFill(w1, own, tgt, new Set(), false, true), fk => !!T.FDB[fk]);
+    for (const [k, d] of Object.entries(w2)) { if (!/^d\d$/.test(k)) continue; days++; const t = MEALS.flatMap(mk => d[mk] || []).reduce((a, it) => { const n = T.ingNut(it.fk, it.g, it.soaked); for (const [x, y] of [["kcal", "kcal"], ["na", "sodium"], ["sf", "satFat"], ["ch", "cholesterol"], ["pr", "protein"]]) a[x] += n[y] || 0; return a; }, { kcal: 0, na: 0, sf: 0, ch: 0, pr: 0 });
+      Object.keys(sum).forEach(x => sum[x] += t[x]);
+      if (t.na > hp.sodiumMax * 1.02) { over.na++; warn(`${p.n} ${k} (רוב מן החי): נתרן ${Math.round(t.na)} מעל ${hp.sodiumMax}`); }
+      if (t.kcal > 0 && t.sf * 9 / t.kcal > 0.10) { over.sf++; warn(`${p.n} ${k} (רוב מן החי): שומן רווי ${(t.sf * 9 / t.kcal * 100).toFixed(1)}% מהקלוריות`); }
+      if (t.ch > 300) { over.ch++; warn(`${p.n} ${k} (רוב מן החי): כולסטרול ${Math.round(t.ch)} מ״ג`); }
+      if (Math.abs(t.kcal - tgt) > tgt * 0.1) { over.k++; warn(`${p.n} ${k} (רוב מן החי): ${Math.round(t.kcal)} קק״ל מול ${tgt}`); } } }
+  w0 = over.na + over.sf + over.ch + over.k;
+  console.log(`  ${w0 ? "!" : "✓"} רוב מן החי (${days} ימים): ממוצע ${Math.round(sum.kcal / days)} קק״ל, חלבון ${Math.round(sum.pr / days)} גר׳, נתרן ${Math.round(sum.na / days)}, שומן רווי ${(sum.sf * 9 / sum.kcal * 100).toFixed(1)}%, כולסטרול ${Math.round(sum.ch / days)}${w0 ? ` · ימים חריגים: נתרן ${over.na}, שומן רווי ${over.sf}, כולסטרול ${over.ch}, קלוריות ${over.k}` : ""}`); }
+// צמחוני/ת עם "יותר חלב וביצים": מוצר חלב או ביצה ברוב הארוחות (לפחות 70%; בלי האפשרות — כ-43%), קלוריות ביעד
+{ let meals = 0, withA = 0, kOut = 0; const p = { ...PROFILES[0], medical: ["none"] }; const hp = T.resolveHealthProfile(p); const dri = T.getDRI(p.age, p.sex, false); dri._naCap = hp.sodiumMax;
+  const tdee = T.calcTDEE(p.height, p.weight, p.age, p.sex, p.activity); const tgt = Math.round(tdee * (1 + T.goalPctOf(p, tdee)));
+  for (let r = 0; r < 2; r++) { const W = T.simpleAnimalSubsWeek(T.generateSimpleWeekPlan(tgt, T.DEF_RECIPES, dri, p.weight, hp, new Set(), { alaMin: 1.1 }), new Set(), null, false, true);
+    for (const [k, d] of Object.entries(W)) { if (!/^d\d$/.test(k)) continue; let kc = 0; for (const mk of MEALS) { const a = d[mk] || []; meals++; if (a.some(it => (T.FDB[it.fk] || {}).cat === "מן החי")) withA++; kc += a.reduce((t, it) => t + (T.ingNut(it.fk, it.g, it.soaked).kcal || 0), 0); }
+      if (Math.abs(kc - tgt) > tgt * 0.08) { kOut++; warn(`יותר חלב וביצים ${k}: ${Math.round(kc)} קק״ל מול ${tgt}`); } } }
+  const share = withA / meals; if (share < 0.7) fail(`יותר חלב וביצים: רק ${Math.round(share * 100)}% מהארוחות עם חלב או ביצים`);
+  console.log(`  ${share >= 0.7 && !kOut ? "✓" : "!"} יותר חלב וביצים: ${Math.round(share * 100)}% מהארוחות עם חלב או ביצים${kOut ? ` · ימים מחוץ ליעד ${kOut}` : ""}`); }
 PROFILES.forEach(p => checkWeek(p.n, { ...p }, "simple"));
 if (FULL) { console.log("🔎 סגנון מלא"); PROFILES.slice(0, FULL).forEach(p => checkWeek(p.n, { ...p }, "full")); }
 console.log(fails ? `\n❌ ${fails} כשלים, ${warns} אזהרות` : `\n✅ הכל תקין (${warns} אזהרות${warns && !process.argv.includes("-v") ? " — פירוט: -v" : ""})`);
