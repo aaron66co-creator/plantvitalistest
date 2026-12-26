@@ -9628,5 +9628,90 @@
    "enPl": "pieces",
    "g": 100
   }
+ },
+ {
+  "code": 4500,
+  "g": "sweets",
+  "fk": "mz4500",
+  "he": "סוכר לבן",
+  "heFull": "סוכר, לבן, רגיל או קוביות",
+  "en": "White sugar",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍬",
+  "unit": {
+   "he": "כפית",
+   "hePl": "כפיות",
+   "en": "tsp",
+   "enPl": "tsp",
+   "g": 5
+  }
+ },
+ {
+  "code": 4567,
+  "g": "spreads",
+  "fk": "mz4567",
+  "he": "ממרח שוקולד (פרווה)",
+  "heFull": "ממרח שוקולד, פרווה, השחר העולה",
+  "en": "Chocolate spread (pareve)",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🍫",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 20
+  }
+ },
+ {
+  "code": 3075,
+  "g": "ready",
+  "fk": "mz3075",
+  "he": "קוגל אטריות מתוק",
+  "heFull": "קוגל אטריות מתוק, פרווה",
+  "en": "Sweet noodle kugel",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍮",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 100
+  }
+ },
+ {
+  "code": 1877,
+  "g": "snack",
+  "fk": "mz1877",
+  "he": "גרעיני חמנייה קלויים ומלוחים (עם קליפה)",
+  "heFull": "גרעיני חמניות עם קליפה, קלויים, עם מלח",
+  "en": "Roasted salted sunflower seeds (in shell)",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🌻",
+  "unit": {
+   "he": "חופן",
+   "hePl": "חופנים",
+   "en": "handful",
+   "enPl": "handfuls",
+   "g": 30
+  }
  }
 ]
