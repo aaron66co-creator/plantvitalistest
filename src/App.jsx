@@ -21559,12 +21559,13 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
 // לארוחת צהריים/ערב — קודם מנות עיקריות (אות ראשונה l/d), כדי שלא תוצע ארוחת בוקר בצהריים כשיש עיקריות פנויות
 function omniPick(mk,excl,used,avoid,noEgg,med,allow,mt,dayIds){ let c=omniCands(mk,excl,noEgg,med); if (allow){ const c2=c.filter(allow); if (c2.length) c=c2; } if(!c.length) return null; const L=OMNI_MEAL_LETTER[mk];
   // סקירת דיאטן: מנה שגודלה מתאים לארוחה (לא יוגורט ופרי שצריך להשלים בלחם, חומוס ושקדים לארוחת בוקר גדולה)
+  const cAll=c; /* לפני סינון הגודל — לגיוון, כשכל המנות בגודל המתאים כבר נבחרו השבוע */
   if (mt&&mk!=="snack"){ const sw=med?OMNI_MED_ALL_SWAPS:null; const fit=c.filter(x=>{ const k=omniKcal(x,1,sw); return k>=mt/1.9&&k<=mt*1.6; }); if (fit.length>=3) c=fit; }
   if (OMNI_CTX.rx&&mt&&c.length>1){ const sc=c.map(x=>[x,omniRxScore(x,mk,mt,excl,med)]); const ok=sc.filter(([,v])=>v<=0.5).map(([x])=>x);
     c=ok.length>=3?ok:sc.sort((a,b)=>a[1]-b[1]).slice(0,Math.max(3,ok.length)).map(([x])=>x); }
   const dy=dayIds||new Set(), nd=x=>!dy.has(x.id); // אותה מנה פעמיים באותו יום — לעולם לא, כשיש חלופה
   const main=c.filter(x=>x.m[0]===L||((L==="l"||L==="d")&&(x.m[0]==="l"||x.m[0]==="d")));
-  const tries=[main.filter(x=>!used.has(x.id)&&x.id!==avoid&&nd(x)),c.filter(x=>!used.has(x.id)&&x.id!==avoid&&nd(x)),c.filter(x=>x.id!==avoid&&nd(x)),c.filter(x=>x.id!==avoid),c];
+  const tries=[main.filter(x=>!used.has(x.id)&&x.id!==avoid&&nd(x)),c.filter(x=>!used.has(x.id)&&x.id!==avoid&&nd(x)),cAll.filter(x=>!used.has(x.id)&&x.id!==avoid&&nd(x)),c.filter(x=>x.id!==avoid&&nd(x)),c.filter(x=>x.id!==avoid),c];
   const pool=tries.find(a=>a.length); return pool[Math.floor(Math.random()*pool.length)]; }
 // ממלא את ארוחות "משלי" בשבוע: ריקה → מנה; מנה קיימת נשמרת (fresh=true — מוחלפת במנה חדשה); ארוחה משלי שהמשתמש
 // מילא בעצמו בפריטים צמחיים — לא נוגעים
@@ -21576,7 +21577,9 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
       if (a.length&&!id) return; if (id&&!fresh) { used.add(id); return; } todo.push([dk,mk]); }); }
   const byDay={}; todo.forEach(([dk,mk])=>{ (byDay[dk]=byDay[dk]||[]).push(mk); });
   const dayIdsOf=(dk,mk)=>new Set(MEAL_KEYS.filter(m2=>m2!==mk).map(m2=>omniIdOf((out[dk]||{})[m2])).filter(Boolean));
-  const fresh1=(list,dk,m)=>{ const dy=dayIdsOf(dk,m); const a=list.filter(x=>!dy.has(x.id)); const b=a.filter(x=>!used.has(x.id)); return b.length?b:a; };
+  // גיוון (בדיקה: מנה ים-תיכונית 4–5 פעמים בשבוע — מהחלפות הנתרן/החלב): מנה שכבר 3 פעמים בשבוע לא נבחרת שוב בהחלפה
+  const wkCount=id=>Object.keys(out).reduce((n,k)=>n+MEAL_KEYS.filter(m2=>omniIdOf((out[k]||{})[m2])===id).length,0);
+  const fresh1=(list,dk,m)=>{ const dy=dayIdsOf(dk,m); const a=list.filter(x=>!dy.has(x.id)); const b=a.filter(x=>!used.has(x.id)); return b.length?b:a.filter(x=>wkCount(x.id)<3); };
   // מצב ים-תיכוני: לכל ארוחת צהריים/ערב "משלי" בשבוע נקבע מראש סוג מנה — דג (1–2 בשבוע), עוף/הודו (2–3), בשר אדום
   // (רק כל עוד הסך בשבוע עד 300 גרם נא), והשאר — קטניות, חלב, פסטה, ביצה או עוד דג. מנות קיימות שנשמרות נספרות
   // במצב הטיפוסי (ברירת המחדל, לבקשת המשתמש): בלי כיוון ליעדים בריאותיים — המנות כמו שאוכלים, והפערים מוצגים במעקב ובדוח.
@@ -21597,7 +21600,9 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
   // בכולם, מוותרים קודם על הכולסטרול, ואחר כך על הנתרן — כללי בשר אדום, מעובד ודג נשמרים
   const dayCh=dk=>MEAL_KEYS.reduce((a,m2)=>a+(out[dk][m2]||[]).reduce((b,it)=>b+(ingNut(it.fk,it.g,it.soaked).cholesterol||0),0),0);
   const allowFor=(dk,mk,mt,egg)=>{ if (!med) return null; const f=medAllow0(dk,mk)||(()=>true); const left=300-dayCh(dk); const chOk=x=>omniChDens(x)*(mt||500)/1000<=Math.max(60,left);
-    const c=omniCands(mk,excl,egg,med); return [x=>f(x)&&naOk(x)&&chOk(x),x=>f(x)&&naOk(x),f].find(t=>c.some(t)); };
+    const c=omniCands(mk,excl,egg,med), T3=[x=>f(x)&&naOk(x)&&chOk(x),x=>f(x)&&naOk(x),f];
+    /* גיוון (בדיקה: מנה ים-תיכונית שחוזרת 4–5 פעמים בשבוע) — קודם השכבה הראשונה שיש בה מנה שעוד לא נבחרה השבוע; רק אם אין — חזרה */
+    return T3.find(t=>c.some(x=>t(x)&&!used.has(x.id)))||T3.find(t=>c.some(t)); };
   for (const [dk,mks] of Object.entries(byDay)){ const order=[...mks].sort((a,b)=>(MEAL_DAY_SHARE[a]||0.31)-(MEAL_DAY_SHARE[b]||0.31)); // ביניים קודם
     order.forEach((mk,i)=>{ const rest=order.slice(i); const mt=omniDayMealTargets(out[dk],rest,target)[mk]; /* יעד מחושב מחדש אחרי כל ארוחה — עיגול ליחידות שלמות נספג בארוחות הבאות */
       const egg=MEAL_KEYS.some(m2=>m2!==mk&&omniHasEgg(out[dk][m2]));
@@ -23708,7 +23713,16 @@ function SimpleMicroPanel({weekTotals,days,profile,lang,full,sourceLabel,weekIte
     // גיל המעבר (לבקשת המשתמש: "איך יודעים שהתכנון לפי גיל המעבר?") — שורת בקרה: סויה מלאה בכל יום, וסידן מול 1,200
     if (isMenopause(profile)&&soyDays&&soyDays.n>0){ const caP=!flex&&days?Math.round((weekTotals.calcium||0)/days/12):null; const okS=soyDays.soy>=soyDays.n, okC=caP==null||caP>=95, frM=soyDays.frMax!=null?Math.round(soyDays.frMax*10)/10:null, okF=frM==null||frM<=2.05;
       lines.push(<div key="meno" data-meno-check>{simpleLine(okS&&okC&&okF?"✓":"🌸",he?`🌸 גיל המעבר: סויה מלאה ב־${soyDays.soy}/${soyDays.n} ימים${caP!=null?` · סידן ${caP}% מ־1,200 מ"ג`:""}${frM!=null?` · פרי: עד ${frM} יחידות ביום${okF?"":" (היעד — עד 2)"}`:""}${okS?"":" — בימים בלי סויה אפשר להוסיף כוס משקה סויה, טופו או אדממה"}.`:`🌸 Menopause: whole soy on ${soyDays.soy}/${soyDays.n} days${caP!=null?` · calcium ${caP}% of 1,200 mg`:""}${frM!=null?` · fruit: up to ${frM} servings a day${okF?"":" (target — up to 2)"}`:""}${okS?"":" — on days without soy add a cup of soy drink, tofu or edamame"}.`)}</div>); }
-    if (flex||profile.flex) lines.push(simpleLine("💊",he?"B12 וויטמין D — לפי יומן התוספים.":"B12 and vitamin D — see the supplement log.")); /* אוכל/ת הכל — לפי הפרופיל, גם כשאין נתוני ארוחות (באג: הוצג "מומלץ בתזונה צמחונית") */
+    if (flex||profile.flex){ /* אוכל/ת הכל (לבקשת המשתמש: "האם ההערה על D ו-B12 צריכה להופיע כשהתפריט כמעט כולו מן החי?") */
+      lines.push(simpleLine("☀️",<>{he?"ויטמין D — מומלץ לרוב המבוגרים, גם לאוכלי כל (בעיקר בחורף ומגיל 65).":"Vitamin D — recommended for most adults, omnivores too (especially in winter and from 65)."}{suppBtn(lang)}</>));
+      // B12 — רק מגיל 50 (הספיגה מהמזון יורדת) או כשהצריכה השבוע מתחת ליעד; הצריכה — מכל הפריטים (כולל המנות מן החי)
+      const its=weekItems||[], b12=days&&its.length?its.reduce((t,x)=>t+(x&&x.fk?(ingNut(x.fk,x.g,x.soaked).vitB12||0):0),0)/days:null, b12T=dri?.vitB12?.dri||2.4;
+      if (b12==null) lines.push(simpleLine("💊",he?"B12 — לפי יומן התוספים.":"B12 — see the supplement log."));
+      else if ((+profile.age||0)>=50) lines.push(simpleLine("💊",<>{he?"B12 — מגיל 50 הספיגה מהמזון יורדת: כדאי לבדוק B12 בדם ולשקול תוסף לפי הנחיה מדיאטנית/רופא.":"B12 — from 50, absorption from food declines: worth a blood test and considering a supplement per a dietitian's/doctor's guidance."}{suppBtn(lang)}</>));
+      else if (b12<b12T*0.95) lines.push(simpleLine("💊",<>{he?`B12 — הצריכה השבוע נמוכה מהיעד (כ־${fmtN(b12,1)} מק״ג ביום מול ${fmtN(b12T,1)}): דגים, ביצים, חלב ויוגורט, או תוסף לפי הנחיה.`:`B12 — intake this week is below target (about ${fmtN(b12,1)} µg/day vs ${fmtN(b12T,1)}): fish, eggs, dairy, or a supplement per guidance.`}{suppBtn(lang)}</>,"#a6440f"));
+      // אומגה 3 מדגים (לבקשת המשתמש: "חסר אומגה 3 ואין הערה") — ממוצע שבועי מתחת לכ־250 מ״ג ביום
+      const ed=days&&its.length?epaDhaMg(its)/days:null;
+      if (ed!=null&&ed<245) lines.push(simpleLine("🐟",he?`אומגה 3 מדגים (EPA+DHA) נמוכה — כ־${fmtN(ed,0)} מ״ג ביום (מומלץ כ־250). כפעמיים בשבוע דג שמן — סלמון, סרדינים, מקרל או דניס; בלי דגים — לשקול תוסף עם הדיאטנית.`:`Fish omega-3 (EPA+DHA) is low — about ${fmtN(ed,0)} mg/day (≈250 recommended). Oily fish about twice a week — salmon, sardines, mackerel or sea bream; no fish — consider a supplement with your dietitian.`,"#a6440f")); }
     else { lines.push(b12Line(profile,lang)); { const iv=(weekTotals.iodine||0)/days; const il=iv>=(dri?.iodine?.warn||95)?iodineLine(iv,dri,hp,lang):null; if (il) lines.push(il); } /* מתחת לדרישה הממוצעת — כבר בהצעות למעלה */ lines.push(simpleLine("☀️",<>{he?"ויטמין D — מומלץ לרוב המבוגרים.":"Vitamin D — recommended for most adults."}{suppBtn(lang)}</>)); }
     lines.push(flex?flexBasisLine(flex,lang):<div key="n" style={{fontSize:14,color:"#34443b",marginTop:4}}>{he?`מבוסס על ${days===1?"יום אחד":days+" ימים"} עם תפריט השבוע (${sourceLabel}).`:`Based on ${days} days with a menu this week (${sourceLabel}).`}</div>);
   }
