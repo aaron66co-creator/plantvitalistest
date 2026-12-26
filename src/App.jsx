@@ -10615,7 +10615,7 @@ function nutsSeedsDay(d, okF, dayNo, alaMin){ if (!d) return d; const M4=["break
       d[m]=d[m].filter(y=>y!==x); if (to) d[to].push(x); /* אין ארוחה פנויה — הפריט יוצא; ההשלמה ביחידות שלמות מחזירה את הקלוריות */ }); }
   return d; }
 // ימים עם מנות מן החי: אותם כללי אגוזים וזרעים, אחרי omniPlanFill (המחולל הצמחי כבר החיל אותם על השאר)
-function omniNutsSeedsWeek(week, ok){ if (!week) return week; Object.keys(week).filter(k=>/^d\d$/.test(k)&&week[k]).forEach(k=>{ const d=week[k]; if (!MEAL_KEYS.some(mk=>(d[mk]||[]).some(x=>x&&(x._omni||x._omniSide)))) return;
+function omniNutsSeedsWeek(week, ok, med){ if (!week||med===false) return week; /* תפריט טיפוסי — בלי תוספת אגוזים/זרעים אוטומטית (לבקשת המשתמש) */ Object.keys(week).filter(k=>/^d\d$/.test(k)&&week[k]).forEach(k=>{ const d=week[k]; if (!MEAL_KEYS.some(mk=>(d[mk]||[]).some(x=>x&&(x._omni||x._omniSide)))) return;
     const dk=()=>MEAL_KEYS.reduce((a,mk)=>a+(d[mk]||[]).reduce((b,x)=>b+(x&&x.fk?ingNut(x.fk,x.g,x.soaked).kcal||0:0),0),0); const k0=dk();
     nutsSeedsDay(d,ok,+k.slice(1)||0);
     // כף הפשתן/צ'יה שנוספה — אותן קלוריות יורדות מהדגן/תפוח האדמה של המנה באותו יום (עד רבע מהכמות), כדי שהיום יישאר ביעד
@@ -21163,6 +21163,17 @@ const OMNI_MEALS=[
   {id:"cheeseSandwich",he:"כריך גבינה צהובה",en:"Yellow-cheese sandwich",emoji:"🥪",m:"s",items:[["omWhiteBread",60],["yellowCheese",30]]},
   {id:"salamiSandwich",he:"כריך סלמי",en:"Salami sandwich",emoji:"🥪",m:"s",items:[["omWhiteBread",60],["omSalami",30]]},
   {id:"cookies",he:"עוגיות / ביסקוויטים",en:"Cookies / biscuits",emoji:"🍪",m:"s",items:[["omCookies",40]]},
+  // חטיפים וממתקים ממאגר "צמרת" (לבקשת המשתמש: "לשקף את התפריט הישראלי הטיפוסי, שכולל מזון מעובד, חטיפים וממתקים") — ביניים בתפריט הטיפוסי
+  {id:"tBisli",he:"ביסלי",en:"Bissli",emoji:"🥨",m:"s",items:[["mz2585",50]]},
+  {id:"tChips",he:"צ׳יפס בשקית",en:"Potato chips",emoji:"🥔",m:"s",items:[["mz8397",40]]},
+  {id:"tPretzels",he:"בייגלה",en:"Pretzels",emoji:"🥨",m:"s",items:[["mz8760",40]]},
+  {id:"tPopcorn",he:"פופקורן",en:"Popcorn",emoji:"🍿",m:"s",items:[["mz8852",30]]},
+  {id:"tWafer",he:"חטיף מקופלת",en:"Chocolate wafer bar",emoji:"🍫",m:"s",items:[["mz8538",25]]},
+  {id:"tMilkChoc",he:"שוקולד חלב",en:"Milk chocolate",emoji:"🍫",m:"s",items:[["mz4644",40]]},
+  {id:"tChocCookies",he:"עוגיות שוקולד צ׳יפס",en:"Chocolate chip cookies",emoji:"🍪",m:"s",items:[["mz2249",45]]},
+  {id:"tRugelach",he:"רוגלך שוקולד",en:"Chocolate rugelach",emoji:"🥐",m:"s",items:[["mz2446",60]]},
+  {id:"tGranolaBar",he:"חטיף גרנולה מצופה שוקולד",en:"Chocolate-coated granola bar",emoji:"🍫",m:"s",items:[["mz2485",30]]},
+  {id:"tGummies",he:"סוכריות גומי",en:"Gummy candies",emoji:"🍬",m:"s",items:[["mz4765",40]]},
   // ===== הרחבה (דצמבר 2026, לבקשת המשתמש — תפריט אוטומטי עם פריטים מן החי): רכיבים ממאגר "צמרת" (mz = קוד המזון), גרמים של מנה בינונית =====
   // בוקר וביניים
   {id:"xYogGranola",he:"יוגורט עם גרנולה ובננה",en:"Yogurt with granola and banana",emoji:"🥣",m:"b",items:[["mz62",200],["omGranola",40],["banana",60]]},
@@ -21252,7 +21263,7 @@ const OMNI_MEALS=[
 const OMNI_MEAL_LETTER={breakfast:"b",snack:"s",lunch:"l",dinner:"d"};
 // סקירת דיאטן (אוק' 2026): כשהמטרה היא ירידה במשקל — ממתקים ופיצה לא מוצעים כארוחה שלמה (גם בצלחת הטיפוסית).
 // OMNI_CTX מתעדכן מהאפליקציה בכל רינדור (profile.goal)
-const OMNI_CTX={noTreat:false,rx:null};
+const OMNI_CTX={noTreat:false,rx:null,typical:false,lose:false}; /* typical — הצלחת הישראלית הטיפוסית (לא ים-תיכוני); lose — ירידה במשקל */
 // מודול 3 — מנות מן החי "קליניות" (לבקשת המשתמש): עם מרשם מחקר בתוקף, כל מנה מועמדת נבנית בגודל הארוחה ומקבלת ציון
 // לפי כללי המרשם — חלבון בצהריים ובערב, טווח פחמימות, שומן רווי וחלק הארוחה מתקרת הנתרן. 3 מנות או יותר שעומדות בהכל —
 // בחירה אקראית ביניהן (גיוון); אחרת — 3 הטובות. rxCardioDay נשאר רשת ביטחון. החישוב נשמר לפי מנה, ארוחה וגודל
@@ -21265,13 +21276,20 @@ function omniRxScore(dish,mk,mt,excl,med){ const R=OMNI_CTX.rx; if (!R||!mt) ret
   if (R.satFatPct>0) sc+=Math.max(0,(t.satFat||0)*9/k*100-R.satFatPct)*10;
   sc+=Math.max(0,(t.sodium||0)-R.naCap*mt/R.target*1.1)/20;
   if (OMNI_RX_CACHE.size>3000) OMNI_RX_CACHE.clear(); OMNI_RX_CACHE.set(key,sc); return sc; }
-const OMNI_TREAT=new Set(["coffeeCake","cakeSlice","iceCream","bamba","cookies","chocoMilk","pizza"]);
+const OMNI_TREAT=new Set(["coffeeCake","cakeSlice","iceCream","bamba","cookies","chocoMilk","pizza","tBisli","tChips","tPretzels","tPopcorn","tWafer","tMilkChoc","tChocCookies","tRugelach","tGranolaBar","tGummies"]);
+// תפריט טיפוסי (לבקשת המשתמש): ממתק/חטיף בביניים, שתייה ממותקת וקינוח — כהערכה לפי מב"ת וסקרי צריכה בישראל. ירידה במשקל — פחות
+const OMNI_SNACK_TREATS=["bamba","cookies","cakeSlice","iceCream","chocoMilk","tBisli","tChips","tPretzels","tPopcorn","tWafer","tMilkChoc","tChocCookies","tRugelach","tGranolaBar","tGummies"];
+const OMNI_SWEET_DRINKS=[["mz4866",240],["mz4831",240],["mz4893",240],["mz4861",240],["mz4891",240]]; /* לימונדה, תה קר, משקה תפוחים, גויאבה, מנגו */
+const OMNI_DESSERTS=[["omIceCream",100],["omCake",70],["mz4644",20],["mz2446",40]], OMNI_DESSERTS_PAREVE=[["mz4765",30],["mz4767",20]]; /* אחרי ארוחה בשרית (כשרות) — פרווה */
+const omniTypFreq=()=>OMNI_CTX.lose?{snack:2,drink:1,dessert:0}:{snack:5,drink:3,dessert:2};
 // 💡 גרסה בריאה יותר למנה (לבקשת המשתמש): שיפור קטן שקל לקבל — בעיקר נתרן, שומן רווי ודגן מלא
+const OMNI_HEALTHIER_T={tBisli:["חופן שקדים או בוטנים לא קלויים במלח","A handful of unsalted almonds or peanuts"],tChips:["פופקורן ביתי בלי חמאה, או ירקות חתוכים עם חומוס","Home-made popcorn without butter, or cut vegetables with hummus"],tPretzels:["פריכיות מלאות עם גבינה לבנה","Wholegrain rice cakes with white cheese"],tPopcorn:["פופקורן ביתי במעט שמן זית, בלי חמאה","Home-made popcorn with a little olive oil, no butter"],tWafer:["פרי עם כמה קוביות שוקולד מריר","Fruit with a few squares of dark chocolate"],tMilkChoc:["שתי קוביות שוקולד מריר 70% עם פרי","Two squares of 70% dark chocolate with fruit"],tChocCookies:["יוגורט עם פרי וכף גרנולה","Yogurt with fruit and a spoon of granola"],tRugelach:["פרוסת לחם מלא עם ממרח תמרים","A slice of wholegrain bread with date spread"],tGranolaBar:["חופן אגוזים ותמר","A handful of nuts and a date"],tGummies:["פרי, או פירות יבשים בכמות קטנה","Fruit, or a small portion of dried fruit"]};
 const OMNI_HEALTHIER_X={xSteakPotato:["סטייק רזה (פילה או סינטה) בגריל, בלי שומן נראה","Lean steak (fillet or sirloin), grilled, no visible fat"],xBurgerBun:["לחמנייה מקמח מלא והרבה ירק","Whole-wheat bun and plenty of vegetables"],xMeatballsTomatoRice:["אורז מלא במקום לבן","Brown rice instead of white"],xWingsPotato:["חזה עוף במקום כנפיים — פחות שומן רווי","Chicken breast instead of wings — less saturated fat"],xPastaRosa:["שמנת לבישול 10% או יוגורט במקום 15%","10% cooking cream or yogurt instead of 15%"],xFishCakesRice:["קציצות דג אפויות במקום מטוגנות","Baked fish cakes instead of fried"],xMilkCornflakes:["דייסת שיבולת שועל במקום קורנפלקס","Oatmeal instead of cornflakes"],xPastramiSandwich:["חזה הודו צלוי ביתי במקום פסטרמה — פחות נתרן","Home-roasted turkey breast instead of pastrami — less sodium"],xSoyHoneyChicken:["רוטב סויה מופחת נתרן, אורז מלא","Low-sodium soy sauce, brown rice"],xGoulashMash:["תפוחי אדמה מבושלים במקום פירה עם חמאה","Boiled potatoes instead of buttery mash"],xLambCouscous:["נתח כבש רזה, קוסקוס מלא","Lean lamb cut, whole-wheat couscous"],xCheesyMash:["גבינה צהובה 5% בכמות קטנה, ועוד ירק","A little 5% yellow cheese, and more vegetables"]};
 const OMNI_HEALTHIER={meorav:["מעורב מחזה הודו בלבד, במעט שמן, עם הרבה סלט", "Turkey-breast-only mixed grill, little oil, plenty of salad"],kubbe:["קובה אפוי בתנור או קובה למרק במקום מטוגן", "Oven-baked or soup kubbeh instead of fried"],lasagna:["לזניה עם בשר רזה ושכבת ירקות, ומנה קטנה יותר", "Lasagna with lean meat and a vegetable layer, smaller portion"],liverMash:["כבד מוקפץ במעט שמן, עם ירקות במקום פירה", "Livers sautéed in little oil, with vegetables instead of mash"],sushi:["סושי עם אורז מלא ומעט רוטב סויה (נתרן)", "Sushi with brown rice and little soy sauce (sodium)"],sardinesBread:["סרדינים במים או ברוטב עגבניות, ולחם מלא", "Sardines in water or tomato sauce, with whole-wheat bread"],chickenSoup:["מרק ביתי עם פחות מלח ויותר ירקות", "Home-made soup with less salt and more vegetables"],gefilte:["גפילטע עם פחות סוכר, ולחם מלא במקום חלה", "Lower-sugar gefilte with whole-wheat bread instead of challah"],schnitzelRice:["שניצל אפוי בתנור (בלי טיגון), ואורז מלא","Oven-baked schnitzel (not fried), with brown rice"],schnitzelMash:["שניצל אפוי בתנור (בלי טיגון), ופירה עם שמן זית במקום חמאה","Oven-baked schnitzel, and mash with olive oil instead of butter"],shawarmaPita:["בלי צ'יפס, יותר סלט, ופיתה מלאה","No fries, more salad, and a whole-wheat pita"],shawarmaPlate:["סלט ותפוחי אדמה אפויים במקום צ'יפס","Salad and baked potatoes instead of fries"],burger:["לחמנייה מלאה, וסלט או ירקות קלויים במקום צ'יפס","Whole-wheat bun, and salad or roasted vegetables instead of fries"],steakFries:["תפוחי אדמה אפויים במקום צ'יפס, ומנת בשר של כ-120 גר'","Baked potatoes instead of fries, and a meat portion of about 120 g"],hotDogsMash:["בשר מעובד — עדיף עוף או הודו טרי","Processed meat — fresh chicken or turkey is better"],hotDogBun:["בשר מעובד — עדיף עוף או הודו טרי בלחמנייה מלאה","Processed meat — fresh chicken or turkey in a whole-wheat bun is better"],salamiSandwich:["בשר מעובד — עדיף ביצה, טונה או חומוס בלחם מלא","Processed meat — egg, tuna or hummus on whole-wheat bread is better"],pastramiSandwich:["בשר מעובד — עדיף ביצה, טונה או חזה עוף בלחם מלא","Processed meat — egg, tuna or chicken breast on whole-wheat bread is better"],omeletteDeli:["חביתה עם ירקות במקום פסטרמה, ולחם מלא","An omelette with vegetables instead of pastrami, and whole-wheat bread"],kebabRice:["קבב מעוף או הודו, ואורז מלא או בורגול","Chicken or turkey kebab, with brown rice or bulgur"],meatballs:["קציצות עוף או חצי עדשים, ופתיתים מחיטה מלאה","Chicken or half-lentil meatballs, with whole-wheat ptitim"],hamin:["פחות בשר, יותר שעועית וגריסים","Less meat, more beans and barley"],maqluba:["עוף בלי עור, אורז מלא ויותר ירקות","Skinless chicken, brown rice and more vegetables"],chickenLegs:["עוף בלי עור, ותפוחי אדמה בתנור עם מעט שמן","Skinless chicken, and oven potatoes with a little oil"],chickenRice:["אורז מלא או קינואה","Brown rice or quinoa"],pargiyot:["אורז מלא או קינואה","Brown rice or quinoa"],salmonRice:["בחירה טובה — אפשר אורז מלא","A good choice — brown rice works too"],tilapia:["בחירה טובה — אפשר עם ירקות אפויים","A good choice — with roasted vegetables too"],seaBream:["בחירה טובה — אפשר עם ירקות אפויים","A good choice — with roasted vegetables too"],pastaCream:["רוטב עגבניות וירקות במקום שמנת","Tomato and vegetable sauce instead of cream"],pastaTomato:["פסטה מחיטה מלאה וגבינה דלת שומן","Whole-wheat pasta and lower-fat cheese"],pizza:["בצק דק והרבה ירקות — משולש-שניים עם סלט","Thin crust and lots of vegetables — a slice or two with salad"],cheeseToast:["לחם מלא וגבינה 9%–15% במקום צהובה 28%","Whole-wheat bread and 9%–15% cheese instead of 28% yellow cheese"],burekas:["פשטידת ירקות או טוסט מלא במקום בורקס","A vegetable quiche or whole-wheat toast instead of burekas"],cornflakes:["דגני בוקר מלאים בלי סוכר, או שיבולת שועל","Unsweetened whole-grain cereal, or oats"],ilBreakfast:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],eggsCheese:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],omeletteSalad:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],rollCheese:["לחמנייה מלאה","A whole-wheat roll"],cottageSalad:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],shakshuka:["לחם מלא במקום לבן","Whole-wheat bread instead of white"],omelettePita:["פיתה מלאה","A whole-wheat pita"],tunaPita:["טונה במים ופיתה מלאה","Tuna in water and a whole-wheat pita"],sabich:["חציל קלוי בתנור במקום מטוגן, ופיתה מלאה","Oven-roasted eggplant instead of fried, and a whole-wheat pita"],falafelPita:["פלאפל אפוי, יותר סלט, ופיתה מלאה","Baked falafel, more salad, and a whole-wheat pita"],coffeeCake:["קפה עם חלב ופרי או חופן אגוזים במקום עוגה","Coffee with milk, and fruit or a handful of nuts instead of cake"],cakeSlice:["פרי, יוגורט טבעי או חופן אגוזים","Fruit, plain yogurt or a handful of nuts"],cookies:["פרי, יוגורט טבעי או חופן אגוזים","Fruit, plain yogurt or a handful of nuts"],iceCream:["יוגורט טבעי עם פרי","Plain yogurt with fruit"],bamba:["חופן אגוזים או בוטנים לא מלוחים","A handful of unsalted nuts or peanuts"],chocoMilk:["חלב או משקה סויה בלי תוספת סוכר","Milk or soy drink without added sugar"],yogurtGranola:["יוגורט טבעי בלי סוכר ושיבולת שועל במקום גרנולה ממותקת","Unsweetened plain yogurt and oats instead of sweetened granola"],sweetYogurt:["יוגורט טבעי בלי סוכר ושיבולת שועל","Unsweetened plain yogurt and oats"],crackersCheese:["קרקרים מלאים","Whole-grain crackers"],cheeseSandwich:["לחם מלא וגבינה 9%–15%","Whole-wheat bread and 9%–15% cheese"]};
 Object.assign(OMNI_HEALTHIER,OMNI_HEALTHIER_X); // גרסה בריאה יותר למנות ההרחבה
 // בלי טיפ ייעודי: טיפ כללי מההחלפות של המצב הים-תיכוני שרלוונטיות למנה (לחם מלא במקום לבן, גבינה 5% במקום 28%…)
 const OMNI_SWAP_TIP={omWhiteBread:["לחם מלא במקום לבן","whole bread instead of white"],omPita:["פיתה מלאה","whole pita"],omBun:["לחם מלא במקום לחמנייה","whole bread instead of a bun"],omWhiteRice:["אורז מלא","brown rice"],omPasta:["פסטה מלאה","whole-wheat pasta"],yellowCheese:["גבינה צהובה 5% במקום 28%","5% yellow cheese instead of 28%"],omSchnitzel:["שניצל אפוי במקום מטוגן","baked instead of fried schnitzel"],mz503:["קוטג׳ 3%","3% cottage cheese"],mz8952:["גבינה לבנה 3%","3% white cheese"],mz435:["בולגרית 3%","3% Bulgarian cheese"],mz62:["יוגורט 0%","0% yogurt"],yogurtPlain3:["יוגורט 0%","0% yogurt"],milk3pct:["חלב 1%","1% milk"]};
+Object.assign(OMNI_HEALTHIER,OMNI_HEALTHIER_T);
 const omniHealthierOf=(dish,ings)=>{ if (!dish) return null; if (OMNI_HEALTHIER[dish.id]) return OMNI_HEALTHIER[dish.id]; const t=[...new Set((ings||[]).map(it=>it.fk).filter(fk=>OMNI_SWAP_TIP[fk]))].map(fk=>OMNI_SWAP_TIP[fk]).slice(0,3); /* לפי מה שבכרטיס בפועל — במצב ים-תיכוני כבר הוחלף */ return t.length?[t.map(x=>x[0]).join(" · "),t.map(x=>x[1]).join(" · ")]:null; };
 const omniById=id=>OMNI_MEALS.find(x=>x.id===id);
 // מקור הערכים (לבקשת המשתמש: "האם כל המנות בבישול ביתי?") — רוב המנות מבוססות על פריטי הכנה ביתית במאגר משרד הבריאות;
@@ -21341,7 +21359,7 @@ const OMNI_MED_SWAPS={...OMNI_SWAPS,yogurtPlain3:"yogurtGreek",milk3pct:"milk1pc
 const OMNI_MED_ALL_SWAPS=new Set(Object.keys(OMNI_MED_SWAPS));
 // סוג המנה (לפי רכיבי החלבון): fish / poultry / red / other; x = לא מוצעת במצב הים-תיכוני (בשר מעובד, ממתקים ומזון מעובד)
 const OMNI_MED_X_NEW=["xPastramiSandwich","xMilkCornflakes","xWingsPotato","xBurgerBun","xFishCakesRice"]; // מנות ההרחבה שלא מוצעות במצב ים-תיכוני (מעובד, מטוגן, דגני בוקר מעובדים)
-const OMNI_MED_X=new Set(["kubbe","hotDogsMash","hotDogBun","pastramiSandwich","salamiSandwich","omeletteDeli","chocoMilk","iceCream","cakeSlice","bamba","cookies","coffeeCake","cornflakes","sweetYogurt","pizza","burekas","crackersCheese","pastaCream","burger","steakFries","shawarmaPlate"]); // גם מנות עם צ׳יפס ורוטב שמנת
+const OMNI_MED_X=new Set(["kubbe","hotDogsMash","hotDogBun","pastramiSandwich","salamiSandwich","omeletteDeli","chocoMilk","iceCream","cakeSlice","bamba","cookies","coffeeCake","cornflakes","sweetYogurt","pizza","burekas","crackersCheese","pastaCream","burger","steakFries","shawarmaPlate","tBisli","tChips","tPretzels","tPopcorn","tWafer","tMilkChoc","tChocCookies","tRugelach","tGranolaBar","tGummies"]); // גם מנות עם צ׳יפס ורוטב שמנת
 OMNI_MED_X_NEW.forEach(id=>OMNI_MED_X.add(id));
 const OMNI_CH_D={}; const omniChDens=dish=>{ if (OMNI_CH_D[dish.id]!=null) return OMNI_CH_D[dish.id]; const t=dish.items.reduce((a,[fk,g])=>{ const n=ingNut(fk,g); a.k+=n.kcal||0; a.ch+=n.cholesterol||0; return a; },{k:0,ch:0}); return (OMNI_CH_D[dish.id]=t.k>0?t.ch/t.k*1000:0); }; // כולסטרול (מ״ג) ל-1,000 קק״ל
 const OMNI_NA_D={}; const omniNaDens=dish=>{ if (OMNI_NA_D[dish.id]!=null) return OMNI_NA_D[dish.id]; const t=dish.items.reduce((a,[fk,g])=>{ const n=ingNut(fk,g); a.k+=n.kcal||0; a.na+=n.sodium||0; return a; },{k:0,na:0}); return (OMNI_NA_D[dish.id]=t.k>0?t.na/t.k*1000:0); }; // נתרן (מ״ג) ל-1,000 קק״ל
@@ -21380,7 +21398,7 @@ function omniSnap(fk,g){
   if (fk==="omIsraeliSalad"){ const t=Math.round(g/OMNI_SALAD_TBSP); return t<=8?Math.max(2,t)*OMNI_SALAD_TBSP:Math.max(1,Math.round(g/OMNI_SALAD_CUP))*OMNI_SALAD_CUP; }
   if (!OMNI_WHOLE.has(fk)) return g; const su=displayUnit(fk,FDB[fk],"he"); if(!su||!su.g||su.weightOnly) return g; const per=su.g/(su.count||1);
   return omniCap(fk,Math.max(1,Math.round(g/per))*per); }
-function omniItems(dish,f,swaps){ return dish.items.map(([fk,g])=>{ const k=swaps&&swaps.has(fk)&&OMNI_MED_SWAPS[fk]?OMNI_MED_SWAPS[fk]:fk; const raw=OMNI_VEG_MIN[k]?Math.max(g,g*f,OMNI_VEG_MIN[k]):g*f; return {fk:k,g:Math.max(1,Math.round(omniSnap(k,raw)))}; }); }
+function omniItems(dish,f,swaps){ return dish.items.map(([fk,g])=>{ const k=swaps&&swaps.has(fk)&&OMNI_MED_SWAPS[fk]?OMNI_MED_SWAPS[fk]:fk; const raw=OMNI_VEG_MIN[k]&&!OMNI_CTX.typical?Math.max(g,g*f,OMNI_VEG_MIN[k]):g*f; /* תפריט טיפוסי — הירק כמו במתכון, בלי מינימום כוס סלט */ return {fk:k,g:Math.max(1,Math.round(omniSnap(k,raw)))}; }); }
 function omniKcal(dish,f=1,swaps){ return Math.round(omniK(omniItems(dish,f,swaps))); }
 function omniAddonItems(ids){ return OMNI_ADDONS.filter(a=>ids.has(a.id)).flatMap(a=>a.items.map(([fk,g])=>({fk,g}))); }
 // "לפי היעד": מקדם הגודל שבו המנה + התוספות ≈ יעד הקלוריות של הארוחה (חלק הארוחה מהיעד היומי). תחום 0.4–1.8
@@ -21535,7 +21553,7 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
   // (לפחות 15 גר' חלבון ל-100) — עד פי 1.15 מהמתכון ועד 180 גר', ביחידות שלמות; שאר הקלוריות — מהדגן, הירק והתוספות
   const pcap=fk=>{ const fd=FDB[fk]; if (!fd||fd.cat!=="מן החי"||(ingNut(fk,100).protein||0)<15) return Infinity; const base=(dish.items.find(([k])=>k===fk||(OMNI_MED_SWAPS[k]===fk))||[])[1]||120;
     /* בדיקה כאוכל/ת הכל ("דניס 100 גר'" ליד "תפוחי אדמה 300 גר'"): המנה העיקרית גדלה עד פי 1.5 — עד 180 גר' דג/עוף, 150 גר' בשר אדום */
-    let c=Math.min(base*1.5,(OMNI_GROUP[fk]||[])[0]==="red"?Math.max(150,base):180); if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); c=Math.max(st,Math.floor(c/st+1e-6)*st); } return c; };
+    let c=Math.min(base*1.5,(OMNI_GROUP[fk]||[])[0]==="red"?Math.max(150,base):Math.max(180,base)); /* לפחות כמו במתכון — דג שלם (200 גר') לא נחתך לחצי */ if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); c=Math.max(st,Math.floor(c/st+1e-6)*st); } return c; };
   let items=omniItems(dish,f,sw).map(it=>({...it,g:Math.min(it.g,pcap(it.fk))})); const add2=add.map(it=>({...it,g:Math.round(omniSnap(it.fk,it.g))}));
   { const av=new Set((opts&&opts.avoid)||[]); items=omniVaryFruit(items,av); items.forEach(it=>{ if (OMNI_FRUIT.has(it.fk)) av.add(it.fk); }); const v=omniVaryFruit(add2,av); v.forEach((it,i)=>{ add2[i]=it; }); }
   const freeRaw=dish.items.filter(([fk])=>!isOmniSnap(fk));
@@ -21551,7 +21569,7 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
   tune();
   // מגבלת הלחם (וביצים) יכולה להשאיר את הארוחה מתחת ליעד — משלימים בתוספת צמחית נוספת ולא בעוד לחם
   const have=new Set(sides);
-  for (const id of (typical?["fruit"]:["nuts","fruit"])){ if (omniK([...items,...add2])>=0.93*mt) break;
+  for (const id of (typical?["bread"]:["nuts","fruit"])){ /* טיפוסי — משלימים בלחם, לא בפרי (לבקשת המשתמש: פרי וירק כמו שאוכלים בישראל) */ if (omniK([...items,...add2])>=0.93*mt) break;
     const ad=OMNI_ADDONS.find(a=>a.id===id); if (!ad||have.has(id)||!omniAddonOk(dish,ad)||(excl&&ad.items.some(([fk])=>excl.has(fk)))) continue;
     const ni=omniVaryFruit(ad.items.map(([fk,g])=>({fk,g:Math.round(omniSnap(fk,g))})),new Set([...((opts&&opts.avoid)||[]),...[...items,...add2].map(x=>x.fk)])); if (omniK([...items,...add2,...ni])>1.05*mt) continue;
     have.add(id); add2.push(...ni); tune(); }
@@ -21584,6 +21602,15 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
   // (רק כל עוד הסך בשבוע עד 300 גרם נא), והשאר — קטניות, חלב, פסטה, ביצה או עוד דג. מנות קיימות שנשמרות נספרות
   // במצב הטיפוסי (ברירת המחדל, לבקשת המשתמש): בלי כיוון ליעדים בריאותיים — המנות כמו שאוכלים, והפערים מוצגים במעקב ובדוח.
   // הכללים הבריאותיים (בשר אדום, מעובד, דג, נתרן, כולסטרול) — רק במצב הים-תיכוני
+  OMNI_CTX.typical=!med;
+  // תפריט טיפוסי (לבקשת המשתמש): אילו ביניים יהיו חטיף/ממתק, ובאילו ימים שתייה ממותקת וקינוח — לפי omniTypFreq
+  const tSnack=new Set(), tDrink={}, tDessert=new Set();
+  if (!med){ const fq=omniTypFreq(), shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+    shuf(todo.filter(([,mk])=>mk==="snack")).slice(0,fq.snack).forEach(([dk])=>tSnack.add(dk));
+    const ld=shuf(todo.filter(([,mk])=>mk==="lunch"||mk==="dinner")); const used2=new Set();
+    for (const [dk,mk] of ld){ if (Object.keys(tDrink).length>=fq.drink) break; if (used2.has(dk)) continue; tDrink[dk+mk]=1; used2.add(dk); }
+    for (const [dk,mk] of shuf(todo.filter(([,mk])=>mk==="dinner"))){ if (tDessert.size>=fq.dessert) break; if (tDrink[dk+mk]) continue; tDessert.add(dk+mk); } }
+  let drinkI=Math.floor(Math.random()*OMNI_SWEET_DRINKS.length), dessI=Math.floor(Math.random()*OMNI_DESSERTS.length);
   const role={}; let redRaw=0, nFish=0, nPoul=0, procN=0; const RED_CAP=300, PROC_CAP=0;
   const isProcDish=x=>x.items.some(([fk])=>(OMNI_GROUP[fk]||[])[0]==="processed");
   for (let d=0; d<7; d++) MEAL_KEYS.forEach(mk=>{ const a=(out[`d${d}`]||{})[mk]; const dd=omniById(omniIdOf(a)); if (!dd||todo.some(([x,m])=>x===`d${d}`&&m===mk)) return; redRaw+=omniRedRawG(a); const k=omniMedKind(dd); if (k==="fish") nFish++; if (k==="poultry") nPoul++; if (isProcDish(dd)) procN++; });
@@ -21607,13 +21634,20 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
     order.forEach((mk,i)=>{ const rest=order.slice(i); const mt=omniDayMealTargets(out[dk],rest,target)[mk]; /* יעד מחושב מחדש אחרי כל ארוחה — עיגול ליחידות שלמות נספג בארוחות הבאות */
       const egg=MEAL_KEYS.some(m2=>m2!==mk&&omniHasEgg(out[dk][m2]));
       const fav=MEAL_KEYS.flatMap(m2=>(out[dk][m2]||[]).map(x=>x.fk)).filter(fk=>OMNI_FRUIT.has(fk)), bo1={...(bo||{}),avoid:fav};
-      let dish=omniPick(mk,excl,used,null,egg,med,allowFor(dk,mk,mt,egg),mt,dayIdsOf(dk,mk)); let built=dish?omniBuildMeal(dish,mk,target,excl,mt,bo1):[];
+      const typAllow=!med&&mk==="snack"?(tSnack.has(dk)?(x=>OMNI_TREAT.has(x.id)):(x=>!OMNI_TREAT.has(x.id))):null;
+      let dish=omniPick(mk,excl,used,null,egg,med,allowFor(dk,mk,mt,egg)||typAllow,mt,dayIdsOf(dk,mk)); let built=dish?omniBuildMeal(dish,mk,target,excl,mt,bo1):[];
       // תפריט טיפוסי — ארוחה אחת מעל 2,000 מ״ג נתרן (לבקשת המשתמש: "עלי גפן" 2,360 מ״ג, יום של 5,158) מוחלפת במנה אחרת;
       // עד 3 ניסיונות, ואם אין — הכי מעט נתרן. המנה עצמה זמינה ב"🔄 הצעה אחרת" וב"בנה וערוך"
       if (!med&&dish&&omniMealNa(built)>OMNI_TYP_MEAL_NA){ const tried=new Set([dish.id]); let best={dish,built,na:omniMealNa(built)};
         for (let t=0; t<3&&best.na>OMNI_TYP_MEAL_NA; t++){ const alt=omniPick(mk,excl,used,null,egg,med,x=>!tried.has(x.id),mt,dayIdsOf(dk,mk)); if (!alt||tried.has(alt.id)) break; tried.add(alt.id);
           const b2=omniBuildMeal(alt,mk,target,excl,mt,bo1), na2=omniMealNa(b2); if (na2<best.na) best={dish:alt,built:b2,na:na2}; }
         dish=best.dish; built=best.built; }
+      // תפריט טיפוסי — שתייה ממותקת / קינוח לצד הארוחה, בתוך יעד הקלוריות (המנה קטנה בהתאם)
+      if (!med&&dish&&(tDrink[dk+mk]||tDessert.has(dk+mk))){ const ex=[];
+        if (tDrink[dk+mk]){ for (let t=0;t<OMNI_SWEET_DRINKS.length;t++){ const [fk,g]=OMNI_SWEET_DRINKS[(drinkI+t)%OMNI_SWEET_DRINKS.length]; if (FDB[fk]&&!(excl&&excl.has(fk))){ ex.push({fk,g}); drinkI+=t+1; break; } } }
+        if (tDessert.has(dk+mk)){ const meat=dish.items.some(([fk])=>["red","poultry","processed"].includes((OMNI_GROUP[fk]||[])[0])); const L=KOSHER&&meat?OMNI_DESSERTS_PAREVE:OMNI_DESSERTS;
+          for (let t=0;t<L.length;t++){ const [fk,g]=L[(dessI+t)%L.length]; if (FDB[fk]&&!(excl&&excl.has(fk))&&!(KOSHER&&omniKosherConflict([...dish.items,[fk,g]]))){ ex.push({fk,g}); dessI+=t+1; break; } } }
+        if (ex.length){ const ek=omniK(ex); if (mt-ek>=mt*0.45){ built=[...omniBuildMeal(dish,mk,target,excl,Math.round(mt-ek),bo1),...ex.map(x=>({...x,_id:uid(),_omniSide:1,_omniExtra:1}))]; } } }
       if (med&&dish&&omniMedKind(dish)==="red"&&redRaw+omniRedRawG(built)>RED_CAP){ const alt=omniPick(mk,excl,used,null,egg,med,x=>{ const k=omniMedKind(x); return (k==="other"||k==="fish"||k==="poultry")&&!(isProcDish(x)&&procN>=PROC_CAP); },mt,dayIdsOf(dk,mk)); if (alt){ dish=alt; built=omniBuildMeal(alt,mk,target,excl,mt,bo1); } }
       if (dish){ redRaw+=omniRedRawG(built); if (isProcDish(dish)) procN++; }
       out[dk][mk]=built; if (dish) used.add(dish.id); });
@@ -21646,7 +21680,8 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
     // מהיעד, הארוחה משלי שבנייתה מחדש מקרבת הכי הרבה את היום ליעד נבנית מחדש מול היעד המתוקן
     const T0=target||2000, dayK=()=>MEAL_KEYS.reduce((a,m)=>a+omniK(out[dk][m]),0);
     for (let pass=0; pass<2; pass++){ const dev=dayK()-T0; if (Math.abs(dev)<=0.02*T0) break; let best=null;
-      mks.forEach(mk=>{ const cur=out[dk][mk], d=omniById(omniIdOf(cur)); if(!d) return; const fz=(cur.find(it=>it._omniForce)||{})._omniForce; const nb=omniBuildMeal(d,mk,target,excl,Math.max(60,Math.round(omniK(cur)-dev)),med?{med:true,force:fz?fz.split(","):[]}:undefined); const nd=Math.abs(dev-omniK(cur)+omniK(nb));
+      mks.forEach(mk=>{ const cur=out[dk][mk], d=omniById(omniIdOf(cur)); if(!d) return; const fz=(cur.find(it=>it._omniForce)||{})._omniForce; const ex=cur.filter(it=>it._omniExtra); /* שתייה/קינוח בתפריט הטיפוסי — נשמרים */
+        const nb0=omniBuildMeal(d,mk,target,excl,Math.max(60,Math.round(omniK(cur)-omniK(ex)-dev)),med?{med:true,force:fz?fz.split(","):[]}:undefined), nb=[...nb0,...ex]; const nd=Math.abs(dev-omniK(cur)+omniK(nb));
         if (!med&&omniMealNa(nb)>Math.max(OMNI_TYP_MEAL_NA,omniMealNa(cur))) return; /* טיפוסי — בלי לעבור את 2,000 מ״ג בארוחה */
         if (nd<Math.abs(dev)&&(!best||nd<best.nd)) best={mk,nb,nd}; });
       if (!best) break; out[dk][best.mk]=best.nb; }
@@ -23475,22 +23510,25 @@ const OMNI_EPADHA={omChickenSoup:0.009,omTurkeyBreast:0.001,omCodBaked:0.216,omC
 for (const [k,f] of Object.entries(FDB)) { if (!/^mz\d/.test(k)||OMNI_GROUP[k]) continue; const n=f.he||"";
   const g=f.grp==="beef"||f.grp==="offal"?["red",1]:f.grp==="poultry"?["poultry",1]:f.grp==="fish"?["fish",1]:f.grp==="deli"?(/צומח|סייטן|טבעול/.test(n)?null:["processed",1])
     :f.grp==="meatdish"?(/בקר|כבש|עגל/.test(n)?["red",0.4]:/עוף|הודו/.test(n)?["poultry",0.4]:null):null; if (g) OMNI_GROUP[k]=g;
-  if (["milk","cream","icecream","cheese"].includes(f.grp)) OMNI_DAIRY_FK.add(k); }
+  if (["milk","cream","icecream","cheese"].includes(f.grp)||(["sweets","snack","cake"].includes(f.grp)&&(f.alg||[]).includes("milk"))) OMNI_DAIRY_FK.add(k); } /* ממתק/חטיף/עוגה עם חלב — חלבי לכשרות */
 const epaDhaMg=items=>(items||[]).reduce((a,it)=>a+(OMNI_EPADHA[it.fk]||0)*(it.g||0)*10,0); // מ״ג
 const isOmniItem=it=>!!(it&&(it._omni||it.dish||(FDB[it.fk]?.logOnly&&FDB[it.fk]?.cat==="מן החי"&&(!FDB[it.fk].vis||FDB[it.fk].vis==="meat"||/^om[A-Z]/.test(it.fk))))); // חלב וביצים מהמאגר המורחב — כמו חלב וביצים רגילים, לא "ארוחה מן החי"
 const OMNI_SUM_KEYS=["kcal","protein","fiber","satFat","cholesterol","sodium"];
 // mealsList — מערך של ארוחות (כל ארוחה = מערך פריטים). ארוחה "מן החי" = יש בה פריט מנה מן החי (כולל התוספות שלה)
-function omniSplit(mealsList){ const z=()=>({n:0,...Object.fromEntries(OMNI_SUM_KEYS.map(k=>[k,0]))}); const r={plant:z(),omni:z(),redG:0,fishN:0,poultryN:0,redN:0,procG:0,procN:0,dairyP:0};
+function omniSplit(mealsList){ const z=()=>({n:0,...Object.fromEntries(OMNI_SUM_KEYS.map(k=>[k,0]))}); const r={plant:z(),omni:z(),redG:0,fishN:0,poultryN:0,redN:0,procG:0,procN:0,dairyP:0,upfK:0,drinkN:0};
   for (const meal of mealsList||[]) { if (!meal||!meal.length) continue; const isO=meal.some(isOmniItem); const side=isO?r.omni:r.plant; side.n++; r.dairyP+=dairyPortions(meal);
     const t=sumNuts(meal.map(x=>ingNut(x.fk,x.g,x.soaked))); OMNI_SUM_KEYS.forEach(k=>{ side[k]+=(k==="kcal"?calcKcalActual(t):(t[k]||0)); });
+    r.upfK+=upfKcalOf(meal); meal.forEach(x=>{ if (x&&FDB[x.fk]?.grp==="drinks") r.drinkN+=(x.g||0)/240; }); /* מעובד מאוד (קלוריות) ושתייה ממותקת (כוסות) — לפערים בתפריט הטיפוסי */
     if (isO) { const gs=new Set(); meal.forEach(x=>{ const gr=OMNI_GROUP[x.fk]; if (!gr) return; gs.add(gr[0]); if (gr[0]==="red") r.redG+=(x.g||0)*gr[1]; if (gr[0]==="processed") r.procG+=(x.g||0)*gr[1]; });
       if (gs.has("fish")) r.fishN++; if (gs.has("poultry")) r.poultryN++; if (gs.has("red")) r.redN++; if (gs.has("processed")) r.procN++; } }
   return r; }
 // רשומה קומפקטית ליומן המעקב (trackHist[dk].om) — רק כשיש ארוחה מן החי ביום; omniMerge מסכם ימים לשבוע
 const omniRound=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==="number"?Math.round(v*10)/10:v]));
-function omniDayRec(mealsList){ const r=omniSplit(mealsList); if (!r.omni.n&&!r.plant.n) return null; /* גם יום צמחי מלא נשמר — כדי שחלק הצמחי בשבוע יהיה מדויק */ return {p:omniRound(r.plant),o:omniRound(r.omni),redG:Math.round(r.redG),fishN:r.fishN,redN:r.redN,poultryN:r.poultryN,procG:Math.round(r.procG),procN:r.procN,dairyP:Math.round(r.dairyP*10)/10}; }
+function omniDayRec(mealsList){ const r=omniSplit(mealsList); if (!r.omni.n&&!r.plant.n) return null; /* גם יום צמחי מלא נשמר — כדי שחלק הצמחי בשבוע יהיה מדויק */ return {p:omniRound(r.plant),o:omniRound(r.omni),redG:Math.round(r.redG),fishN:r.fishN,redN:r.redN,poultryN:r.poultryN,procG:Math.round(r.procG),procN:r.procN,dairyP:Math.round(r.dairyP*10)/10,upfK:Math.round(r.upfK),drinkN:Math.round(r.drinkN*10)/10}; }
 function omniMerge(recs){ const z=()=>({n:0,...Object.fromEntries(OMNI_SUM_KEYS.map(k=>[k,0]))}); const out={plant:z(),omni:z(),redG:0,fishN:0,redN:0,poultryN:0,procG:0,procN:0,dairyP:0}; let any=false;
   (recs||[]).forEach(r=>{ if (!r) return; any=true; ["n",...OMNI_SUM_KEYS].forEach(k=>{ out.plant[k]+=r.p?.[k]||0; out.omni[k]+=r.o?.[k]||0; }); ["redG","fishN","redN","poultryN","procG","procN","dairyP"].forEach(k=>{ out[k]+=r[k]||0; }); });
+  /* מעובד מאוד ושתייה ממותקת — רק כשכל הימים נרשמו עם הנתון (רשומות ישנות בלעדיו — לא מוצג) */
+  ["upfK","drinkN"].forEach(k=>{ out[k]=(recs||[]).filter(Boolean).every(r=>r[k]!=null)?(recs||[]).reduce((a,r)=>a+(r?.[k]||0),0):null; });
   return any&&out.omni.n?out:null; }
 // כרטיס הסיכום — בלשונית התזונה (מתוכנן/בפועל) ובמעקב השבועי. days — מספר ימי השבוע שהסיכום מכסה (לממוצע יומי)
 function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTotals,onGoal,onMed}){
@@ -23505,7 +23543,8 @@ function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTota
   const chk=(ok,txt)=><div style={{fontSize:12.5,color:ok==null?"#34443b":ok?"#2e7d32":"#a6440f",lineHeight:1.5,marginTop:3}}>{ok==null?"•":ok?"✓":"⚠"} {txt}</div>;
   const wk=d>=4; // פחות מ-4 ימים — לא מחשבים "לשבוע" (יום אחד עם דג ≠ 7 ארוחות דגים בשבוע); מציגים את מה שהיה בפועל
   // מספר הפערים מהמומלץ (לבקשת המשתמש — במצב הטיפוסי התפריט כמו שנוהג לאכול, והמשתמש צריך לראות את הפערים גם כשהפאנל מקופל)
-  const gapN=[naDay>naCapP*1.01, data.procG>0, satPct>=10, wk&&(med?data.redG/OMNI_RAW_F*7/d>300:red7>500), fibDay<fibT.min, wk&&fish7<(med?1:2)].filter(Boolean).length;
+  const upfPct=data.upfK!=null&&tot("kcal")>0?data.upfK/tot("kcal")*100:null, drink7=data.drinkN!=null?(wk?data.drinkN*7/d:data.drinkN):null; /* מעובד מאוד ושתייה ממותקת (לבקשת המשתמש) */
+  const gapN=[naDay>naCapP*1.01, data.procG>0, satPct>=10, wk&&(med?data.redG/OMNI_RAW_F*7/d>300:red7>500), fibDay<fibT.min, wk&&fish7<(med?1:2), upfPct!=null&&upfPct>=20, drink7!=null&&drink7>=1].filter(Boolean).length;
   const dTxt=he?(d===1?"ביום אחד":`ב־${f0(d)} ימים`):(d===1?"in one day":`in ${f0(d)} days`);
   return(
     <div data-omni-summary style={{background:"#FFFFFF",borderRadius:12,padding:"10px 12px",border:"1px solid #e3cfb2",marginBottom:10}}>
@@ -23530,6 +23569,8 @@ function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTota
         const s7=v=>wk?v*7/d:v, dd=data.dairyP!=null?data.dairyP/d:null, poul=s7(data.poultryN), redRaw=s7(data.redG/OMNI_RAW_F), L=[];
         if (naDay>naCapP*1.01) L.push(he?`נתרן — כ־${f0(naDay)} מ״ג ביום (תקרה ${naCapP.toLocaleString("en-US")}). ${med?"״➖ פחות״ או ״🔄 הצעה אחרת״ במנות המלוחות, וסלט בלי מלח.":"״🔄 הצעה אחרת״ למנות המלוחות, או ״🫒 תכנון ים־תיכוני״."}`:`Sodium — about ${f0(naDay)} mg a day (ceiling ${naCapP.toLocaleString("en-US")}). ${med?"'➖ Less' or '🔄 Another suggestion' on the salty dishes, and salad without salt.":"'🔄 Another suggestion' for the salty dishes, or '🫒 Mediterranean planning'."}`);
         if (data.procG>0) L.push(he?"בשר מעובד — כדאי להחליף בעוף, דג או קטניות.":"Processed meat — swap it for chicken, fish or legumes.");
+        if (upfPct!=null&&upfPct>=20) L.push(he?`מזון מעובד מאוד — כ־${f0(upfPct)}% מהקלוריות (חטיפים, ממתקים, מאפים, נקניקים). כדאי להחליף חלק בפרי, יוגורט או אגוזים.`:`Ultra-processed food — about ${f0(upfPct)}% of calories (snacks, sweets, pastries, deli). Swap some for fruit, yogurt or nuts.`);
+        if (drink7!=null&&drink7>=1) L.push(he?`שתייה ממותקת — כ־${f1(drink7)} כוסות ${wk?"בשבוע":dTxt}. מים, סודה או תה בלי סוכר במקומה.`:`Sugary drinks — about ${f1(drink7)} glasses ${wk?"a week":dTxt}. Water, soda water or unsweetened tea instead.`);
         if (satPct>=10) L.push(he?`שומן רווי — ${f1(satPct)}% מהקלוריות (עד 10%).`:`Saturated fat — ${f1(satPct)}% of calories (under 10%).`);
         if (wk&&(med?redRaw>300:red7>500)) L.push(he?(med?`בשר אדום — כ־${f0(redRaw)} גרם נא בשבוע (עד 300). אפשר להחליף ארוחה בעוף, דג או ארוחה צמחית.`:`בשר אדום — כ־${f0(red7)} גרם בשבוע (עד 350–500). אפשר להחליף ארוחה בעוף, דג או ארוחה צמחית.`):(med?`Red meat — about ${f0(redRaw)} g raw a week (up to 300). Swap a meal for chicken, fish or a plant-based meal.`:`Red meat — about ${f0(red7)} g a week (up to 350–500). Swap a meal for chicken, fish or a plant-based meal.`));
         if (fibDay<fibT.min) L.push(he?`סיבים — ${f0(fibDay)} גרם ביום (לפחות ${fibT.min}). עוד ארוחה צמחית תעזור.`:`Fiber — ${f0(fibDay)} g a day (at least ${fibT.min}). One more plant-based meal helps.`);
@@ -23562,6 +23603,8 @@ function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTota
       {data.procG>0?chk(null,he?`בשר מעובד (נקניק, פסטרמה, נקניקיות): כ־${f0(wk?data.procG*7/d:data.procG)} גרם ${wk?"בשבוע":dTxt}, ${data.procN===1?"בארוחה אחת":`ב־${data.procN} ארוחות`}. ההמלצה (WCRF): להמעיט ככל האפשר — הקשר לסרטן המעי הגס מבוסס היטב.`:`Processed meat (deli meats, pastrami, hot dogs): about ${f0(wk?data.procG*7/d:data.procG)} g ${wk?"a week":dTxt}, in ${data.procN} meals. Recommendation (WCRF): eat as little as possible — the link to bowel cancer is well established.`)
         :chk(true,he?`בשר מעובד: לא היה ${wk?"השבוע":dTxt}.`:`Processed meat: none ${wk?"this week":dTxt}.`)}</>}
       {chk(fibDay>=fibT.min,he?`סיבים: ${f0(fibDay)} גרם ליום (יעד מינימלי ${fibT.min}).`:`Fiber: ${f0(fibDay)} g a day (minimum target ${fibT.min}).`)}
+      {upfPct!=null&&chk(upfPct<20,he?`מזון מעובד מאוד: כ־${f0(upfPct)}% מהקלוריות (מומלץ להמעיט ככל האפשר).`:`Ultra-processed food: about ${f0(upfPct)}% of calories (keep it as low as possible).`)}
+      {drink7!=null&&chk(drink7<1,he?`שתייה ממותקת: ${drink7>0?`כ־${f1(drink7)} כוסות ${wk?"בשבוע":dTxt}`:"לא היה"} (מומלץ מים).`:`Sugary drinks: ${drink7>0?`about ${f1(drink7)} glasses ${wk?"a week":dTxt}`:"none"} (water recommended).`)}
       {!med&&chk(naDay<=naCapP*1.01,he?`נתרן: ${f0(naDay)} מ״ג ליום (תקרה ${naCapP.toLocaleString("en-US")}${naCapP<2300?" — לפי הפרופיל":""}). ${pct(O.sodium,tot("sodium"))}% ממנו מהארוחות מן החי.`:`Sodium: ${f0(naDay)} mg a day (ceiling ${naCapP.toLocaleString("en-US")}${naCapP<2300?" — per your profile":""}). ${pct(O.sodium,tot("sodium"))}% of it from the animal-based meals.`)}
       {med&&(()=>{ const rr=data.redG/OMNI_RAW_F, s7=v=>wk?v*7/d:v, per=wk?(he?"בשבוע":"a week"):dTxt, dd=data.dairyP!=null?data.dairyP/d:null;
         return <div data-omni-med-check style={{background:"#F3F7EC",border:"1px solid #d5e3c4",borderRadius:10,padding:"7px 9px",marginTop:8}}>
@@ -26333,7 +26376,7 @@ function AppInner(){
     setWeekPlanLoading(true); setWeekPlanProgress(null);
     generateWeekForModeAsync(weekPlanMode,p=>{ if(!cancelled()) setWeekPlanProgress(p); },cancelled)
       .then(w=>{ if(cancelled()) return; const w1=w?Object.fromEntries(Object.entries(w).map(([k,d])=>[k,flexOwnDay(+String(k).slice(1))?Object.fromEntries(MEAL_KEYS.map(mk=>{ const a0=(meals[k]||{})[mk]||[]; return [mk,weekPlanMode==="completeWeek"?a0:[]]; })) /* יום משלי: בתפריט חדש לשבוע — מנה מן החי חדשה (באג: יום שהיה צמחי ועבר ל"משלי" נשאר צמחי, כי התוכן הקודם נחשב "מה שהמשתמש מילא"); ב"השלם שבוע" — מה שיש נשאר */:(()=>{ const c=consolidateMealSalads(d), di=+String(k).slice(1); return Object.fromEntries(Object.entries(c||{}).map(([mk,a])=>[mk,MEAL_KEYS.includes(mk)&&flexOwnMeal(di,mk)?(weekPlanMode==="completeWeek"&&omniIdOf(meals[k]?.[mk])?meals[k][mk]:[]):a])); })()])):w;
-        const w2=rxCardioApp(menoCalciumWeek(menoSoyWeek(w1&&profile.flex?omniNutsSeedsWeek(omniPlanFill(w1,flexOwnMeal,target,userExclFks,false,omniMedOn(profile)),fk=>!!FDB[fk]&&!userExclFks.has(fk)):w1))); /* ארוחות משלי — הצעת מנה מן החי לפי היעד (נספרת בתזונה) */ setWeekPlanData(w2); /* יום משלי — בתצוגה המקדימה כמו שהוא */ setWeekPlanLoading(false);
+        const w2=rxCardioApp(menoCalciumWeek(menoSoyWeek(w1&&profile.flex?omniNutsSeedsWeek(omniPlanFill(w1,flexOwnMeal,target,userExclFks,false,omniMedOn(profile)),fk=>!!FDB[fk]&&!userExclFks.has(fk),omniMedOn(profile)):w1))); /* ארוחות משלי — הצעת מנה מן החי לפי היעד (נספרת בתזונה) */ setWeekPlanData(w2); /* יום משלי — בתצוגה המקדימה כמו שהוא */ setWeekPlanLoading(false);
         if (autoWeek){ if (w2){ handleApplyWeekPlan(weekPlanMode==="completeWeek"?changedDaysOnly(w2):w2,weekPlanMode==="completeWeek"); } setWeekPlanOpen(false); } })
       .catch(e=>{ console.error(e); if(!cancelled()) setWeekPlanLoading(false); });
   };
@@ -26522,7 +26565,8 @@ function AppInner(){
   const dayKey=`d${dayIdx}`;
   function getMeal(mk){return meals[dayKey]?.[mk]||[];}
   // 🍖 אוכל/ת הכל: ארוחה שאינה צמחית ("ארוחה משלי") — לא מתוכננת, לא נחשבת "חסרה", ונספרת בסיכום השבועי רק בחלקה של היום שתוכנן
-  OMNI_CTX.noTreat=(profile.goal||"maintain")==="lose"; /* ירידה במשקל — בלי ממתקים/פיצה כארוחה מן החי */
+  OMNI_CTX.lose=(profile.goal||"maintain")==="lose"; OMNI_CTX.typical=!omniMedOn(profile);
+  OMNI_CTX.noTreat=OMNI_CTX.lose&&!OMNI_CTX.typical; /* ירידה במשקל בים-תיכוני — בלי ממתקים/פיצה; בתפריט הטיפוסי (לבקשת המשתמש: "לשקף את התפריט הישראלי הטיפוסי") — בתדירות מופחתת */
   OMNI_CTX.rx=rxActive(profile)&&hp.rx&&target?{...hp.rx,naCap:hp.sodiumMax||2300,target}:null; /* מודול 3 — בחירת המנה לפי המרשם */
   function flexOwnMeal(d,mk){ if (!profile.flex) return false; return !(flexGridOf(profile)[`d${d}`]||[]).includes(mk); }
   function flexOwnDay(d){ return MEAL_KEYS.every(mk=>flexOwnMeal(d,mk)); }
@@ -26839,7 +26883,7 @@ function AppInner(){
           day[mk]=flexOwnMeal(di,mk)?(keepOwn&&p0.length&&!omniIdOf(p0)?p0:((week[dk]||{})[mk]||[]).filter(it=>it._omni||it._omniSide).map(it=>({...it,_id:uid()}))):((week[dk]||{})[mk]||[]).map(it=>({fk:it.fk,g:it.g,_id:uid()})); }); /* ארוחה משלי — רק הצעת המנה מן החי */
         next[dk]=day;
       });
-      const filled=rxCardioApp(menoCalciumWeek(menoSoyWeek(profile.flex?omniNutsSeedsWeek({...next,...omniPlanFill(next,flexOwnMeal,target,userExclFks,false,omniMedOn(profile))},fk=>!!FDB[fk]&&!userExclFks.has(fk)):next))); /* ארוחה משלי ריקה — מקבלת מנה */
+      const filled=rxCardioApp(menoCalciumWeek(menoSoyWeek(profile.flex?omniNutsSeedsWeek({...next,...omniPlanFill(next,flexOwnMeal,target,userExclFks,false,omniMedOn(profile))},fk=>!!FDB[fk]&&!userExclFks.has(fk),omniMedOn(profile)):next))); /* ארוחה משלי ריקה — מקבלת מנה */
       save("wfpb_meals",filled);
       return filled;
     });
