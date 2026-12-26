@@ -23638,6 +23638,23 @@ const iodineLine=(val,dri,hp,lang)=>{ if (iodineSuppOn()) return null; const he=
       :"Iodine — close to the target, but not for sure. On a plant-based menu it's hard to reach the full target from food, and iodine deficiency is common in Israel. Ask your doctor or dietitian whether you need an iodine supplement.");
   const extra=lowNa?(he?" תקרת הנתרן שלך נמוכה יותר, ולכן התפריט מוסיף פחות מלח.":" Your sodium ceiling is lower, so the menu adds less salt."):"";
   return <div key="iodine" data-iodine-line>{simpleLine("🧂",<>{txt}{extra}{suppBtn(lang)}</>,below?"#a6440f":undefined)}</div>; };
+// שומן רווי וכולסטרול (לבקשת המשתמש: "האם לא צריך להוסיף הערות באיך היום שלי?") — שומן רווי מעל 10% מהקלוריות
+// (משרד הבריאות / WHO; במרשם קליני — הסף שבמרשם): שורה עם המקורות והצעה לפי המקור הראשון. כולסטרול — אין יעד מספרי
+// לבריאים; שורת מידע רק ביום/שבוע קיצוני (מעל 600 מ״ג ביום בממוצע)
+const topFkBy=(items,k)=>{ const by={}; (items||[]).forEach(x=>{ if(!x||!x.fk) return; by[x.fk]=(by[x.fk]||0)+(ingNut(x.fk,x.g,x.soaked)[k]||0); }); return Object.entries(by).sort((a,b)=>b[1]-a[1])[0]?.[0]||""; };
+const fatSumOf=items=>(items||[]).reduce((a,x)=>{ if(!x||!x.fk) return a; const n=ingNut(x.fk,x.g,x.soaked); a.k+=calcKcalActual(n)||n.kcal||0; a.sf+=n.satFat||0; a.ch+=n.cholesterol||0; return a; },{k:0,sf:0,ch:0});
+function satFatLine(items,profile,lang,days=1,scope){ const he=lang==="he", t=fatSumOf(items); if (!(t.k>0)) return null; const hp=resolveHealthProfile(profile), cap=(hp.rx&&hp.rx.satFatPct)||10;
+  const pct=t.sf*9/t.k*100; if (pct<=cap+0.05) return null; const src=topSourcesText(items,"satFat",lang), top=topFkBy(items,"satFat");
+  const fd=FDB[top]||TEMP_FDB[top]||{}, nm=fd.he||"", gr=(typeof OMNI_GROUP!=="undefined"&&OMNI_GROUP[top]||[])[0];
+  const tip=/coconut|קוקוס/i.test(top+nm)?(he?"שמן זית במקום מוצרי קוקוס":"olive oil instead of coconut products")
+    :naCheese(top)||/butter|cream|Cream|חמאה|שמנת|גבינ/i.test(top+nm)?(he?"גבינה 5%, ולמריחה — שמן זית או טחינה במקום חמאה ושמנת":"5% cheese, and olive oil or tahini instead of butter and cream")
+    :gr==="red"||gr==="processed"?(he?"עוף, הודו או דג במקום בשר אדום או מעובד":"chicken, turkey or fish instead of red or processed meat")
+    :/בורקס|עוג|מאפ|קרואסון|פיצה|burekas|cake|pizza|croissant/i.test(top+nm)?(he?"לחם מלא או פרי במקום מאפים ועוגות":"wholegrain bread or fruit instead of pastries and cake")
+    :(he?"פחות מזון שומני מן החי ומאפים":"less fatty animal food and pastries");
+  const typ=profile?.flex&&!omniMedOn(profile)?(he?", או מעבר לתפריט ים-תיכוני":", or switch to the Mediterranean menu"):"";
+  return simpleLine("⚠",he?`שומן רווי גבוה${scope?` ${scope}`:""} — כ־${fmtN(pct,0)}% מהקלוריות (עד ${cap}%)${src?` — בעיקר מ: ${src}`:""}. הצעה: ${tip}${typ}.`:`Saturated fat is high${scope?` ${scope}`:""} — about ${fmtN(pct,0)}% of calories (up to ${cap}%)${src?` — mainly from: ${src}`:""}. Tip: ${tip}${typ}.`,"#a6440f"); }
+function cholLine(items,lang,days=1){ const he=lang==="he", t=fatSumOf(items), v=t.ch/(days||1); if (v<=600) return null; const src=topSourcesText(items,"cholesterol",lang);
+  return simpleLine("ℹ️",he?`כולסטרול גבוה${days>1?" השבוע":" היום"} — כ־${fmtN(v,0)} מ״ג ביום${src?` — בעיקר מ: ${src}`:""}. לאנשים בריאים אין יעד מספרי; עם כולסטרול LDL גבוה, סוכרת או מחלת לב — כדאי פחות חלמונים ואיברים פנימיים (כמו כבד), ולהתייעץ עם הדיאטנית.`:`High cholesterol${days>1?" this week":" today"} — about ${fmtN(v,0)} mg a day${src?` — mainly from: ${src}`:""}. Healthy people have no numeric target; with high LDL, diabetes or heart disease — fewer egg yolks and organ meats (like liver), and talk to your dietitian.`); }
 function SimpleDaySummary({totals,target,profile,lang,full,week,cost,dailyBudget,items}){
   const he=lang==="he"; const dri=getDRI(profile.age||35,profile.sex||"male",profile.pregnant,menoArgOf(profile)); const hp=resolveHealthProfile(profile);
   const fw=week&&week.flex&&week.flex.dayW>0&&week.flex.dayW<1?week.flex.dayW:1; /* אוכל/ת הכל — יום חלקי: מול חלק היום שתוכנן */
@@ -23651,6 +23668,7 @@ function SimpleDaySummary({totals,target,profile,lang,full,week,cost,dailyBudget
       if (k==="manganese") { lines.push(simpleLine("ℹ️",he?`מנגן גבוה היום${src?` — בעיקר מ: ${src}`:""}. ממזון זה בדרך כלל לא מזיק; אם זה חוזר — אפשר להקטין ב״✏️ בנה וערוך״.`:`Manganese is high today${src?` — mainly from: ${src}`:""}. From food this is usually harmless; if it keeps happening — reduce it in '✏️ Build & edit'.`,"#1f5f8b")); return; } // מנגן — מידע ולא אזהרה (לבקשת המשתמש, אחרי סקירת דיאטן)
       lines.push(simpleLine("⛔",he?`${DRI_LABELS[k].he} מעל התקרה היום${src?` — בעיקר מ: ${src}`:""}. אפשר להקטין אחד מהם ב״✏️ בנה וערוך״, או ״📅 תפריט חדש ליום״.`:`${DRI_LABELS[k].en} above the ceiling today${src?` — mainly from: ${src}`:""}. You can reduce one of them in '✏️ Build & edit', or use '📅 New day menu'.`,"#b3261e")); } });
     const naIssue=(totals.sodium||0)>(hp.sodiumMax||2300)*1.01||naKInRange(totals,hp)===false; /* סקירת דיאטן: לא "היום מאוזן" ליד אזהרת נתרן */
+    const sfL=satFatLine(items,profile,lang,1,he?"היום":"today"), chL=cholLine(items,lang,1); if (sfL) lines.push(sfL); if (chL) lines.push(chL);
 
     if (naKInRange(totals,hp)===false) lines.push(kNaLine(lang));
     lines.push(simpleLine(pct>=95&&pct<=105?"✓":"•", (fw<1?(he?"הקלוריות של הארוחות הצמחיות ":"Calories of the plant-based meals "):"")+(pct>=95&&pct<=105?(fw<1?(he?"בטווח (ביחס לחלקן מהיום)":"in range (for their share of the day)"):(he?"הקלוריות בטווח":"Calories in range")):pct<95?(fw<1?(he?"מתחת ליעד":"below target"):(he?"הקלוריות מתחת ליעד":"Calories below target")):(fw<1?(he?"מעל היעד":"above target"):(he?"הקלוריות מעל היעד":"Calories above target"))), pct>=95&&pct<=105?"#2e7d32":"#a6440f"));
@@ -23662,7 +23680,7 @@ function SimpleDaySummary({totals,target,profile,lang,full,week,cost,dailyBudget
     // בלי כפילות מול ״📅 השבוע״ (לבקשת המשתמש): כאן רק שורה אחת — כמה רכיבים כדאי לחזק; הטבלה וההצעות — בלשונית ״📊 תזונה״
     const low=MICRO_KEYS.filter(k=>k!=="vitB12"&&k!=="vitD"&&k!=="sodium"&&!(k==="iodine"&&iodineSuppOn())&&dri[k]&&mv(k)<dri[k].warn).sort((a,b)=>mv(a)/dri[a].dri-mv(b)/dri[b].dri);
     if (low.length) lines.push(<button key="gaps" data-day-gaps onClick={()=>{ try{ window.dispatchEvent(new Event("pv-go-nutrition")); }catch(e){} }} style={{display:"flex",gap:7,alignItems:"flex-start",textAlign:"start",background:"none",border:"none",padding:0,marginBottom:5,cursor:"pointer",fontSize:15.5,fontWeight:600,color:"#8a3408",lineHeight:1.5}}><span>•</span><span>{he?`${useWeek?"השבוע":"היום"} כדאי לחזק ${low.length===1?"רכיב אחד":low.length+" רכיבים"} (${low.slice(0,3).map(k=>DRI_LABELS[k].he).join(", ")}${low.length>3?"…":""}) — מה להוסיף: `:`${useWeek?"This week":"Today"}, ${low.length} nutrient${low.length>1?"s":""} worth boosting (${low.slice(0,3).map(k=>DRI_LABELS[k].en).join(", ")}${low.length>3?"…":""}) — what to add: `}<u style={{color:"#2277a8"}}>{he?"בטבלה ב״📊 תזונה״":"see the table in '📊 Nutrition'"}</u></span></button>);
-    if (!low.length && pct>=95 && pct<=105) lines.push(simpleLine("✓",naIssue?(he?"שאר הערכים בטווח — רק הנתרן דורש תשומת לב":"Everything else is on target — only sodium needs attention"):(he?"היום מאוזן":"A balanced day"),"#2e7d32"));
+    if (!low.length && pct>=95 && pct<=105) lines.push(simpleLine("✓",sfL||chL?(he?"שאר הערכים בטווח — מלבד מה שמסומן למעלה":"Everything else is on target — apart from what's marked above"):naIssue?(he?"שאר הערכים בטווח — רק הנתרן דורש תשומת לב":"Everything else is on target — only sodium needs attention"):(he?"היום מאוזן":"A balanced day"),"#2e7d32"));
     if (!profile.flex&&!b12Marked()) lines.push(<Fragment key="b12">{b12Line(profile,lang)}</Fragment>);
     if (!profile.flex) { const il=iodineLine(mv("iodine"),dri,hp,lang); if (il) lines.push(il); }
     lines.push(<div key="n" style={{fontSize:14,color:"#34443b",marginTop:4}}>{he?"התמונה המלאה — לאורך השבוע, בלשונית ״📊 תזונה״.":"The full picture is weekly — in the 📊 Nutrition tab."}</div>);
@@ -23681,6 +23699,7 @@ function SimpleMicroPanel({weekTotals,days,profile,lang,full,sourceLabel,weekIte
     // תקרות בטיחות — סך יומי; באוכל/ת הכל: רק ימים צמחיים מלאים (על ימים חלקיים אין את סך היום)
     const capT=flex?((flex.full&&flex.full.totals)||{}):weekTotals, capN=flex?((flex.full&&flex.full.n)||0):days;
     if (capN>0&&(capT.sodium||0)>(hp.sodiumMax||2300)*capN*1.02) lines.push(simpleLine("⛔",sodiumAdvice(weekItems,lang,he?"השבועית":"weekly",(capT.sodium||0)/capN,hp.sodiumMax||2300),"#b3261e")); // נתרן מעל התקרה — ראשון (לבקשת המשתמש)
+    { const sfW=satFatLine(weekItems,profile,lang,days,he?"השבוע":"this week"), chW=cholLine(weekItems,lang,days); if (sfW) lines.push(sfW); if (chW) lines.push(chW); } /* שומן רווי וכולסטרול — ממוצע השבוע (לבקשת המשתמש) */
     if (capN>0) ["selenium","iodine","manganese"].forEach(k=>{ const d=dri[k]; if(d?.ul!=null&&(capT[k]||0)>d.ul*capN){ const src=topSourcesText(weekItems,k,lang);
       if (k==="manganese") { lines.push(simpleLine("ℹ️",he?`מנגן גבוה השבוע${src?` — בעיקר מ: ${src}`:""}. ממזון זה בדרך כלל לא מזיק; אם זה חוזר — אפשר להקטין ב״✏️ בנה וערוך״.`:`Manganese is high this week${src?` — mainly from: ${src}`:""}. From food this is usually harmless; if it keeps happening — reduce it in '✏️ Build & edit'.`,"#1f5f8b")); return; }
       lines.push(simpleLine("⛔",he?`${DRI_LABELS[k].he} מעל התקרה השבועית${src?` — בעיקר מ: ${src}`:""}. אפשר להקטין אותם ב״✏️ בנה וערוך״.`:`${DRI_LABELS[k].en} above the weekly ceiling${src?` — mainly from: ${src}`:""}. You can reduce them in '✏️ Build & edit'.`,"#b3261e")); } });
@@ -24593,7 +24612,13 @@ function Summary({totals,target,goal,wKg,profile,lang,onInfo,estimatedCost,daily
         </div>
         <Bar value={totals.fiber} goal={fiberTargetsOf(target,profile?.age).goal} color="#8e5fa8" h={4} trackColor="#E2DED4"/>
       </div>
-      {(profile?.eatsDairyEggs||profile?.flex)&&<div style={{marginTop:8,background:"#fdecea",borderRadius:9,padding:"7px 10px",border:"1px solid #f0b8ac",fontSize:11,color:"#7a2d05",fontWeight:700}}>{/* רק כשיש ביצים/חלב בתפריט (לבקשת המשתמש: הוצג גם לטבעונים) */}
+      {profile?.flex&&(()=>{ /* אוכל/ת הכל (לבקשת המשתמש) — כמו בסיכום השבועי: ויטמין D תמיד; B12 רק מגיל 50 או כשהצריכה היום מתחת ליעד */
+        const he=lang==="he", b12T=getDRI(profile.age||35,profile.sex||"male",profile.pregnant)?.vitB12?.dri||2.4, b12=totals?.vitB12||0, old=(+profile.age||0)>=50, low=b12<b12T*0.95;
+        return <div data-omni-supp style={{marginTop:8,background:"#F7EFE3",borderRadius:9,padding:"7px 10px",border:"1px solid #E3D3BC",fontSize:11,color:"#5a3a10",fontWeight:700,lineHeight:1.5}}>
+          <div>☀️ {he?"ויטמין D — מומלץ לרוב המבוגרים, גם לאוכלי כל (בעיקר בחורף ומגיל 65).":"Vitamin D — recommended for most adults, omnivores too (especially in winter and from 65)."}</div>
+          {(old||low)&&<div>💊 {old?(he?"B12 — מגיל 50 הספיגה מהמזון יורדת: כדאי לבדוק B12 בדם ולשקול תוסף לפי הנחיה מדיאטנית/רופא.":"B12 — from 50, absorption from food declines: worth a blood test and considering a supplement per guidance."):(he?`B12 — היום כ־${fmtN(b12,1)} מק״ג מול ${fmtN(b12T,1)}: דגים, ביצים, חלב ויוגורט.`:`B12 — about ${fmtN(b12,1)} µg today vs ${fmtN(b12T,1)}: fish, eggs, dairy.`)}</div>}
+        </div>; })()}
+      {profile?.eatsDairyEggs&&!profile?.flex&&<div style={{marginTop:8,background:"#fdecea",borderRadius:9,padding:"7px 10px",border:"1px solid #f0b8ac",fontSize:11,color:"#7a2d05",fontWeight:700}}>{/* רק כשיש ביצים/חלב בתפריט (לבקשת המשתמש: הוצג גם לטבעונים) */}
         ⚠ {lang==="he"?"B12 וויטמין D: יש כאן מקור טבעי נוסף (ביצים/חלב), אך זה עדיין עשוי שלא להספיק לבד עבור רוב האנשים — יש לוודא עם רופא/דיאטן/ית אם נדרש תיסוף, ובאיזה מינון.":"B12 & Vitamin D: there's an additional natural source here (eggs/dairy), but it may still not be enough alone for most people — check with a physician/dietitian whether supplementation is needed, and at what dose."}
       </div>}
     </div>
@@ -27390,7 +27415,7 @@ function AppInner(){
   // מסכי-משנה בלשונית "אבות המזון" (לבקשת המשתמש): מאקרו+חלבון / יחס אומגות+המרת ALA / חומצות אמינו חיוניות / שומן רווי וכולסטרול
   const MACRO_SUBS=[
     {k:"macro",l:lang==="he"?"🍽 מאקרו":"🍽 Macros",node:(<MacroReportPanel dayTotals={displayTotals} weekTotals={dashSource==="actual"?weeklyActualTotals:weeklyPlannedTotals} target={target} wKg={wKg} hp={hp} weekDays={dashSource==="actual"?7:plannedDaysN} lang={lang} onInfo={setInfoOpen}/>)},
-    {k:"omega",l:lang==="he"?"⚖️ אומגה 3 ו-6":"⚖️ Omega-3 & 6",node:(<><TermHint k="omega" lang={lang}/>{omegaRatioTableNode}<div style={{marginTop:16}}>{omegaConversionNode}</div></>)},
+    {k:"omega",l:lang==="he"?"⚖️ אומגה 3 ו-6":"⚖️ Omega-3 & 6",node:(<><TermHint k="omega" lang={lang}/>{omegaRatioTableNode}{!profile.flex&&<div style={{marginTop:16}}>{omegaConversionNode}</div>}</>)}, /* אוכל/ת הכל — EPA/DHA ישירות מדגים (שורת "אומגה 3 מדגים" בטבלה); ההמרה מ-ALA לא רלוונטית (לבקשת המשתמש) */
     {k:"amino",l:lang==="he"?"🧬 חומצות אמינו חיוניות":"🧬 Essential Amino Acids",node:(<><TermHint k="amino" lang={lang}/>{aminoSectionNode}</>)},
     {k:"satfat",l:lang==="he"?"🥓 שומן רווי וכולסטרול":"🥓 Sat. Fat & Cholesterol",node:satFatSectionNode},
   ];
