@@ -25936,7 +25936,7 @@ function AppInner(){
   // אתר-רגיל. את זה אי-אפשר לתקן לגמרי מהצד-שלנו (מגבלת-פלטפורמה של פיירפוקס), אבל אפשר להפוך את הטעינה-
   // מחדש לבלתי-מורגשת: שומרים את הלשונית והיום-הנבחר, וכשהאפליקציה עולה מחדש היא חוזרת בדיוק לאותו מקום
   // במקום לאפס ל-ברירת-המחדל — כך שגם אם הדף "נטען מחדש", זה מרגיש כמו "חזרתי לאותו מקום", לא כמו "ברח לי"
-  const[tab,setTabRaw]=useState("meals"); // תמיד נפתח ב"ארוחות" (לבקשת המשתמש) — לא זוכרים את הלשונית האחרונה
+  const[tab,setTabRaw]=useState("meals"); useEffect(()=>{ try{ window.__pvTab=tab; window.dispatchEvent(new CustomEvent("pv-tab",{detail:tab})); }catch(e){} },[tab]); /* דוח ביקורים (demo2) */ // תמיד נפתח ב"ארוחות" (לבקשת המשתמש) — לא זוכרים את הלשונית האחרונה
   // היסטוריית לשוניות לכפתור "חזור" של הטלפון (לבקשת המשתמש: "חזור" זרק אותו מהאפליקציה) — חזרה ללשונית הקודמת
   const tabHist=useRef([]); const tabNow=useRef(tab); tabNow.current=tab;
   const setTab = t => { if (t!==tabNow.current) { tabHist.current=[...tabHist.current.slice(-19),tabNow.current]; } setTabRaw(t); };
@@ -26360,7 +26360,7 @@ function AppInner(){
   // מנגנון "הצע/השלם שבוע מהארוחות שלי" הוסר: השבועי הכללי (generateWeekPlan) משלב באופן פעיל את המתכונים
   // שהמשתמש העלה (recipeIds מועבר הלאה ל-generateDayPlan בכל אחד מ-7 הימים). לצידו נוסף מחולל שבועי שני,
   // recipesNSF, שמריץ את generateRecipesNSFDayPlan (מתכונים+אגוזים/זרעים/פרי בלבד) פעם אחת לכל יום בשבוע
-  const generateWeekForMode=(mode)=>{
+  const generateWeekForMode=(mode)=>{ try{ window.dispatchEvent(new Event("pv-menu-built")); }catch(e){} /* דוח ביקורים (demo2) */
     if (simpleMode) { const exW=mode==="completeWeek"?existingWeekNow():null; const w=generateSimpleWeekPlan(target,recipes,dri,wKg,hp,excludedFks,{...simpleOpts(),...(exW?{existingWeek:exW}:{})}); return animalOn?simpleAnimalSubsWeek(w,excludedFks,exW,!!hp.menopause,!!profile.moreDairy,hp.sodiumMax):w; }
     if (mode==="completeWeek") return completeWeekFull(generateWeekForMode("full"),existingWeekNow(),target,planRecipes,recipeIds,dri,wKg,hp,excludedFks);
     if (mode!=="recipesNSF") return withBudgetCtx(budgetCtxNow(), ()=>generateWeekPlan(target,wKg,hp,dri,recipeIds,excludedFks));
@@ -26376,7 +26376,7 @@ function AppInner(){
     return result.week;
   };
   // אותו דבר ברקע (לבקשת המשתמש): מחזיר Promise ומדווח התקדמות — המסך לא קופא בזמן החישוב
-  const generateWeekForModeAsync=(mode,onProgress,isCancelled)=>{
+  const generateWeekForModeAsync=(mode,onProgress,isCancelled)=>{ try{ window.dispatchEvent(new Event("pv-menu-built")); }catch(e){}
     if (simpleMode) { const exW=mode==="completeWeek"?existingWeekNow():null; return new Promise(res=>setTimeout(()=>{ if (isCancelled&&isCancelled()) return res(null); const w=generateSimpleWeekPlan(target,recipes,dri,wKg,hp,excludedFks,{...simpleOpts(),...(exW?{existingWeek:exW}:{})}); res(animalOn?simpleTrimWeek(simpleAnimalSubsWeek(w,excludedFks,exW,!!hp.menopause,!!profile.moreDairy,hp.sodiumMax),target,wKg*hp.protPerKg):w); },0)); }
     if (mode==="completeWeek") { const ex=existingWeekNow(); return generateWeekForModeAsync("full",onProgress,isCancelled).then(w=>(!w||(isCancelled&&isCancelled()))?w:completeWeekFull(w,ex,target,planRecipes,recipeIds,dri,wKg,hp,excludedFks)); }
     if (mode!=="recipesNSF") return generateWeekPlanAsync(onProgress,isCancelled,budgetCtxNow(),target,wKg,hp,dri,recipeIds,excludedFks);
@@ -28196,6 +28196,18 @@ const demoWmOf=(name,code)=>{ if (!name) return DEMO_WM; const x=t=>String(t).re
 // ריק — demo2 ממשיך עם הסיסמה המשותפת. כל פתיחה חדשה נבדקת מול הגיליון (קוד שבוטל — נחסם בפתיחה הבאה); רענון דף באותה פתיחה — לא
 const DEMO_ACCESS_URL = "";
 const DEMO_ACCESS_SESSION="pv_demo_access_s", DEMO_ACCESS_LAST="pv_demo_access_last";
+// דוח ביקורים (לבקשת המשתמש: "דוח ביקורים כמו באפליקציית הברידג'") — demo2 עם קוד אישי: visit בפתיחה, ping כל דקה
+// כשהמסך גלוי (זמן פעיל מצטבר, לשוניות, תפריטים שנבנו), ועדכון אחרון ביציאה. נאסף רק שימוש — לא מידע תזונתי
+function useDemoVisits(acc){ useEffect(()=>{ if (!DEMO_ACCESS_URL||!acc) return;
+  const sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36); const tabs={}; let menus=0, sec=0, last=Date.now(), vis=document.visibilityState!=="hidden";
+  const tick=()=>{ const n=Date.now(); if (vis) sec+=Math.min(120,(n-last)/1000); last=n; };
+  const body=type=>{ tick(); return JSON.stringify({type,sid,code:acc.code,name:acc.who||acc.name,ua:(navigator.userAgent||"").replace(/^Mozilla\/5\.0 /,"").slice(0,60),sec:Math.round(sec),menus,tabs:Object.entries(tabs).map(([k,c])=>k+":"+c).join(",")}); };
+  const send=type=>{ try{ fetch(DEMO_ACCESS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body(type),keepalive:true}).catch(()=>{}); }catch(e){} };
+  const onTab=e=>{ const k=e&&e.detail; if (k) tabs[k]=(tabs[k]||0)+1; }, onMenu=()=>{ menus++; }; if (window.__pvTab) tabs[window.__pvTab]=1; /* הלשונית הפותחת — האירוע שלה קדם להאזנה */
+  const onVis=()=>{ tick(); vis=document.visibilityState!=="hidden"; if (!vis){ try{ navigator.sendBeacon?navigator.sendBeacon(DEMO_ACCESS_URL,new Blob([body("ping")],{type:"text/plain;charset=utf-8"})):send("ping"); }catch(e){} } };
+  window.addEventListener("pv-tab",onTab); window.addEventListener("pv-menu-built",onMenu); document.addEventListener("visibilitychange",onVis);
+  send("visit"); const iv=setInterval(()=>{ if (document.visibilityState!=="hidden") send("ping"); },60000);
+  return ()=>{ clearInterval(iv); window.removeEventListener("pv-tab",onTab); window.removeEventListener("pv-menu-built",onMenu); document.removeEventListener("visibilitychange",onVis); }; },[acc&&acc.code]); } // eslint-disable-line
 function DemoAccessGate({onOk}){ const last=(()=>{ try{ return JSON.parse(localStorage.getItem(DEMO_ACCESS_LAST)||"{}"); }catch{ return {}; } })();
   const[name,setName]=useState(last.name||""); const[code,setCode]=useState(last.code||""); const[busy,setBusy]=useState(false); const[err,setErr]=useState("");
   const go=async()=>{ const n=name.trim(), c=code.replace(/\s+/g,"").toUpperCase(); if (!n||!c||busy) return; setBusy(true); setErr("");
@@ -28212,6 +28224,7 @@ function DemoAccessGate({onOk}){ const last=(()=>{ try{ return JSON.parse(localS
       <div style={{fontSize:40,textAlign:"center"}}>🔑</div>
       <div style={{fontSize:21,fontWeight:800,textAlign:"center",marginTop:6}}>כניסה להדגמה</div>
       <div style={{fontSize:14.5,color:"#4A5A50",textAlign:"center",marginTop:6,lineHeight:1.5}}>הכניסה אישית. הקוד נמסר לך על ידי בעל האפליקציה — אין להעבירו לאחרים.</div>
+      <div data-demo-access-usage style={{fontSize:12.5,color:"#6B7C72",textAlign:"center",marginTop:6,lineHeight:1.5}}>נרשמים כניסות וזמן שימוש באפליקציה, לצורך שיפור ההדגמה. לא נאסף מידע תזונתי או אישי מעבר לשם.</div>
       <label style={{display:"block",fontSize:15,fontWeight:700,marginTop:18}}>שם מלא<input data-demo-access-name value={name} onChange={e=>setName(e.target.value)} autoComplete="name" style={inp}/></label>
       <label style={{display:"block",fontSize:15,fontWeight:700,marginTop:12}}>קוד אישי<input data-demo-access-code value={code} onChange={e=>setCode(e.target.value)} onKeyDown={e=>{ if (e.key==="Enter") go(); }} autoCapitalize="characters" autoComplete="off" dir="ltr" style={{...inp,letterSpacing:2,textAlign:"center"}}/></label>
       {err&&<div data-demo-access-err style={{marginTop:12,background:"#FDECEA",border:"1px solid #e6a39c",borderRadius:10,padding:"9px 12px",fontSize:14.5,color:"#8a1f11"}}>{err}</div>}
@@ -28244,6 +28257,7 @@ function DemoGate({children}){
   const[off,setOff]=useState(0); const[now,setNow]=useState(Date.now());
   const[terms,setTerms]=useState(()=>{ try{ return !!localStorage.getItem(DEMO_TERMS_KEY); }catch{ return false; } });
   const[acc,setAcc]=useState(()=>{ try{ return JSON.parse(sessionStorage.getItem(DEMO_ACCESS_SESSION)||"null"); }catch{ return null; } });
+  useDemoVisits(DEMO_ACCESS_URL?acc:null); /* דוח ביקורים */
   useEffect(()=>{ let dead=false;
     fetch(window.location.origin+"/?demo_t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(r=>{ const d=Date.parse(r.headers.get("Date")||""); if(!dead&&d) setOff(d-Date.now()); }).catch(()=>{});
     const iv=setInterval(()=>setNow(Date.now()),15000); return ()=>{ dead=true; clearInterval(iv); }; },[]);
