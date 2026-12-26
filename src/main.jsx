@@ -2,6 +2,20 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 
+// 📲 הוספה למסך הבית (לבקשת המשתמש): שומרים את אירוע ההתקנה של כרום/אנדרואיד כדי שכפתור באפליקציה יפתח אותו
+window.__pvInstallEvt = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.__pvInstallEvt = e; window.dispatchEvent(new Event("pv-install-ready")); });
+window.addEventListener("appinstalled", () => { window.__pvInstallEvt = null; });
+// מסך הצוות במחקר (?staff=1): האייקון במסך הבית נפתח בכתובת הראשית, בלי הפרמטר — זוכרים אותו במכשיר ומחזירים אותו
+// כשהאפליקציה נפתחת כמותקנת. ?staff=0 — מבטל
+try {
+  const sp = new URLSearchParams(window.location.search);
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (sp.get("staff") === "0") localStorage.removeItem("pv_staff_mode");
+  else if (sp.has("staff")) localStorage.setItem("pv_staff_mode", "1");
+  else if (standalone && localStorage.getItem("pv_staff_mode") === "1") { const u = new URL(window.location.href); u.searchParams.set("staff", "1"); window.history.replaceState(null, "", u.toString()); }
+} catch (e) {}
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />
