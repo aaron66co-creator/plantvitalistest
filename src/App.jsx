@@ -23245,8 +23245,11 @@ function FoodLogPanel({assume,logDate,onDateChange,meals,actualIntake,mealTarget
 // בכל מסך: עליך · פעילות ומטרה · מה את/ה אוכל/ת (טבעוני / צמחוני / אוכל/ת הכל) · בריאות. בסיום — מסך הארוחות, ובו בוחרים תכנון אוטומטי או בנייה ידנית.
 // אותם שדות פרופיל ואותן מגבלות בטיחות כמו בפאנל הפרופיל (גיל 18+, BMI, הפרעת אכילה, מצב רפואי חוסם)
 const dietOf=p=>p.flex?"omni":p.eatsDairyEggs?"veg":"vegan";
-function ProfileWizard({profile,setProfile,target,lang,onClose,onFinish,onInfo}){
+// 🔑 "יש לי קוד מהדיאטנית" (לבקשת המשתמש): ההגדרות נקבעות בפגישה אצל הדיאטנית, והמטופל מקבל עותק — קוד הגדרות
+// (📤 העתק קוד הגדרות) או קובץ גיבוי מלא. כאן אפשר לטעון אותו כבר במסך הראשון, בלי למלא את השאלון. לא בגרסת המחקר (שם — מרשם)
+function ProfileWizard({profile,setProfile,target,lang,onClose,onFinish,onInfo,onImportCode}){
   const he=lang==="he", tx=T[lang]; const[step,setStep]=useState(0); const[showSens,setShowSens]=useState(!!(profile.sensitivities||[]).length);
+  const[codeOpen,setCodeOpen]=useState(false); const[codeTxt,setCodeTxt]=useState(""); const[codeMsg,setCodeMsg]=useState("");
   const set=(k,v)=>setProfile(p=>({...p,[k]:v})); const h=+profile.height,w=+profile.weight,age=+profile.age;
   const bmi=bmiOfProfile(profile); const goal=effectiveGoal(profile); const med=profile.medical||[];
   const[foc,setFoc]=useState(null); const[swapN,setSwapN]=useState(0); const swapped=bodySwapped(profile);
@@ -23307,6 +23310,18 @@ function ProfileWizard({profile,setProfile,target,lang,onClose,onFinish,onInfo})
       <div style={{fontSize:21,fontWeight:800,color:"#1E3A2B",marginTop:10}}>{titles[step]}</div>
       <div style={{fontSize:13,color:"#6B7C72",marginTop:3,marginBottom:12,lineHeight:1.45}}>{subs[step]}</div>
       {body[step]}
+      {step===0&&!IS_RESEARCH&&onImportCode&&<div data-wiz-code style={{marginTop:12,borderTop:"1px solid #E2DED4",paddingTop:10}}>
+        <button data-wiz-code-open onClick={()=>{ setCodeOpen(o=>!o); setCodeMsg(""); }} aria-expanded={codeOpen} style={{width:"100%",padding:"10px 8px",borderRadius:12,border:"1px solid #b9d3b4",background:"#EEF6EC",color:"#1E5631",fontSize:14,fontWeight:800,cursor:"pointer"}}>🔑 {he?"יש לי קוד מהדיאטנית":"I have a code from my dietitian"} {codeOpen?"▲":"▼"}</button>
+        {codeOpen&&<div style={{marginTop:8}}>
+          <div style={{fontSize:12.5,color:"#4A5A50",lineHeight:1.45,marginBottom:6}}>{he?"הדביקו את הקוד שקיבלתם מהדיאטנית — ההגדרות שנקבעו בפגישה ייטענו, ואין צורך למלא את השאלון.":"Paste the code from your dietitian — the settings set at your appointment will load, with no need to fill in the questionnaire."}</div>
+          <textarea data-wiz-code-box value={codeTxt} onChange={e=>{ setCodeTxt(e.target.value); setCodeMsg(""); }} placeholder={he?"הדביקו כאן את הקוד (מתחיל ב־PV1:)":"Paste the code here (starts with PV1:)"} style={{width:"100%",minHeight:56,fontSize:12,boxSizing:"border-box",direction:"ltr",borderRadius:10,border:"1px solid #D9D3C5",padding:8}}/>
+          <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:6}}>
+            <button data-wiz-code-load disabled={!codeTxt.trim()} onClick={()=>{ if (!onImportCode(codeTxt)) setCodeMsg(he?"⚠ הקוד לא תקין — בדקו שהועתק במלואו":"⚠ Invalid code — check it was copied in full"); }} style={{flex:1,padding:"9px 0",borderRadius:10,border:"none",background:codeTxt.trim()?"#2e7d32":"#A9B8AE",color:"#FFFFFF",fontSize:13.5,fontWeight:800,cursor:codeTxt.trim()?"pointer":"default"}}>✓ {he?"טען את ההגדרות":"Load the settings"}</button>
+            <label style={{flex:1,padding:"9px 0",borderRadius:10,border:"1px solid #D9D3C5",background:"#FFFFFF",color:"#1E3A2B",fontSize:13,fontWeight:700,cursor:"pointer",textAlign:"center"}}>📂 {he?"קיבלתי קובץ גיבוי":"I got a backup file"}<input data-wiz-code-file type="file" accept=".json,application/json" style={{display:"none"}} onChange={e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if (!f) return;
+              f.text().then(t=>{ if (restoreFullBackup(t)) { setCodeMsg(he?"✓ ההגדרות והתפריט נטענו — טוען מחדש…":"✓ Settings and menu loaded — reloading…"); setTimeout(()=>window.location.reload(),700); } else setCodeMsg(he?"⚠ הקובץ לא תקין או שאינו גיבוי של PlantVitalis":"⚠ Invalid file, or not a PlantVitalis backup"); }); }}/></label></div>
+          {codeMsg&&<div data-wiz-code-msg style={{fontSize:12.5,color:codeMsg.startsWith("✓")?"#1E5631":"#b3261e",marginTop:6}}>{codeMsg}</div>}
+        </div>}
+      </div>}
       <div style={{display:"flex",gap:8,marginTop:16}}>
         {step>0&&<button onClick={()=>setStep(s=>s-1)} style={{flex:1,padding:"12px 0",borderRadius:12,border:"1px solid #D9D3C5",background:"#FFFFFF",color:"#1E3A2B",fontSize:14,fontWeight:700,cursor:"pointer"}}>{he?"→ חזרה":"← Back"}</button>}
         <button data-wiz-next disabled={!ok} onClick={()=>{ if(!last) setStep(s=>s+1); else onFinish(); }} style={{flex:2,padding:"12px 0",borderRadius:12,border:"none",background:ok?"#2e7d32":"#A9B8AE",color:"#FFFFFF",fontSize:15,fontWeight:800,cursor:ok?"pointer":"default"}}>
@@ -28044,6 +28059,7 @@ function AppInner(){
         return <div data-need-body dir={he?"rtl":"ltr"} style={{position:"fixed",top:10,left:"50%",transform:"translateX(-50%)",zIndex:395,width:"min(420px,calc(100vw - 24px))",boxSizing:"border-box",background:"#FFF4E5",border:"1px solid #e0a64a",borderRadius:12,padding:"9px 12px",fontSize:14,fontWeight:700,color:"#6b4a00",lineHeight:1.45,boxShadow:"0 4px 14px rgba(0,0,0,.18)"}}>
           {he?"כדי לבנות תפריט צריך גיל, גובה ומשקל.":"To build a menu we need age, height and weight."}{bad.length?(he?` ${bad.join(" ו")} מחוץ לטווח — נא לתקן.`:` ${bad.join(" and ")} out of range — please fix.`):miss.length?(he?` חסר: ${miss.join(", ")}.`:` Missing: ${miss.join(", ")}.`):""}</div>; })()}
       {wizOpen&&<ProfileWizard profile={profile} setProfile={setProfile} target={target} lang={lang} onInfo={setInfoOpen}
+        onImportCode={code=>{ if (!importSettingsCode(code)) return false; setProfile(p=>({...p,mealStyle:p.mealStyle||"simple",sex:p.sex||"male",activity:p.activity||"medium"})); setWizOpen(false); setWizDismissed(true); setTab("meals"); return true; }}
         onClose={()=>{ setWizOpen(false); setWizDismissed(true); }}
         onFinish={()=>{ const flagged=medicalFlagsOf(profile).filter(k=>!rxCovers(profile,k)).length>0; setProfile(p=>({...p,mealStyle:p.mealStyle||"simple",sex:p.sex||"male",activity:p.activity||"medium"})); setWizOpen(false); setWizDismissed(true);
           if (flagged){ setTimeout(()=>{ try{ window.dispatchEvent(new Event("pv-open-profile")); }catch(e){} },50); } else setTab("meals"); }}/>} {/* בסיום — מסך הארוחות, ובו בוחרים תכנון אוטומטי או בנייה ידנית (לבקשת המשתמש) */}
