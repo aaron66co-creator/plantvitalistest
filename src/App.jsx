@@ -21177,7 +21177,7 @@ const OMNI_MEALS=[
   {id:"chocoMilk",he:"שוקו",en:"Chocolate milk",emoji:"🥛",m:"s",items:[["omChocoMilk",250]]},
   {id:"sweetYogurt",he:"יוגורט עם גרנולה",en:"Yogurt with granola",emoji:"🥣",m:"s",items:[["yogurtPlain3",150],["omGranola",30]]},
   {id:"iceCream",he:"גלידה",en:"Ice cream",emoji:"🍨",m:"s",items:[["omIceCream",100]]},
-  {id:"cakeSlice",he:"פרוסת עוגה",en:"Slice of cake",emoji:"🍰",m:"s",items:[["omCake",70]]},
+  {id:"cakeSlice",he:"עוגה",en:"Cake",emoji:"🍰",m:"s",items:[["omCake",70]]},
   {id:"bamba",he:"במבה",en:"Bamba",emoji:"🥜",m:"s",items:[["omBamba",50]]},
   {id:"crackersCheese",he:"קרקרים עם גבינה",en:"Crackers with cheese",emoji:"🍘",m:"s",items:[["omCrackers",40],["whiteCheese5",50],["cucumber",50]]},
   {id:"fruitYogurt",he:"פרי ויוגורט",en:"Fruit & yogurt",emoji:"🍎",m:"s",items:[["apple",150],["yogurtPlain3",150]]},
@@ -21309,6 +21309,7 @@ function omniRxScore(dish,mk,mt,excl,med){ const R=OMNI_CTX.rx; if (!R||!mt) ret
 const OMNI_TREAT=new Set(["coffeeCake","cakeSlice","iceCream","bamba","cookies","chocoMilk","pizza","tBisli","tChips","tPretzels","tPopcorn","tWafer","tMilkChoc","tChocCookies","tRugelach","tGranolaBar","tGummies","tSeeds","tChocSpreadBread","tKariot","tNesquik"]);
 // תפריט טיפוסי (לבקשת המשתמש): ממתק/חטיף בביניים, שתייה ממותקת וקינוח — כהערכה לפי מב"ת וסקרי צריכה בישראל. ירידה במשקל — פחות
 const OMNI_SNACK_TREATS=["tSeeds","bamba","cookies","cakeSlice","iceCream","chocoMilk","tBisli","tChips","tPretzels","tPopcorn","tWafer","tMilkChoc","tChocCookies","tRugelach","tGranolaBar","tGummies"];
+const OMNI_DRINK_FRUIT={mz4891:"mango",mz4893:"apple",mz4861:"guava"};
 const OMNI_SWEET_DRINKS=[["mz4866",240],["mz4831",240],["mz4893",240],["mz4861",240],["mz4891",240]]; /* לימונדה, תה קר, משקה תפוחים, גויאבה, מנגו */
 const OMNI_DESSERTS=[["omIceCream",100],["omCake",70],["mz4644",20],["mz2446",40]], OMNI_DESSERTS_PAREVE=[["mz4765",30],["mz4767",20]]; /* אחרי ארוחה בשרית (כשרות) — פרווה */
 const omniTypFreq=()=>OMNI_CTX.lose?{snack:2,drink:1,dessert:0}:{snack:5,drink:3,dessert:2};
@@ -21323,7 +21324,9 @@ Object.assign(OMNI_HEALTHIER,OMNI_HEALTHIER_T);
 // שמירה על הסידן בגרסה הבריאה (לבקשת המשתמש): החלפה של מוצר עשיר בסידן (100+ מ״ג ל-100 גר׳) שמורידה את הסידן ביותר מ-15%
 // לא נכללת (למשל בולגרית 5% → 3%). דגנים מלאים — כן, גם כשהסידן יורד (הסיבים שווים את זה)
 const healthySwapCaOk=(from,to)=>{ const a=ingNut(from,100).calcium||0, b=ingNut(to,100).calcium||0; return !(a>=100&&b<a*0.85); };
-const omniHealthierOf=(dish,ings)=>{ if (!dish) return null; if (OMNI_HEALTHIER[dish.id]) return OMNI_HEALTHIER[dish.id]; const t=[...new Set((ings||[]).map(it=>it.fk).filter(fk=>OMNI_SWAP_TIP[fk]&&(!OMNI_MED_SWAPS[fk]||healthySwapCaOk(fk,OMNI_MED_SWAPS[fk]))))].map(fk=>OMNI_SWAP_TIP[fk]).slice(0,3); /* לפי מה שבכרטיס בפועל — במצב ים-תיכוני כבר הוחלף */ return t.length?[t.map(x=>x[0]).join(" · "),t.map(x=>x[1]).join(" · ")]:null; };
+// כשבארוחה כבר יש יוגורט (לבקשת המשתמש: "יוגורט טבעי 0%" בביניים, ובהמלצה שוב "יוגורט טבעי") — חלופה בלי יוגורט
+const OMNI_HEALTHIER_HASYOG={cakeSlice:["פרי או חופן אגוזים במקום העוגה","Fruit or a handful of nuts instead of the cake"],cookies:["פרי או חופן אגוזים במקום העוגיות","Fruit or a handful of nuts instead of the cookies"],tChocCookies:["פרי במקום העוגיות","Fruit instead of the cookies"],iceCream:["פרי במקום הגלידה","Fruit instead of the ice cream"]};
+const omniHealthierOf=(dish,ings)=>{ if (!dish) return null; if (OMNI_HEALTHIER_HASYOG[dish.id]&&(ings||[]).some(it=>/יוגורט/.test((FDB[it.fk]||{}).he||""))) return OMNI_HEALTHIER_HASYOG[dish.id]; if (OMNI_HEALTHIER[dish.id]) return OMNI_HEALTHIER[dish.id]; const t=[...new Set((ings||[]).map(it=>it.fk).filter(fk=>OMNI_SWAP_TIP[fk]&&(!OMNI_MED_SWAPS[fk]||healthySwapCaOk(fk,OMNI_MED_SWAPS[fk]))))].map(fk=>OMNI_SWAP_TIP[fk]).slice(0,3); /* לפי מה שבכרטיס בפועל — במצב ים-תיכוני כבר הוחלף */ return t.length?[t.map(x=>x[0]).join(" · "),t.map(x=>x[1]).join(" · ")]:null; };
 // השוואה לגרסה הבריאה (לבקשת המשתמש: "להציג את הסיכומים התזונתיים של החלופה הבריאה ליום ולשבוע — כדי להגביר מוטיבציה";
 // "במידע המקופל — כל הערכים, השוואה מלאה"). הגרסה הבריאה של ארוחה: רכיבי המנה בהחלפות הים-תיכוניות (דגן מלא, חלב וגבינות
 // דלי שומן, שניצל אפוי); חטיף/ממתק — חלופה קונקרטית; שתייה ממותקת וסוכר — בלי (מים); קינוח — פרי. ארוחה צמחית — כמו שהיא
@@ -21349,10 +21352,12 @@ function healthyCompare(meals,days=1,keepKcal=false){ /* meals — מערך של
   const v=(t,k)=>(t[k]||0)/d; const same=HC_ROWS.every(([k])=>Math.abs(v(c,k)-v(h,k))<0.05); return same?null:{c,h,d,v,sf:t=>t.kcal>0?t.satFat*9/t.kcal*100:0,upf:t=>t.kcal>0?t.__upf/t.kcal*100:0}; }
 function healthyBrief(hc,lang){ if (!hc) return null; const he=lang==="he", {c,h,v}=hc, P=[];
   const na=v(c,"sodium")-v(h,"sodium"), sf=v(c,"satFat")-v(h,"satFat"), fb=v(h,"fiber")-v(c,"fiber"), kc=v(c,"kcal")-v(h,"kcal");
-  if (Math.abs(na)>=50) P.push(he?`נתרן ${na>0?"−":"+"}${fmtN(Math.abs(na),0).toLocaleString("en-US")} מ״ג`:`sodium ${na>0?"−":"+"}${fmtN(Math.abs(na),0)} mg`);
-  if (Math.abs(sf)>=1) P.push(he?`שומן רווי ${sf>0?"−":"+"}${fmtN(Math.abs(sf),0)} גר׳`:`saturated fat ${sf>0?"−":"+"}${fmtN(Math.abs(sf),0)} g`);
-  if (Math.abs(fb)>=1) P.push(he?`סיבים ${fb>0?"+":"−"}${fmtN(Math.abs(fb),0)} גר׳`:`fiber ${fb>0?"+":"−"}${fmtN(Math.abs(fb),0)} g`);
-  if (Math.abs(kc)>=40) P.push(he?`${kc>0?"−":"+"}${fmtN(Math.abs(kc),0)} קק״ל`:`${kc>0?"−":"+"}${fmtN(Math.abs(kc),0)} kcal`);
+  /* במילים (לבקשת המשתמש): "334 מ״ג נתרן פחות · 18 גר׳ סיבים יותר" במקום "נתרן −334" */
+  const L=(x,unitHe,unitEn,nHe,nEn,dig=0)=>{ const a=fmtN(Math.abs(x),dig).toLocaleString("en-US"); return (he?`${a} ${unitHe}${nHe?" "+nHe:""} ${x>0?"פחות":"יותר"}`:`${a} ${unitEn} ${x>0?"less":"more"}${nEn?" "+nEn:""}`); };
+  if (Math.abs(na)>=50) P.push(L(na,"מ״ג","mg","נתרן","sodium"));
+  if (Math.abs(fb)>=1) P.push(L(-fb,"גר׳","g","סיבים","fiber"));
+  if (Math.abs(sf)>=1) P.push(L(sf,"גר׳","g","שומן רווי","saturated fat"));
+  if (Math.abs(kc)>=40) P.push(L(kc,"קק״ל","kcal","",""));
   return P.length?P.join(" · "):null; }
 function HealthyTable({hc,lang,title}){ if (!hc) return null; const he=lang==="he", {c,h,v,sf,upf}=hc; const td={padding:"3px 4px",fontSize:12,borderTop:"1px solid #EFEBE3",textAlign:"center"};
   const f=(x,dg)=>fmtN(x,dg).toLocaleString("en-US"); const row=(lbl,a,b,u,dg,good)=>{ const df=b-a; const better=good==null?null:(good>0?df>0.05:df<-0.05);
@@ -21729,7 +21734,7 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
       if (!med&&dish&&(tDrink[dk+mk]||tDessert.has(dk+mk)||mk==="breakfast")){ const ex=[];
         if (mk==="breakfast"){ const meatB=dish.items.some(([fk])=>["red","poultry","processed"].includes((OMNI_GROUP[fk]||[])[0])); /* קפה; אחרי בוקר בשרי בכשרות — בלי חלב */
           if (FDB.omCoffee) ex.push({fk:"omCoffee",g:100}); if (!(KOSHER&&meatB)&&FDB.milk3pct&&!(excl&&excl.has("milk3pct"))) ex.push({fk:"milk3pct",g:100}); if (tSugar.has(dk)&&FDB.mz4500) ex.push({fk:"mz4500",g:5}); }
-        if (tDrink[dk+mk]){ for (let t=0;t<OMNI_SWEET_DRINKS.length;t++){ const [fk,g]=OMNI_SWEET_DRINKS[(drinkI+t)%OMNI_SWEET_DRINKS.length]; if (FDB[fk]&&!(excl&&excl.has(fk))){ ex.push({fk,g}); drinkI+=t+1; break; } } }
+        if (tDrink[dk+mk]){ const dayFk=new Set(MEAL_KEYS.flatMap(m2=>(out[dk][m2]||[]).map(x=>x.fk))); /* משקה בטעם פרי שכבר מופיע ביום — לא (לבקשת המשתמש: משקה מנגו בצהריים ומנגו בערב) */ for (let t=0;t<OMNI_SWEET_DRINKS.length;t++){ const [fk,g]=OMNI_SWEET_DRINKS[(drinkI+t)%OMNI_SWEET_DRINKS.length]; if (FDB[fk]&&!(excl&&excl.has(fk))&&!dayFk.has(OMNI_DRINK_FRUIT[fk])){ ex.push({fk,g}); drinkI+=t+1; break; } } }
         if (tDessert.has(dk+mk)){ const meat=dish.items.some(([fk])=>["red","poultry","processed"].includes((OMNI_GROUP[fk]||[])[0])); const L=KOSHER&&meat?OMNI_DESSERTS_PAREVE:OMNI_DESSERTS;
           for (let t=0;t<L.length;t++){ const [fk,g]=L[(dessI+t)%L.length]; if (FDB[fk]&&!(excl&&excl.has(fk))&&!(KOSHER&&omniKosherConflict([...dish.items,[fk,g]]))){ ex.push({fk,g}); dessI+=t+1; break; } } }
         if (ex.length){ const ek=omniK(ex); if (mt-ek>=mt*0.45){ const nb=omniBuildMeal(dish,mk,target,excl,Math.round(mt-ek),bo1);
@@ -23839,8 +23844,10 @@ function SimpleDaySummary({totals,target,profile,lang,full,week,cost,dailyBudget
     // ויטמינים ומינרלים — לפי הממוצע השבועי כשיש 3 ימים ומעלה (לבקשת המשתמש), בניסוח רך: "כדאי לחזק", לא "חסר"
     const useWeek=!!week&&week.n>=WEEK_MIN_DAYS; const mv=k=>useWeek?(week.totals[k]||0)/week.n:(totals[k]||0);
     // בלי כפילות מול ״📅 השבוע״ (לבקשת המשתמש): כאן רק שורה אחת — כמה רכיבים כדאי לחזק; הטבלה וההצעות — בלשונית ״📊 תזונה״
-    const low=MICRO_KEYS.filter(k=>k!=="vitB12"&&k!=="vitD"&&k!=="sodium"&&!(k==="iodine"&&iodineSuppOn())&&dri[k]&&mv(k)<dri[k].warn).sort((a,b)=>mv(a)/dri[a].dri-mv(b)/dri[b].dri);
-    if (low.length) brief.push(<button key="gaps" data-day-gaps onClick={()=>{ try{ window.dispatchEvent(new Event("pv-go-nutrition")); }catch(e){} }} style={{display:"flex",gap:7,alignItems:"flex-start",textAlign:"start",background:"none",border:"none",padding:0,marginBottom:5,cursor:"pointer",fontSize:15.5,fontWeight:600,color:"#8a3408",lineHeight:1.5}}><span>•</span><span>{he?`${useWeek?"השבוע":"היום"} כדאי לחזק ${low.length===1?"רכיב אחד":low.length+" רכיבים"} (${low.slice(0,3).map(k=>DRI_LABELS[k].he).join(", ")}${low.length>3?"…":""}) — מה להוסיף: `:`${useWeek?"This week":"Today"}, ${low.length} nutrient${low.length>1?"s":""} worth boosting (${low.slice(0,3).map(k=>DRI_LABELS[k].en).join(", ")}${low.length>3?"…":""}) — what to add: `}<u style={{color:"#2277a8"}}>{he?"בטבלה ב״📊 תזונה״":"see the table in '📊 Nutrition'"}</u></span></button>);
+    const low=MICRO_KEYS.filter(k=>k!=="vitB12"&&k!=="vitD"&&k!=="sodium"&&!(k==="iodine"&&iodineSuppOn())&&!OMNI_UNDER.has(k)/* "מוערך בחסר" (יוד אצל אוכלי כל) — לא חוסר; כמו בלשונית ״תזונה״ */&&dri[k]&&mv(k)<dri[k].warn).sort((a,b)=>mv(a)/dri[a].dri-mv(b)/dri[b].dri);
+    /* חוסרים עם המלצה להשלמה ישירות ב"איך היום שלי" (לבקשת המשתמש: "חוסרים לא מוצגים ואין המלצות"): שם, אחוז מהיעד ומה להוסיף */
+    if (low.length){ const L2=he?"he":"en", pc=k=>Math.round(mv(k)/dri[k].dri*100), nm=k=>DRI_LABELS[k]?.[L2]||k, tipOf=k=>((profile?.flex&&NEAR_TIPS_OMNI[k])||(!isVeganProfile(profile)&&NEAR_TIPS_ANIMAL[k])||{})[L2]||simpleTipOf(k,lang); /* לאוכלי כל/צמחונים — מזונות שהם אוכלים, לא "משקה סויה מועשר" */
+      brief.push(<div key="gaps" data-day-gaps style={{display:"flex",gap:7,alignItems:"flex-start",marginBottom:5,fontSize:15.5,fontWeight:600,color:"#8a3408",lineHeight:1.5}}><span>•</span><span>{he?`${useWeek?"השבוע":"היום"} כדאי לחזק: `:`${useWeek?"This week":"Today"}, worth boosting: `}{low.slice(0,3).map((k,ix)=><span key={k}>{ix?(he?"; ":"; "):""}<b>{nm(k)}</b> {he?`(כ־${pc(k)}%)`:`(≈${pc(k)}%)`}{tipOf(k)?(he?` — למשל ${tipOf(k)}`:` — e.g. ${tipOf(k)}`):""}</span>)}{low.length>3?(he?` ועוד ${low.length-3}`:` and ${low.length-3} more`):""}. <button data-day-gaps-more onClick={()=>{ try{ window.dispatchEvent(new Event("pv-go-nutrition")); }catch(e){} }} style={{background:"none",border:"none",padding:0,cursor:"pointer",color:"#2277a8",textDecoration:"underline",fontSize:"inherit",fontWeight:600}}>{he?"הכול ב״📊 תזונה״":"All in '📊 Nutrition'"}</button></span></div>); }
     if (useWeek){ const nl=nearTargetLine(nearTargetKeys(mv,dri,low),mv,dri,profile,lang); if (nl) lines.push(<div key="near" data-day-near>{nl}</div>); } /* שורה רכה — רק לפי ממוצע שבועי */
     if (profile.flex){ const hc=healthyCompare(dayMeals,1,effectiveGoal(profile)!=="lose"), hb=healthyBrief(hc,lang); /* השוואה לגרסה הבריאה (לבקשת המשתמש) */
       if (hb){ B("💡",he?`בגרסאות הבריאות היום: ${hb}`:`With the healthier versions today: ${hb}`,"#2e6b3a"); lines.push(<div key="hc" data-day-healthy style={{margin:"4px 0 8px"}}><HealthyTable hc={hc} lang={lang} title={he?"💡 השוואה מלאה — היום כמו שהוא מול הגרסאות הבריאות":"💡 Full comparison — today as planned vs the healthier versions"}/></div>); } }
