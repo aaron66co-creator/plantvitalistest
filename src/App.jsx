@@ -21346,9 +21346,16 @@ const HC_ROWS=[["kcal","קלוריות","Calories","קק״ל","kcal",0],["protei
 function healthyCompare(meals,days=1,keepKcal=false){ /* meals — מערך של ארוחות (כל ארוחה — רשימת פריטים) */ const ms=(meals||[]).filter(m=>m&&m.length), all=ms.flat(); const mealsOf=()=>ms;
   const sum=a=>{ const t=sumNuts(a.map(x=>ingNut(x.fk,x.g,x.soaked))); t.kcal=calcKcalActual(t); t.__upf=upfKcalOf(a); return t; };
   /* משלימים את הקלוריות רק בפריטים שהוחלפו (לחם מלא, גבינה 5%, שקדים ופרי…) — לא בפריטים שנשארו כמו שהם, כדי לא להגדיל מנות מלוחות */
-  const hea=mealsOf(all).flatMap(m=>{ const hm=omniHealthyMeal(m); if (!keepKcal||hm===m) return hm; const k0=sum(m).kcal, k1=sum(hm).kcal; if (!(k0>0&&k1>0)||Math.abs(k0-k1)<10) return hm;
-    const same=x=>m.some(y=>y.fk===x.fk&&Math.abs((y.g||0)-(x.g||0))<0.5), ch=hm.filter(x=>!same(x)), kc=sum(ch).kcal; if (!(kc>0)) return hm;
-    const f=Math.min(2.5,Math.max(0.6,1+(k0-k1)/kc)); return hm.map(x=>ch.includes(x)?{...x,g:(x.g||0)*f}:x); }); const c=sum(all), h=sum(hea); const d=Math.max(1,days||1);
+  /* לא יותר נתרן (לבקשת המשתמש: "91 מ״ג נתרן יותר בגרסאות הבריאות"): בכל ארוחה — אם הגרסה הבריאה מלוחה יותר, מקטינים את ההשלמה
+     לקלוריות; ואם גם בלי השלמה היא מלוחה יותר — הארוחה נשארת כמו שהיא בהשוואה */
+  const naOf=l=>l.reduce((t,x)=>t+(ingNut(x.fk,x.g,x.soaked).sodium||0),0);
+  const hea=mealsOf(all).flatMap(m=>{ const hm=omniHealthyMeal(m); if (hm===m) return hm; const na0=naOf(m)+0.5; const safe=l=>naOf(l)<=na0?l:null;
+    if (!keepKcal) return safe(hm)||m;
+    const k0=sum(m).kcal, k1=sum(hm).kcal; if (!(k0>0&&k1>0)||Math.abs(k0-k1)<10) return safe(hm)||m;
+    const same=x=>m.some(y=>y.fk===x.fk&&Math.abs((y.g||0)-(x.g||0))<0.5), ch=hm.filter(x=>!same(x)), kc=sum(ch).kcal; if (!(kc>0)) return safe(hm)||m;
+    const f=Math.min(2.5,Math.max(0.6,1+(k0-k1)/kc)), sc=ff=>hm.map(x=>ch.includes(x)?{...x,g:(x.g||0)*ff}:x);
+    for (let t=0;t<=10;t++){ const ff=f-(f-1)*t/10, l=sc(ff); if (naOf(l)<=na0) return l; } /* מ-f עד 1 (בלי השלמה) */
+    return m; }); const c=sum(all), h=sum(hea); const d=Math.max(1,days||1);
   const v=(t,k)=>(t[k]||0)/d; const same=HC_ROWS.every(([k])=>Math.abs(v(c,k)-v(h,k))<0.05); return same?null:{c,h,d,v,sf:t=>t.kcal>0?t.satFat*9/t.kcal*100:0,upf:t=>t.kcal>0?t.__upf/t.kcal*100:0}; }
 function healthyBrief(hc,lang){ if (!hc) return null; const he=lang==="he", {c,h,v}=hc, P=[];
   const na=v(c,"sodium")-v(h,"sodium"), sf=v(c,"satFat")-v(h,"satFat"), fb=v(h,"fiber")-v(c,"fiber"), kc=v(c,"kcal")-v(h,"kcal");
