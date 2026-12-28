@@ -21006,7 +21006,7 @@ function MealCard({mealKey,ings,time,onTimeChange,onBuild,onSaved,onToggleSoak,o
           <div style={{fontSize:13,fontWeight:800,color:"#1E3A2B",marginBottom:4,unicodeBidi:"plaintext"}}>🍖 {omniDish.emoji} {lang==="he"?omniDish.he:omniDish.en} <span data-omni-src style={{fontSize:11,fontWeight:600,color:"#6B7C72",marginInlineStart:4}}>{omniSrcTag(omniDish,lang)}</span>{(ings||[]).some(it=>String(it._omni||"").endsWith("M"))&&<span title={lang==="he"?"ים-תיכוני (משרד הבריאות)":"Mediterranean (Ministry of Health)"} style={{fontSize:11,fontWeight:700,color:"#4d6b2e",marginInlineStart:6}}>🫒</span>}</div>
           {/* כל מה שבארוחה ברשימה אחת, באותו גודל (לבקשת המשתמש: טקסט המנה היה קטן מדי והתוספות — צ'יפים גדולים מדי, ו"לצד המנה" בלבל).
               קודם רכיבי המנה (_omni), אחריהם שאר הארוחה (פרי, קפה, אגוזים) — הכול חלק מהארוחה ונספר בסיכום היום */}
-          <div data-omni-dish style={{fontSize:13,color:"#1E3A2B",lineHeight:1.65,display:"flex",flexWrap:"wrap",columnGap:12,rowGap:1}}>{[...ings.filter(it=>it._omni),...ings.filter(it=>!it._omni)].map((it,i)=><span key={i} data-omni-side={it._omni?undefined:"1"} style={{maxWidth:"100%"}}>• {omniLabel(it.fk,it.g,lang)}</span>)}</div>
+          <div data-omni-dish style={{fontSize:13,color:"#1E3A2B",lineHeight:1.65,display:"flex",flexWrap:"wrap",columnGap:12,rowGap:1}}>{omniLines([...ings.filter(it=>it._omni),...ings.filter(it=>!it._omni)],lang).map((r,i)=><span key={i} data-omni-side={r.side?"1":undefined} style={{maxWidth:"100%"}}>• {r.t}</span>)}</div>
           {omniHealthierOf(omniDish,ings)&&<div data-omni-healthier style={{fontSize:12.5,color:"#2e6b3a",marginTop:6,paddingTop:5,borderTop:"1px solid #E2DED4",lineHeight:1.45}}>💡 {lang==="he"?"גרסה בריאה יותר: ":"Healthier version: "}{omniHealthierOf(omniDish,ings)[lang==="he"?0:1]}</div>}
           {/* השוואה מספרית ברמת המנה הוסרה (לבקשת המשתמש: מעמיס; ההפרש למנה בודדת קטן) — ההשוואה נשארת ליום ("איך היום שלי") ולשבוע */}
           {/* ➖/➕ הוסרו (לבקשת המשתמש: לא ברור מה מגדילים, והתפריט כבר בנוי ליעד — הגדלה רק יוצרת חריגה). כמות אחרת בפועל — ביומן */}
@@ -21111,22 +21111,22 @@ function fmtLogDate(dk,lang){
 // במנה הם הערכה של מנה בינונית נפוצה (לא נתון מסקר). b=בוקר, s=ביניים, l=צהריים, d=ערב
 const OMNI_SIZES=[{k:"S",f:0.75,he:"קטנה",en:"Small"},{k:"M",f:1,he:"בינונית",en:"Medium"},{k:"L",f:1.3,he:"גדולה",en:"Large"}];
 const OMNI_MEALS=[
-  {id:"ilBreakfast",he:"ארוחת בוקר ישראלית",en:"Israeli breakfast",emoji:"🍳",m:"bd",items:[["omOmelette",100],["omIsraeliSalad",150],["whiteCheese5",50],["omWhiteBread",60]]},
+  {id:"ilBreakfast",he:"חביתה, לחם וסלט",en:"Omelette, bread & salad",emoji:"🍳",m:"bd",items:[["omOmelette",100],["omWhiteBread",60],["omIsraeliSalad",150]]},
   {id:"shakshuka",he:"שקשוקה עם לחם",en:"Shakshuka with bread",emoji:"🍳",m:"bld",items:[["omShakshuka",300],["omWhiteBread",60],["omIsraeliSalad",100]]},
   {id:"omelettePita",he:"חביתה בפיתה",en:"Omelette in pita",emoji:"🫓",m:"bld",items:[["omOmelette",100],["omPita",90],["omIsraeliSalad",60]]},
-  {id:"eggsCheese",he:"ביצה קשה, לחם וגבינה",en:"Boiled eggs, bread & cheese",emoji:"🥚",m:"bd",items:[["eggWhole",100],["omWhiteBread",60],["whiteCheese5",50],["tomato",50],["cucumber",50]]},
+  {id:"eggsCheese",he:"ביצים קשות, לחם וירקות",en:"Boiled eggs, bread & vegetables",emoji:"🥚",m:"bd",items:[["eggWhole",100],["omWhiteBread",60],["omIsraeliSalad",120]]},
   {id:"yogurtGranola",he:"יוגורט עם גרנולה ובננה",en:"Yogurt with granola & banana",emoji:"🥣",m:"b",items:[["yogurtPlain3",200],["omGranola",50],["banana",100]]},
   {id:"cornflakes",he:"קורנפלקס עם חלב",en:"Cornflakes with milk",emoji:"🥣",m:"bd",items:[["omCornflakes",60],["milk3pct",250],["banana",60]]},
-  {id:"cheeseToast",he:"טוסט גבינה צהובה",en:"Yellow-cheese toast",emoji:"🥪",m:"bd",items:[["omWhiteBread",80],["yellowCheese",40],["butter",5],["tomato",50]]},
+  {id:"cheeseToast",he:"טוסט גבינה צהובה",en:"Yellow-cheese toast",emoji:"🥪",m:"bd",items:[["omWhiteBread",80],["yellowCheese",40],["tomato",80]]},
   {id:"burekas",he:"בורקס גבינה עם ביצה וסלט",en:"Cheese burekas with egg & salad",emoji:"🥐",m:"bd",items:[["omBurekas",120],["eggWhole",50],["omIsraeliSalad",80]]},
-  {id:"rollCheese",he:"לחמניה עם גבינת שמנת וביצה",en:"Roll with cream cheese & egg",emoji:"🥯",m:"bd",items:[["omBun",80],["creamCheese5",50],["eggWhole",50],["cucumber",60],["tomato",60]]},
-  {id:"sabich",he:"סביח בפיתה",en:"Sabich in pita",emoji:"🍆",m:"bld",items:[["omPita",90],["omEggplantFried",100],["eggWhole",50],["omHummusSalad",40],["tahiniRaw",15],["omIsraeliSalad",50]]},
-  {id:"coffeeCake",he:"קפה עם חלב ועוגה",en:"Coffee with milk & cake",emoji:"☕",m:"b",items:[["milk3pct",150],["omCake",80]]},
-  {id:"omeletteSalad",he:"חביתה, סלט, גבינה ולחם",en:"Omelette, salad, cheese & bread",emoji:"🍳",m:"bd",items:[["omOmelette",110],["omIsraeliSalad",200],["whiteCheese5",80],["avocado",50],["omWhiteBread",60]]},
+  {id:"rollCheese",he:"לחמניה עם גבינת שמנת ומלפפון",en:"Roll with cream cheese & cucumber",emoji:"🥯",m:"bd",items:[["omBun",80],["creamCheese5",50],["cucumber",100]]},
+  {id:"sabich",he:"סביח בפיתה",en:"Sabich in pita",emoji:"🍆",m:"ld",items:[["omPita",90],["omEggplantFried",100],["eggWhole",50],["omHummusSalad",40],["tahiniRaw",15],["omIsraeliSalad",50]]},
+  {id:"coffeeCake",he:"קפה עם חלב ועוגה",en:"Coffee with milk & cake",emoji:"☕",m:"b",items:[["omCoffee",100],["milk3pct",100],["omCake",80]]},
+  {id:"omeletteSalad",he:"חביתה, גבינה לבנה וסלט",en:"Omelette, white cheese & salad",emoji:"🍳",m:"bd",items:[["omOmelette",110],["whiteCheese5",80],["omIsraeliSalad",200]]},
   {id:"yogurtFruit",he:"יוגורט עם פירות",en:"Yogurt with fruit",emoji:"🍓",m:"bs",items:[["yogurtPlain3",200],["banana",100],["apple",120]]},
   {id:"shakshukaSalad",he:"שקשוקה עם סלט ותפוחי אדמה",en:"Shakshuka with salad & potatoes",emoji:"🍳",m:"bld",items:[["omShakshuka",300],["omRoastPotato",150],["omIsraeliSalad",100]]},
   {id:"omeletteDeli",he:"חביתה עם פסטרמה, לחם וסלט",en:"Omelette with pastrami, bread & salad",emoji:"🍳",m:"bd",items:[["omOmeletteDeli",120],["omWhiteBread",60],["omIsraeliSalad",100]]},
-  {id:"pastramiSandwich",he:"כריך פסטרמה",en:"Pastrami sandwich",emoji:"🥪",m:"bd",items:[["omWhiteBread",90],["omPastrami",60],["tomato",50],["cucumber",50]]},
+  {id:"pastramiSandwich",he:"כריך פסטרמה",en:"Pastrami sandwich",emoji:"🥪",m:"bd",items:[["omWhiteBread",90],["omPastrami",60],["tomato",80]]},
   {id:"cottageSalad",he:"קוטג׳, לחם וסלט",en:"Cottage cheese, bread & salad",emoji:"🧀",m:"bd",items:[["cottageCheese5",125],["omWhiteBread",60],["omIsraeliSalad",150]]},
   {id:"schnitzelRice",he:"שניצל עם אורז וסלט",en:"Schnitzel with rice & salad",emoji:"🍗",m:"ld",items:[["omSchnitzel",150],["omWhiteRice",150],["omIsraeliSalad",150]]},
   {id:"schnitzelMash",he:"שניצל עם פירה",en:"Schnitzel with mashed potatoes",emoji:"🍗",m:"ld",items:[["omSchnitzel",150],["omMashed",200],["omIsraeliSalad",100]]},
@@ -21164,7 +21164,7 @@ const OMNI_MEALS=[
   {id:"salmonQuinoa",he:"סלמון עם קינואה וסלט",en:"Salmon with quinoa and salad",emoji:"🐟",m:"ld",med:true,items:[["omSalmon",130],["quinoaCooked",150],["omIsraeliSalad",150]]},
   {id:"fishChickpeas",he:"פילה דג לבן עם גרגרי חומוס וסלט",en:"White fish with chickpeas and salad",emoji:"🐟",m:"ld",med:true,items:[["omCodBaked",160],["chickpeas",100],["omIsraeliSalad",150],["oliveOil",5]]},
   {id:"turkeyBeans",he:"חזה הודו עם שעועית לבנה ואורז מלא",en:"Turkey breast with white beans and brown rice",emoji:"🦃",m:"ld",med:true,items:[["omTurkeyBreast",110],["whiteBeans",100],["brownRiceCooked",120],["omIsraeliSalad",150]]},
-  {id:"eggAvocadoWW",he:"ביצה, אבוקדו ולחם מלא עם יוגורט 0%",en:"Egg, avocado and whole-wheat bread with 0% yogurt",emoji:"🥚",m:"bd",med:true,items:[["eggWhole",50],["avocado",40],["wholeWheatBread",60],["yogurtGreek",150],["tomato",80],["cucumber",80]]},
+  {id:"eggAvocadoWW",he:"ביצה, אבוקדו ולחם מלא",en:"Egg, avocado and whole-wheat bread",emoji:"🥚",m:"bd",med:true,items:[["eggWhole",50],["avocado",50],["wholeWheatBread",60]]},
   {id:"yogurtOats",he:"יוגורט 0% עם שיבולת שועל ופרי",en:"0% yogurt with oats and fruit",emoji:"🥣",m:"bs",med:true,items:[["yogurtGreek",200],["oatsCooked",120],["apple",100]]},
   {id:"maqluba",he:"מקלובה עם יוגורט",en:"Maqluba with yogurt",emoji:"🍲",m:"ld",items:[["omMaqluba",400],["yogurtPlain3",100]]},
   {id:"hamin",he:"חמין",en:"Hamin (cholent)",emoji:"🍲",m:"ld",items:[["omHamin",450],["omIsraeliSalad",100]]},
@@ -21209,17 +21209,17 @@ const OMNI_MEALS=[
   {id:"xYogGranola",he:"יוגורט עם גרנולה ובננה",en:"Yogurt with granola and banana",emoji:"🥣",m:"b",items:[["mz62",200],["omGranola",40],["banana",60]]},
   {id:"xYogBerriesNuts",he:"יוגורט 0% עם תותים ואגוזי מלך",en:"0% yogurt with strawberries and walnuts",emoji:"🥣",m:"bs",items:[["mz110",200],["strawberry",100],["walnuts",15]]},
   {id:"xActiviaOats",he:"יוגורט ביו עם דייסת שיבולת שועל ותפוח",en:"Bio yogurt with oatmeal and apple",emoji:"🥣",m:"b",items:[["mz100",150],["oatsCooked",150],["apple",80]]},
-  {id:"xCottageVegBread",he:"קוטג׳ עם ירקות ולחם",en:"Cottage cheese with vegetables and bread",emoji:"🧀",m:"bd",items:[["mz503",120],["omWhiteBread",64],["cucumber",100],["tomato",100]]},
-  {id:"xWhiteCheeseToast",he:"לחם עם גבינה לבנה וירקות",en:"Bread with white cheese and vegetables",emoji:"🍞",m:"bd",items:[["mz8952",60],["omWhiteBread",64],["redPepper",80],["cucumber",80]]},
-  {id:"xYellowCheeseToast",he:"טוסט גבינה צהובה ועגבנייה",en:"Yellow-cheese toast with tomato",emoji:"🥪",m:"bd",items:[["yellowCheese",40],["omWhiteBread",64],["tomato",100]]},
+  {id:"xCottageVegBread",he:"קוטג׳, לחם ומלפפון",en:"Cottage cheese, bread and cucumber",emoji:"🧀",m:"bd",items:[["mz503",120],["omWhiteBread",64],["cucumber",100]]},
+  {id:"xWhiteCheeseToast",he:"לחם עם גבינה לבנה ועגבנייה",en:"Bread with white cheese and tomato",emoji:"🍞",m:"bd",items:[["mz8952",60],["omWhiteBread",64],["tomato",100]]},
+  {id:"xYellowCheeseToast",he:"כריך גבינה צהובה ומלפפון",en:"Yellow-cheese sandwich with cucumber",emoji:"🥪",m:"bd",items:[["yellowCheese",40],["omWhiteBread",64],["cucumber",100]]},
   {id:"xBulgarianSalad",he:"גבינה בולגרית 5% עם סלט ופיתה",en:"5% Bulgarian cheese with salad and pita",emoji:"🥗",m:"bld",items:[["mz435",35],["omIsraeliSalad",200],["omPita",60]]},
-  {id:"xOmeletteSandwich",he:"כריך חביתה עם ירקות",en:"Omelette sandwich with vegetables",emoji:"🥪",m:"bld",items:[["mz1570",60],["omWhiteBread",64],["lettuce",30],["tomato",60]]},
-  {id:"xTunaSandwich",he:"כריך טונה במים עם ירקות",en:"Tuna-in-water sandwich with vegetables",emoji:"🥪",m:"bld",items:[["mz1360",80],["omWhiteBread",64],["cucumber",60],["tomato",60]]},
-  {id:"xSmokedSalmonBread",he:"לחם עם גבינת שמנת וסלמון מעושן",en:"Bread with cream cheese and smoked salmon",emoji:"🐟",m:"bd",items:[["mz1311",35],["mz543",30],["omWhiteBread",64],["cucumber",60]]},
-  {id:"xEggsVeg",he:"ביצה קשה וגבינה לבנה עם ירקות ולחם",en:"Hard-boiled egg and white cheese with vegetables and bread",emoji:"🥚",m:"bd",items:[["eggWhole",50],["mz8952",50],["cucumber",100],["tomato",100],["omWhiteBread",64]]},
-  {id:"xLabanZaatar",he:"לבן עם זעתר, שמן זית ופיתה",en:"Leben with za'atar, olive oil and pita",emoji:"🫓",m:"bd",items:[["mz94",200],["omPita",60],["zaatarHyssop",3],["oliveOil",5],["cucumber",80]]},
-  {id:"xCaprese",he:"מוצרלה עם עגבניות ושמן זית",en:"Mozzarella with tomatoes and olive oil",emoji:"🍅",m:"bd",items:[["mz423",60],["tomato",150],["oliveOil",5],["omWhiteBread",32]]},
-  {id:"xSoftEggsAvocado",he:"ביצה רכה עם טוסט, אבוקדו ועגבנייה",en:"Soft-boiled egg with toast, avocado and tomato",emoji:"🥚",m:"b",items:[["mz1566",50],["omWhiteBread",64],["avocado",50],["tomato",80]]},
+  {id:"xOmeletteSandwich",he:"כריך חביתה ועגבנייה",en:"Omelette sandwich with tomato",emoji:"🥪",m:"bld",items:[["mz1570",60],["omWhiteBread",64],["tomato",80]]},
+  {id:"xTunaSandwich",he:"כריך טונה במים ומלפפון",en:"Tuna-in-water sandwich with cucumber",emoji:"🥪",m:"bld",items:[["mz1360",80],["omWhiteBread",64],["cucumber",100]]},
+  {id:"xSmokedSalmonBread",he:"לחם עם גבינת שמנת וסלמון מעושן",en:"Bread with cream cheese and smoked salmon",emoji:"🐟",m:"bd",items:[["mz1311",35],["mz543",30],["omWhiteBread",64]]},
+  {id:"xEggsVeg",he:"ביצה קשה, גבינה לבנה ולחם",en:"Hard-boiled egg, white cheese and bread",emoji:"🥚",m:"bd",items:[["eggWhole",50],["mz8952",50],["omWhiteBread",64]]},
+  {id:"xLabanZaatar",he:"לבן עם פיתה וזעתר",en:"Leben with pita and za'atar",emoji:"🫓",m:"bd",items:[["mz94",200],["omPita",60],["zaatarHyssop",3]]},
+  {id:"xCaprese",he:"מוצרלה, עגבנייה ולחם",en:"Mozzarella, tomato and bread",emoji:"🍅",m:"bd",items:[["mz423",60],["tomato",150],["omWhiteBread",32]]},
+  {id:"xSoftEggsAvocado",he:"ביצה רכה עם טוסט ואבוקדו",en:"Soft-boiled egg with toast and avocado",emoji:"🥚",m:"b",items:[["mz1566",50],["omWhiteBread",64],["avocado",50]]},
   {id:"xCheeseOmelette",he:"חביתת פטריות וגבינה עם סלט",en:"Mushroom and cheese omelette with salad",emoji:"🍳",m:"bd",items:[["mz9177",120],["omWhiteBread",32],["omIsraeliSalad",100]]},
   {id:"xCottageFruit",he:"קוטג׳ 5% עם ירקות",en:"5% cottage cheese with vegetables",emoji:"🍎",m:"bs",items:[["mz503",150],["cucumber",100],["redPepper",60]]},
   {id:"xYoplaitBerries",he:"יוגורט 0% עם תותים",en:"0% yogurt with strawberries",emoji:"🍓",m:"s",items:[["mz56",170],["strawberry",80]]},
@@ -21230,14 +21230,14 @@ const OMNI_MEALS=[
   {id:"xOatsMilkSilan",he:"דייסת שיבולת שועל בחלב עם סילאן",en:"Oatmeal in milk with silan",emoji:"🥣",m:"b",items:[["milk1pct",150],["oatsCooked",150],["dateSilan",10]]},
   {id:"xTunaSaladCrackers",he:"סלט טונה עם קרקרים",en:"Tuna salad with crackers",emoji:"🐟",m:"s",items:[["mz1357",60],["omCrackers",20],["cucumber",80]]},
   {id:"xSardineToast",he:"טוסט עם סרדינים ועגבנייה",en:"Toast with sardines and tomato",emoji:"🐟",m:"b",items:[["mz1323",50],["omWhiteBread",64],["tomato",60]]},
-  {id:"xPoachedEggSpinach",he:"ביצה עלומה עם תרד, גבינה לבנה ולחם",en:"Poached egg with spinach, white cheese and bread",emoji:"🍳",m:"b",items:[["mz8840",50],["spinach",60],["omWhiteBread",64],["mz8952",40]]},
+  {id:"xPoachedEggSpinach",he:"ביצה עלומה עם תרד ולחם",en:"Poached egg with spinach and bread",emoji:"🍳",m:"b",items:[["mz8840",50],["spinach",60],["omWhiteBread",64]]},
   {id:"xCottageAvocadoToast",he:"טוסט קוטג׳ ואבוקדו",en:"Cottage and avocado toast",emoji:"🥑",m:"b",items:[["mz503",80],["avocado",40],["omWhiteBread",64]]},
   {id:"xWhiteCheeseSilan",he:"גבינה לבנה 5% עם סילאן",en:"5% white cheese with silan",emoji:"🍯",m:"s",items:[["mz8952",150],["dateSilan",15]]},
   {id:"xBananaMilk",he:"שייק בננה וחלב עם גרנולה",en:"Banana-milk shake with granola",emoji:"🥤",m:"b",items:[["milk1pct",240],["banana",100],["omGranola",30]]},
-  {id:"xEggHummusPita",he:"פיתה עם ביצה קשה, חומוס וירקות",en:"Pita with an egg, hummus and vegetables",emoji:"🫓",m:"bl",items:[["eggWhole",50],["omPita",60],["omHummusSalad",30],["tomato",60]]},
+  {id:"xEggHummusPita",he:"פיתה עם ביצה קשה וחומוס",en:"Pita with an egg and hummus",emoji:"🫓",m:"bl",items:[["eggWhole",50],["omPita",60],["omHummusSalad",30]]},
   {id:"xFetaSalad",he:"סלט ירקות עם גבינת פטה ופרוסה",en:"Vegetable salad with feta and a slice",emoji:"🥗",m:"bld",items:[["fetaCheese",35],["omIsraeliSalad",200],["omWhiteBread",32]]},
   {id:"xTzatziki",he:"יוגורט עם מלפפון",en:"Yogurt with cucumber",emoji:"🥒",m:"s",items:[["mz62",200],["cucumber",120]]},
-  {id:"xPastramiSandwich",he:"כריך פסטרמה הודו דלת שומן וירקות",en:"Low-fat turkey pastrami sandwich with vegetables",emoji:"🥪",m:"bl",items:[["mz1119",40],["omWhiteBread",64],["tomato",60],["lettuce",30]]},
+  {id:"xPastramiSandwich",he:"כריך פסטרמה הודו ועגבנייה",en:"Turkey pastrami sandwich with tomato",emoji:"🥪",m:"bl",items:[["mz1119",40],["omWhiteBread",64],["tomato",80]]},
   {id:"xYogGranolaSilan",he:"יוגורט ביו עם גרנולה וסילאן",en:"Bio yogurt with granola and silan",emoji:"🥣",m:"s",items:[["mz100",150],["omGranola",30],["dateSilan",10]]},
   {id:"xEggSaladSandwich",he:"כריך סלט ביצים ומלפפון",en:"Egg-salad sandwich with cucumber",emoji:"🥪",m:"bl",items:[["mz8425",50],["omWhiteBread",64],["cucumber",80]]},
   // צהריים וערב — בקר, עגל וכבש
@@ -21429,7 +21429,7 @@ const OMNI_SPREAD_ADDONS=["hummus","tahini","avocado"];
 const omniDishHas=(dish,set)=>!!dish&&dish.items.some(([fk])=>set.has(fk)||set.has(OMNI_SWAPS[fk]));
 // בלי כפילות באותה ארוחה (לבקשת המשתמש): יוגורט/לבן ליד מנה שכבר יש בה יוגורט/לבן/קוטג׳; לחם ליד מנה עם לחם/פיתה/לחמנייה
 const omniHasYog=dish=>dish.items.some(([fk])=>/יוגורט|לבן|קוטג|אקטיביה|יופלה/.test((FDB[fk]||{}).he||""));
-const omniAddonOk=(dish,a)=>!dish||(!a.items.every(([fk])=>dish.items.some(([d])=>d===fk))&&!(a.id==="bread"&&(omniDishHas(dish,OMNI_BREAD)||dish.items.some(([fk])=>/^(wholeWheatBread|wholePita|omBun|omPita|omWhiteBread)$/.test(fk))))&&!(a.id==="yogurt"&&omniHasYog(dish))&&!(KOSHER&&omniKosherConflict([...dish.items,...a.items])));
+const omniAddonOk=(dish,a)=>!dish||(!a.items.some(([fk])=>dish.items.some(([d])=>d===fk))&& /* גם חפיפה חלקית (עגבנייה במנה + "עגבנייה ומלפפון") — לא */!(a.id==="bread"&&(omniDishHas(dish,OMNI_BREAD)||dish.items.some(([fk])=>/^(wholeWheatBread|wholePita|omBun|omPita|omWhiteBread)$/.test(fk))))&&!(a.id==="yogurt"&&omniHasYog(dish))&&!(KOSHER&&omniKosherConflict([...dish.items,...a.items])));
 const OMNI_SWAPS={omWhiteRice:"brownRiceCooked",omWhiteBread:"wholeWheatBread",omPita:"wholePita",omPasta:"wholeWPasta"};
 // מצב ים-תיכוני (לבקשת המשתמש, דצמבר 2026 — ברירת המחדל "טיפוסי"): רק מי שסימן במפורש. במחקר עם מרשם פעיל, כשלא נבחר — ים-תיכוני כמו קודם
 function omniMedOn(p){ return !!p&&(p.omniMed===true||(p.omniMed==null&&rxActive(p))); }
@@ -21506,7 +21506,7 @@ function omniPickFruit(avoid){ const pool=OMNI_FRUITS.filter(([fk])=>FDB[fk]&&!(
 function omniVaryFruit(list,avoid){ const seen=new Set(avoid||[]); (list||[]).forEach(it=>{ if (OMNI_FRUIT.has(it.fk)&&it.fk!=="apple") seen.add(it.fk); });
   return (list||[]).map(it=>{ if (it.fk!=="apple") return it; const [fk,g]=omniPickFruit(seen); seen.add(fk); return {...it,fk,g:Math.round(omniSnap(fk,g))}; }); }
 // ירקות בנדיבות (לבקשת המשתמש: "הצע יותר ירקות בארוחות מן החי"): יעד ירקות לארוחה — צהריים/ערב כ-250 גר׳, בוקר כ-150 גר׳
-const OMNI_VEG_TARGET={breakfast:150,lunch:250,dinner:250};
+const OMNI_VEG_TARGET={breakfast:150,lunch:250,dinner:250}, OMNI_BK_LINES=4;
 const omniIsVeg=fk=>fk==="omIsraeliSalad"||OMNI_VEG.has(fk)&&fk!=="omEggplantFried";
 const omniHasIn=(dish,ids,set)=>dish.items.some(([fk])=>set.has(fk))||omniAddonItems(ids).some(it=>set.has(it.fk));
 // מנת בוקר מתוקה (יוגורט/גרנולה/קורנפלקס) — משלימים בפרי, אגוזים ויוגורט, לא בירקות, לחם וחומוס (סקירת דיאטן: צירופים משונים)
@@ -21540,6 +21540,9 @@ function omniSuggestSides(dish,swaps,chosen,mealTarget,excl,mk){ if(!dish||!meal
     if (!add) break; add.forEach(id=>{ ids.add(id); out.push(id); }); }
   // מנה עם לחם/פיתה בלי ממרח (בארוחה עיקרית) — מוסיפים ממרח צמחי, אם נכנס ביעד
   if (!isSnack&&!sweet&&hasBread(ids)&&!hasSpread(ids)){ const sp=OMNI_SPREAD_ADDONS.find(x=>ok(x)&&fits(new Set([...ids,x]),0.85)); /* בלי להקטין את המנה עצמה */ if(sp){ ids.add(sp); out.push(sp); } }
+  // ארוחת בוקר פשוטה (לבקשת הדיאטנית המחוזית: "הרבה רכיבים בארוחת הבוקר") — עד 4 שורות בארוחה (המנה והתוספות יחד, בלי הקפה);
+  // מה שלא נכנס — המנה עצמה גדלה, והקלוריות שחסרות עוברות לארוחות האחרות ביום
+  if (mk==="breakfast"){ let n=dish.items.length+omniAddonItems(new Set(chosen)).length; return out.filter(id=>{ const k=omniAddonItems(new Set([id])).length; if (n+k>OMNI_BK_LINES) return false; n+=k; return true; }); }
   return out; }
 // יחידות מידה מקובלות לרכיבי המנות מן החי (לבקשת המשתמש: "לתרגם את המשקלים ליחידות מקובלות"). g = גרם ליחידה (מוכן
 // לאכילה), הערכה של יחידה נפוצה; c=1 — יחידה שנספרת (מעוגלת לחצאים: "2 קציצות", "שניצל וחצי"), אחרת לרבעים ("¾ כוס")
@@ -21603,9 +21606,12 @@ const OMNI_SHORT={mz2585:["ביסלי", "Bisli"],mz8397:["תפוצ׳יפס", "po
   omFries:["צ׳יפס","fries"],omMajadra:["מג׳דרה","majadra"],omHummusSalad:["חומוס","hummus"],omCornflakes:["קורנפלקס","cornflakes"],omGranola:["גרנולה","granola"],
   tahiniRaw:["טחינה","tahini"],oliveOil:["שמן זית","olive oil"],sweetCream38:["שמנת מתוקה","sweet cream"],butter:["חמאה","butter"],whiteCheese5:["גבינה לבנה","white cheese"],
   cottageCheese5:["קוטג׳","cottage cheese"],creamCheese5:["גבינת שמנת","cream cheese"],milk3pct:["חלב","milk"],mushroom:["פטריות פרוסות","sliced mushrooms"]};
+// שורות הכרטיס: קפה, החלב שלו והסוכר — שורה אחת ("כוס קפה עם ½ כוס חלב וכפית סוכר"), כדי שארוחת הבוקר לא תיראה עמוסה
+function omniLines(list,lang){ const he=lang==="he", a=list||[], c=a.find(it=>it.fk==="omCoffee"); const milk=c&&a.find(it=>/^milk(3|1)pct$/.test(it.fk)&&!!it._omni===!!c._omni), sug=c&&a.find(it=>it.fk==="mz4500");
+  return a.filter(it=>it!==milk&&it!==sug).map(it=>it===c?{t:omniLabel(c.fk,c.g,lang)+(milk?(he?" עם ":" with ")+omniLabel(milk.fk,milk.g,lang):"")+(sug?(he?" ו":" and ")+omniLabel(sug.fk,sug.g,lang).replace(/^1 /,"").replace(/ לבן$/,""):""),side:!it._omni}:{t:omniLabel(it.fk,it.g,lang),side:!it._omni}); }
 function omniLabel(fk,g,lang){ const he=lang==="he", fd=FDB[fk]; const sh=OMNI_SHORT[fk]; const nm=sh?(he?sh[0]:sh[1]):foodName(fk,lang).replace(/\s*\([^)]*\)/g,"").trim();
   if (!fd) return nm; const su=displayUnit(fk,fd,lang);
-  const OMLW={mz9177:["חביתת פטריות וגבינה צהובה","Mushroom and cheese omelette"],mz1586:["חביתת פטריות וגבינה צהובה","Mushroom and cheese omelette"],mz1583:["חביתת פטריות וגבינה צהובה","Mushroom and cheese omelette"],mz9180:["חביתת פטריות","Mushroom omelette"]}; /* "2 חביתות וחצי ביצה או חביתה עם…" → "חביתת פטריות וגבינה צהובה מ־2 ביצים" */
+  const OMLW={mz1570:["חביתה","Omelette"],mz9177:["חביתת פטריות וגבינה צהובה","Mushroom and cheese omelette"],mz1586:["חביתת פטריות וגבינה צהובה","Mushroom and cheese omelette"],mz1583:["חביתת פטריות וגבינה צהובה","Mushroom and cheese omelette"],mz9180:["חביתת פטריות","Mushroom omelette"]}; /* "2 חביתות וחצי ביצה או חביתה עם…" → "חביתת פטריות וגבינה צהובה מ־2 ביצים" */
   if ((fk==="omOmelette"||fk==="omShakshuka"||OMLW[fk])&&su&&su.g){ const n=Math.max(1,Math.round(g/su.g)); const w=OMLW[fk]?(he?OMLW[fk][0]:OMLW[fk][1]):fk==="omOmelette"?(he?"חביתה":"Omelette"):(he?"שקשוקה":"Shakshuka"); return he?(n===1?`${w} מביצה אחת`:`${w} מ־${n} ביצים`):`${w} (${n} egg${n>1?"s":""})`; }
   if (fk==="avocado"){ const q=omniQty(fk,g,lang); return /אבוקדו|avocado/.test(q)?q:`${q} ${nm}`; }
   const self=OMNI_SELF[fk];
@@ -21661,6 +21667,7 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
   const have=new Set(sides);
   for (const id of (typical?["bread"]:["nuts","fruit"])){ /* טיפוסי — משלימים בלחם, לא בפרי (לבקשת המשתמש: פרי וירק כמו שאוכלים בישראל) */ if (omniK([...items,...add2])>=0.93*mt) break;
     const ad=OMNI_ADDONS.find(a=>a.id===id); if (!ad||have.has(id)||!omniAddonOk(dish,ad)||(excl&&ad.items.some(([fk])=>excl.has(fk)))) continue;
+    if (mk==="breakfast"&&items.length+add2.length+ad.items.length>OMNI_BK_LINES) continue; /* ארוחת בוקר — עד 4 שורות */
     const ni=omniVaryFruit(ad.items.map(([fk,g])=>({fk,g:Math.round(omniSnap(fk,g))})),new Set([...((opts&&opts.avoid)||[]),...[...items,...add2].map(x=>x.fk)])); if (omniK([...items,...add2,...ni])>1.05*mt) continue;
     have.add(id); add2.push(...ni); tune(); }
   return [...items.map(it=>({...it,_id:uid(),_omni:dish.id+":T"+(opts&&opts.med?"M":"")})),...add2.map(it=>({...it,_id:uid(),_omniSide:1}))]; }
@@ -21740,7 +21747,8 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
       // תפריט טיפוסי — שתייה ממותקת / קינוח לצד הארוחה, בתוך יעד הקלוריות (המנה קטנה בהתאם)
       if (!med&&dish&&(tDrink[dk+mk]||tDessert.has(dk+mk)||mk==="breakfast")){ const ex=[];
         if (mk==="breakfast"){ const meatB=dish.items.some(([fk])=>["red","poultry","processed"].includes((OMNI_GROUP[fk]||[])[0])); /* קפה; אחרי בוקר בשרי בכשרות — בלי חלב */
-          if (FDB.omCoffee) ex.push({fk:"omCoffee",g:100}); if (!(KOSHER&&meatB)&&FDB.milk3pct&&!(excl&&excl.has("milk3pct"))) ex.push({fk:"milk3pct",g:100}); if (tSugar.has(dk)&&FDB.mz4500) ex.push({fk:"mz4500",g:5}); }
+          const hasC=dish.items.some(([fk])=>fk==="omCoffee"); /* "קפה עם חלב ועוגה" — הקפה כבר במנה */
+          if (!hasC&&FDB.omCoffee) ex.push({fk:"omCoffee",g:100}); if (!hasC&&!(KOSHER&&meatB)&&FDB.milk3pct&&!(excl&&excl.has("milk3pct"))) ex.push({fk:"milk3pct",g:100}); if (tSugar.has(dk)&&FDB.mz4500) ex.push({fk:"mz4500",g:5}); }
         if (tDrink[dk+mk]){ const dayFk=new Set(MEAL_KEYS.flatMap(m2=>(out[dk][m2]||[]).map(x=>x.fk))); /* משקה בטעם פרי שכבר מופיע ביום — לא (לבקשת המשתמש: משקה מנגו בצהריים ומנגו בערב) */ for (let t=0;t<OMNI_SWEET_DRINKS.length;t++){ const [fk,g]=OMNI_SWEET_DRINKS[(drinkI+t)%OMNI_SWEET_DRINKS.length]; if (FDB[fk]&&!(excl&&excl.has(fk))&&!dayFk.has(OMNI_DRINK_FRUIT[fk])){ ex.push({fk,g}); drinkI+=t+1; break; } } }
         if (tDessert.has(dk+mk)){ const meat=dish.items.some(([fk])=>["red","poultry","processed"].includes((OMNI_GROUP[fk]||[])[0])); const L=KOSHER&&meat?OMNI_DESSERTS_PAREVE:OMNI_DESSERTS;
           for (let t=0;t<L.length;t++){ const [fk,g]=L[(dessI+t)%L.length]; if (FDB[fk]&&!(excl&&excl.has(fk))&&!(KOSHER&&omniKosherConflict([...dish.items,[fk,g]]))){ ex.push({fk,g}); dessI+=t+1; break; } } }
@@ -21752,7 +21760,7 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
       out[dk][mk]=built; if (dish) used.add(dish.id); });
     // מצב ים-תיכוני, ברמת היום: 2–3 מנות חלב (כשחסר — גביע יוגורט 0% לצד מנה משלי) וחופן אגוזים (כשאין ביום)
     if (med){ const all=()=>MEAL_KEYS.flatMap(m=>out[dk][m]||[]); const force={};
-      const addTo=id=>{ const cand=[...mks].sort((a,b)=>({snack:0,breakfast:1,dinner:2,lunch:3}[a])-({snack:0,breakfast:1,dinner:2,lunch:3}[b])).find(m=>{ const d0=omniById(omniIdOf(out[dk][m])); if(!d0) return false; const ad=OMNI_ADDONS.find(a=>a.id===id); return ad&&omniAddonOk(d0,ad)&&!(out[dk][m]||[]).some(it=>ad.items.some(([fk])=>fk===it.fk)); });
+      const addTo=id=>{ const cand=[...mks].sort((a,b)=>({snack:0,breakfast:1,dinner:2,lunch:3}[a])-({snack:0,breakfast:1,dinner:2,lunch:3}[b])).find(m=>{ const d0=omniById(omniIdOf(out[dk][m])); if(!d0) return false; const ad=OMNI_ADDONS.find(a=>a.id===id); if (m==="breakfast"&&d0.items.length+omniAddonItems(new Set(force[m]||[])).length+(ad?ad.items.length:0)>OMNI_BK_LINES) return false; return ad&&omniAddonOk(d0,ad)&&!(out[dk][m]||[]).some(it=>ad.items.some(([fk])=>fk===it.fk)); });
         if (!cand) return; (force[cand]=force[cand]||[]).push(id); const d0=omniById(omniIdOf(out[dk][cand])); out[dk][cand]=omniBuildMeal(d0,cand,target,excl,Math.round(omniK(out[dk][cand])),{med:true,force:force[cand]}); };
       if (dairyPortions(all())<OMNI_MED_DAIRY[0]+0.4) addTo("yogurt"); /* ביום מן החי ~2.5 — כדי שהממוצע השבועי (גם עם ימים צמחיים) יהיה 2–3 */
       if (!all().some(it=>FDB[it.fk]?.cat==="אגוזים")) addTo("nuts");
