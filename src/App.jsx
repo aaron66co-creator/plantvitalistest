@@ -21606,7 +21606,9 @@ function omniLabel(fk,g,lang){ const he=lang==="he", fd=FDB[fk]; const sh=OMNI_S
 // פריטי המנה מסומנים _omni:"id:T", תוספות שהאפליקציה הוסיפה ליעד — _omniSide. בלי חזרה על מנה באותו שבוע
 // עד ביצה אחת ביום (לבקשת המשתמש, לפי AHA 2019): ביום שכבר יש בו ביצה — לא מוצעת עוד מנה עם ביצה
 const OMNI_EGG=new Set(["omOmelette","eggWhole","omShakshuka","omOmeletteDeli"]);
-const omniHasEgg=items=>(items||[]).some(it=>OMNI_EGG.has(Array.isArray(it)?it[0]:it.fk));
+// ביצה — גם מזונות "צמרת" (חביתת פטריות וגבינה, ביצה רכה/שלוקה, חביתה בשמן זית) ולא רק הרשימה הקבועה (בדיקה: חביתה בבוקר וחביתה בערב באותו יום)
+const omniIsEggFk=fk=>OMNI_EGG.has(fk)||/^(ביצה|ביצים|חביתה|שקשוקה)/.test((FDB[fk]||{}).he||"");
+const omniHasEgg=items=>(items||[]).some(it=>omniIsEggFk(Array.isArray(it)?it[0]:it.fk));
 function omniCands(mk,excl,noEgg,med){ const L=OMNI_MEAL_LETTER[mk]; return OMNI_MEALS.filter(x=>x.m.includes(L)&&!x.fri&&!x.sat&&!(x.med&&!med)&&!x.items.some(([fk])=>excl&&excl.has(fk))&&!(noEgg&&omniHasEgg(x.items))&&!(med&&OMNI_MED_X.has(x.id))&&!(OMNI_CTX.noTreat&&OMNI_TREAT.has(x.id))&&!(KOSHER&&omniKosherConflict(x.items))); }
 const omniIdOf=items=>{ const t=(items||[]).find(it=>it&&it._omni); return t?String(t._omni).split(":")[0]:null; };
 // יעד לארוחות משלי ביום (לבקשת המשתמש: ימים הגיעו ל-103%–106% מהיעד): מה שנשאר מהיעד היומי אחרי שאר הארוחות של
@@ -21626,8 +21628,8 @@ function omniBuildMeal(dish,mk,target,excl,mealTarget,opts){ const mt=mealTarget
   // מנת חלבון מן החי בגודל רגיל (בדיקת תחשיבים, לבקשת המשתמש: חזה עוף 180 גר' ודג 240 גר' — 70–75 גר' חלבון בארוחה): בשר/עוף/דג/ביצים
   // (לפחות 15 גר' חלבון ל-100) — עד פי 1.15 מהמתכון ועד 180 גר', ביחידות שלמות; שאר הקלוריות — מהדגן, הירק והתוספות
   const pcap=fk=>{ const fd=FDB[fk]; if (!fd||fd.cat!=="מן החי") return Infinity; const base=(dish.items.find(([k])=>k===fk||(OMNI_MED_SWAPS[k]===fk))||[])[1]||120;
-    /* מוצרי חלב וביצים (פחות מ-15 גר' חלבון ל-100) — עד פי 1.5 מהמתכון, ביצים עד 3 (בדיקה כאוכל/ת הכל: "9 גביעי לבן", "5 ביצים רכות" ביעד גבוה) */
-    if ((ingNut(fk,100).protein||0)<15){ let c=base*1.5; if (OMNI_EGG.has(fk)||/ביצ/.test(fd.he||"")) c=Math.min(c,Math.max(base,150)); if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); c=Math.max(st,Math.floor(c/st+1e-6)*st); } else if (isOmniCup(fk)){ const u=OMNI_UNITS[fk].g; c=Math.max(u,Math.floor(c/u+1e-6)*u); } return c; }
+    /* מוצרי חלב וביצים (פחות מ-15 גר' חלבון ל-100) — עד פי 1.5 מהמתכון, ביצים עד 2 (בדיקה כאוכל/ת הכל: "9 גביעי לבן", "5 ביצים רכות" ביעד גבוה) */
+    if ((ingNut(fk,100).protein||0)<15){ let c=base*1.5; if (omniIsEggFk(fk)) c=Math.min(c,2*((OMNI_UNITS[fk]||{}).g||(displayUnit(fk,fd,"he")||{}).g||55)); /* עד 2 ביצים (לבקשת המשתמש) */ if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); c=Math.max(st,Math.floor(c/st+1e-6)*st); } else if (isOmniCup(fk)){ const u=OMNI_UNITS[fk].g; c=Math.max(u,Math.floor(c/u+1e-6)*u); } return c; }
     /* בדיקה כאוכל/ת הכל ("דניס 100 גר'" ליד "תפוחי אדמה 300 גר'"): המנה העיקרית גדלה עד פי 1.5 — עד 180 גר' דג/עוף, 150 גר' בשר אדום */
     let c=Math.min(base*1.5,(OMNI_GROUP[fk]||[])[0]==="red"?Math.max(150,base):Math.max(180,base)); /* לפחות כמו במתכון — דג שלם (200 גר') לא נחתך לחצי */ if (isOmniCount(fk)&&!OMNI_WHOLE.has(fk)){ const st=omniCountStep(fk); c=Math.max(st,Math.floor(c/st+1e-6)*st); } return c; };
   let items=omniItems(dish,f,sw).map(it=>({...it,g:Math.min(it.g,pcap(it.fk))})); const add2=add.map(it=>({...it,g:Math.round(omniSnap(it.fk,it.g))}));
