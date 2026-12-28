@@ -21009,11 +21009,10 @@ function MealCard({mealKey,ings,time,onTimeChange,onBuild,onSaved,onToggleSoak,o
           <div data-omni-dish style={{fontSize:13,color:"#1E3A2B",lineHeight:1.65,display:"flex",flexWrap:"wrap",columnGap:12,rowGap:1}}>{[...ings.filter(it=>it._omni),...ings.filter(it=>!it._omni)].map((it,i)=><span key={i} data-omni-side={it._omni?undefined:"1"} style={{maxWidth:"100%"}}>• {omniLabel(it.fk,it.g,lang)}</span>)}</div>
           {omniHealthierOf(omniDish,ings)&&<div data-omni-healthier style={{fontSize:12.5,color:"#2e6b3a",marginTop:6,paddingTop:5,borderTop:"1px solid #E2DED4",lineHeight:1.45}}>💡 {lang==="he"?"גרסה בריאה יותר: ":"Healthier version: "}{omniHealthierOf(omniDish,ings)[lang==="he"?0:1]}</div>}
           {/* השוואה מספרית ברמת המנה הוסרה (לבקשת המשתמש: מעמיס; ההפרש למנה בודדת קטן) — ההשוואה נשארת ליום ("איך היום שלי") ולשבוע */}
+          {/* ➖/➕ הוסרו (לבקשת המשתמש: לא ברור מה מגדילים, והתפריט כבר בנוי ליעד — הגדלה רק יוצרת חריגה). כמות אחרת בפועל — ביומן */}
           {omni&&<div style={{display:"flex",gap:6,marginTop:6}}>
-            {omni.resize&&<button data-omni-smaller onClick={()=>omni.resize(-1)} title={lang==="he"?"מנה קטנה יותר":"Smaller portion"} style={{flex:1,background:"#FFFFFF",border:"1px solid #D9C7AE",borderRadius:10,color:"#1E3A2B",padding:"7px 0",fontSize:12.5,fontWeight:800,cursor:"pointer"}}>➖ {lang==="he"?"פחות":"Less"}</button>}
             <button data-omni-next onClick={omni.next} style={{flex:2,background:"#F7EFE3",border:"1px solid #D9C7AE",borderRadius:10,color:"#1E3A2B",padding:"7px 0",fontSize:12.5,fontWeight:800,cursor:"pointer"}}>🔄 {lang==="he"?"הצעה אחרת":"Another suggestion"}</button>
-            {omni.resize&&<button data-omni-bigger onClick={()=>omni.resize(1)} title={lang==="he"?"מנה גדולה יותר":"Bigger portion"} style={{flex:1,background:"#FFFFFF",border:"1px solid #D9C7AE",borderRadius:10,color:"#1E3A2B",padding:"7px 0",fontSize:12.5,fontWeight:800,cursor:"pointer"}}>➕ {lang==="he"?"יותר":"More"}</button>}
-          </div>}{/* סקירת דיאטן: אפשר לשנות כמות, לא רק להחליף מנה */}{/* לבקשת המשתמש: המנה המוצעת נשארה סטטית — אין דרך להחליף */}
+          </div>}{omni&&omni.note&&<div data-omni-note role="status" style={{marginTop:6,fontSize:12.5,lineHeight:1.45,borderRadius:9,padding:"6px 9px",background:omni.note.tone==="ok"?"#EEF6EC":"#FDF3E7",color:omni.note.tone==="ok"?"#1E5631":"#8a4a10",border:`1px solid ${omni.note.tone==="ok"?"#cfe3cb":"#E8C9A0"}`}}>{omni.note.text}</div>}{/* סקירת דיאטן: אפשר לשנות כמות, לא רק להחליף מנה */}{/* לבקשת המשתמש: המנה המוצעת נשארה סטטית — אין דרך להחליף */}
           </div>
         :<>
           {/* שורת האימוג'ים הוסרה (לבקשת המשתמש: חוזרת על הפריטים ותופסת מקום) */}
@@ -26457,6 +26456,7 @@ function AppInner(){
   };
   const [weekPlanProgress,setWeekPlanProgress]=useState(null);
   const [moreOpen,setMoreOpen]=useState(false); // "⋯ עוד פעולות" במסך הארוחות
+  const [omniNote,setOmniNote]=useState(null); // שורת משוב בכרטיס אחרי ➖/➕ (לבקשת המשתמש: לא ראו הודעה ולא הייתה הגבלה)
   const [topupToast,setTopupToast]=useState(null); // אישור אחרי השלמה מהצומח (לבקשת המשתמש: "אין שינוי")
   const [completeNote,setCompleteNote]=useState(null); // "השלם" בתוך "עוד פעולות" כשאין ארוחה ריקה — הסבר במקום לחיצה שלא עושה כלום
   const morePanelRef=useRef(null); // גלילה אל תוכן "עוד פעולות" כשנפתח (לבקשת המשתמש: "לא נפתח כלום")
@@ -26698,12 +26698,14 @@ function AppInner(){
     next:()=>{ const used=new Set(); [0,1,2,3,4,5,6].forEach(d=>MEAL_KEYS.forEach(m2=>{ if (d===dayIdx&&m2===mk) return; const id=omniIdOf((meals[`d${d}`]||{})[m2]); if (id) used.add(id); }));
       const fav=MEAL_KEYS.filter(m2=>m2!==mk).flatMap(m2=>((meals[dayKey]||{})[m2]||[]).map(x=>x.fk)).filter(fk=>OMNI_FRUIT.has(fk));
       const dayIds=new Set(MEAL_KEYS.filter(m2=>m2!==mk).map(m2=>omniIdOf((meals[dayKey]||{})[m2])).filter(Boolean));
-      const dish=omniPick(mk,userExclFks,used,omniIdOf(getMeal(mk)),noEgg,med,allow,mt,dayIds); if (dish) setMeal(mk,omniBuildMeal(dish,mk,target,userExclFks,mt,{...(bo||{}),avoid:fav})); },
+      setOmniNote(null); const dish=omniPick(mk,userExclFks,used,omniIdOf(getMeal(mk)),noEgg,med,allow,mt,dayIds); if (dish) setMeal(mk,omniBuildMeal(dish,mk,target,userExclFks,mt,{...(bo||{}),avoid:fav})); },
     // סקירת דיאטן: שינוי כמות במנה (קטן/גדול ב-20%) — אותה מנה, נבנית מחדש ליעד החדש
     // ➖/➕ (לבקשת המשתמש: "פחות" העלים את כל התוספות, "יותר" הוסיף פריטים בלי להבין את ההשפעה וגרם לחריגה): משנים רק את המנה עצמה
     // (רכיבי _omni, ב-20% עם עיגול ליחידות דרך omniBuildMeal), שאר הארוחה נשאר כמו שהוא, ומיד מוצג כמה השתנה ומה מצב היום מול היעד
     resize:dir=>{ const cur=getMeal(mk), d0=omniById(omniIdOf(cur)); if (!d0) return; const fz=(cur.find(it=>it._omniForce)||{})._omniForce;
       const dishOf=l=>l.filter(it=>it._omni), rest=cur.filter(it=>!it._omni), kd0=omniK(dishOf(cur)); if (!(kd0>0)) return; let dish=null;
+      const base=(dishOf(cur).find(it=>it._omniBase)||{})._omniBase||kd0; /* גודל המנה כפי שנבנתה — תקרה פי 1.5, רצפה חצי */
+      const he=lang==="he", r=n=>Math.round(n).toLocaleString("en-US"), note=(text,tone)=>setOmniNote({mk,day:dayKey,text,tone});
       { /* צעדים ביחידות שלמות (פרוסה, ביצה, חצי כוס, כף סלט) עד ~20% מהמנה — בוחרים כל פעם את הצעד שמקרב הכי הרבה ליעד; לא מוחקים רכיב */
         const goal=kd0*(dir>0?1.2:0.8); let c=dishOf(cur).map(it=>({...it}));
         const stepOf=it=>isOmniCount(it.fk)&&!OMNI_WHOLE.has(it.fk)?omniCountStep(it.fk):isOmniCup(it.fk)?OMNI_UNITS[it.fk].g:it.fk==="omIsraeliSalad"?OMNI_SALAD_TBSP:OMNI_WHOLE.has(it.fk)?0:Math.max(5,Math.round(it.g*0.2));
@@ -26714,10 +26716,19 @@ function AppInner(){
           if (!best) break; used.add(best.i); c=c.map((x,i)=>i===best.i?{...x,g:best.g}:x); }
         const kc=omniK(c); if (dir>0?kc>kd0*1.04:kc<kd0*0.96) dish=c; }
       if (!dish) dish=dishOf(cur).map(it=>({...it,g:Math.max(1,Math.round(it.g*(dir>0?1.2:0.8)))})); /* גיבוי: אותה מנה ב-±20% */
-      const nb=[...dish.map(it=>({...it,_id:uid(),...(fz?{_omniForce:fz}:{}),...(dir<0?{_omniCut:1}:{})})),...rest]; setMeal(mk,nb);
-      if (target){ const he=lang==="he", day=meals[dayKey]||{}, k0=MEAL_KEYS.reduce((a,m2)=>a+omniK(day[m2]),0), k1=k0-omniK(cur)+omniK(nb), r=n=>Math.round(n).toLocaleString("en-US"), dk=Math.abs(k1-k0);
-        const tail=k1>target*1.05?(he?`מעל היעד ב־${r(k1-target)} קק״ל — אפשר להקטין ארוחה אחרת.`:`${r(k1-target)} kcal over target — you can reduce another meal.`):k1<target*0.95?(he?"״השלם יום״ ישלים מהצומח.":"'Complete Day' will add plant foods."):(he?"ביעד.":"On target.");
-        setTopupToast(he?`המנה ${dir>0?"הוגדלה":"הוקטנה"} ב־${r(dk)} קק״ל. היום: ${r(k1)} מתוך ${r(target)} — ${tail}`:`Portion ${dir>0?"increased":"reduced"} by ${r(dk)} kcal. Today: ${r(k1)} of ${r(target)} — ${tail}`); setTimeout(()=>setTopupToast(null),6000); } },
+      const kn=omniK(dish);
+      if (dir>0&&kn>base*1.5+1) return note(he?"זה הגודל המרבי למנה הזו. רוצים יותר? ״🔄 הצעה אחרת״ או ״השלם יום״.":"This is the largest size for this dish. Want more? '🔄 Another suggestion' or 'Complete Day'.","warn");
+      if (dir<0&&kn<base*0.5-1) return note(he?"זה הגודל הקטן ביותר למנה הזו. אפשר להחליף מנה ב״🔄 הצעה אחרת״.":"This is the smallest size for this dish. You can swap it with '🔄 Another suggestion'.","warn");
+      const nb=[...dish.map(it=>({...it,_id:uid(),_omniBase:base,...(fz?{_omniForce:fz}:{}),...(dir<0?{_omniCut:1}:{})})),...rest];
+      if (!target){ setMeal(mk,nb); return; }
+      const day=meals[dayKey]||{}, k0=MEAL_KEYS.reduce((a,m2)=>a+omniK(day[m2]),0), k1=k0-omniK(cur)+omniK(nb), dk=Math.abs(k1-k0);
+      /* תקרה יומית: "יותר" לא מעביר את היום מעל היעד ביותר מ-5% */
+      if (dir>0&&k1>target*1.05) return note(he?`לא הגדלנו: זה יעביר את היום ל־${r(k1)} מתוך ${r(target)} קק״ל. אפשר להחליף מנה (🔄) או להקטין ארוחה אחרת.`:`Not increased: it would take today to ${r(k1)} of ${r(target)} kcal. Swap the dish (🔄) or reduce another meal.`,"warn");
+      setMeal(mk,nb);
+      const ok=k1>=target*0.95&&k1<=target*1.05;
+      const tail=k1>target*1.05?(he?`מעל היעד ב־${r(k1-target)} קק״ל`:`${r(k1-target)} kcal over target`):k1<target*0.95?(he?"מתחת ליעד — ״השלם יום״ ישלים מהצומח":"below target — 'Complete Day' adds plant foods"):(he?"ביעד":"on target");
+      note(he?`${dir>0?"➕ ‎+":"➖ ‎−"}${r(dk)} קק״ל · היום ${r(k1)} / ${r(target)} — ${tail}`:`${dir>0?"➕ +":"➖ −"}${r(dk)} kcal · today ${r(k1)} / ${r(target)} — ${tail}`,ok?"ok":"warn"); },
+    note:omniNote&&omniNote.mk===mk&&omniNote.day===dayKey?omniNote:null,
     set:list=>setMeal(mk,list.map(it=>({...it,_id:uid()}))) }; }
   // החלפת ארוחה בודדת בין צמחית למן החי (לבקשת המשתמש): מעדכן את בחירת הארוחות הצמחיות (flexGrid — נשמרת גם לתכנון הבא)
   // ומחליף רק את תוכן הארוחה: למן החי — מנה לפי יעד הארוחה; לצמחית — הארוחה מתרוקנת ו"השלם יום" בונה אותה לפי היעד
