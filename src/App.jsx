@@ -10019,6 +10019,7 @@ const RULE_MILK=new Set(["soymilkFortified","soymilkOrgPlain","oatMilk","almondM
 const FLEX_DEFAULT_DAYS=[0,2,4], FLEX_DEFAULT_MEALS=["breakfast","snack","lunch","dinner"], MEAL_DAY_SHARE={breakfast:0.31,snack:0.07,lunch:0.31,dinner:0.31};
 // טבלת ימים × ארוחות (לבקשת המשתמש: גם ארוחות מפוזרות) — {d0:["breakfast",…],…}; גרסה קודמת (ימים + ארוחות) מומרת לטבלה
 function flexGridOf(profile){ const g=profile&&profile.flexGrid; if (g&&typeof g==="object") return g; const ds=(profile&&profile.flexDays)||FLEX_DEFAULT_DAYS, ms=(profile&&profile.flexMeals)||FLEX_DEFAULT_MEALS;
+  if (IS_DEMO2&&!(profile&&(profile.flexDays||profile.flexMeals))) return Object.fromEntries([0,1,2,3,4,5,6].map(d=>[`d${d}`,[]])); /* גרסת המרפאה (לבקשת הדיאטנית המחוזית): ברירת מחדל ניטרלית — כל הארוחות מן החי, וארוחות צמחיות רק בבחירה */
   if (!(profile&&(profile.flexDays||profile.flexMeals))) return Object.fromEntries([0,1,2,3,4,5,6].map(d=>[`d${d}`,[...FLEX_DEFAULT_GRID_MEALS]])); /* סקירת דיאטן: ברירת מחדל — בוקר וערב צמחיים בכל יום (סיבים מאוזנים לאורך השבוע, בניית הרגל) */
   return Object.fromEntries([0,1,2,3,4,5,6].map(d=>[`d${d}`,ds.includes(d)?[...ms]:[]])); }
 const FLEX_DEFAULT_GRID_MEALS=["breakfast","dinner"];
@@ -19824,17 +19825,18 @@ function FlexPlanDialog({lang,grid,onConfirm,onCancel,med0,meno}){ const he=lang
   const pbtn={padding:"5px 9px",borderRadius:9,border:"1px solid #D9D3C5",background:"#FFFFFF",color:"#4A5A50",fontSize:12,fontWeight:700,cursor:"pointer"};
   return (<div style={{position:"fixed",inset:0,zIndex:420,background:"#000a",display:"flex",alignItems:"center",justifyContent:"center",padding:16}} role="dialog" aria-modal="true">
     <div style={{background:"#FBF8F3",borderRadius:18,width:"100%",maxWidth:420,maxHeight:"90vh",overflowY:"auto",padding:"18px 16px",border:"1px solid #E2DED4",direction:he?"rtl":"ltr",textAlign:he?"right":"left"}}>
-      <div style={{fontSize:17,fontWeight:800,color:"#1E3A2B",marginBottom:4}}>🍖 {he?"אילו ארוחות יהיו צמחיות השבוע?":"Which meals are plant-based this week?"}</div>
+      <div style={{fontSize:17,fontWeight:800,color:"#1E3A2B",marginBottom:4}}>🍖 {IS_DEMO2?(he?"רוצים לשלב ארוחות צמחיות השבוע? (לא חובה)":"Add plant-based meals this week? (optional)"):(he?"אילו ארוחות יהיו צמחיות השבוע?":"Which meals are plant-based this week?")}</div>
       {!!meno&&<div data-meno-plan style={{fontSize:12.5,color:"#7a3b5c",background:"#FBEFF4",border:"1px solid #E9C6D6",borderRadius:9,padding:"6px 9px",marginBottom:8,lineHeight:1.45}}>{he?`🌸 התכנון מותאם לגיל המעבר — סידן 1,200 מ"ג, חלבון לפחות ${meno} גר' לק"ג, וסויה מלאה בכל יום${flexNote?" בארוחה צמחית":""}, ועד 2 יחידות פרי ביום.`:`🌸 Planning is adjusted for menopause — calcium 1,200 mg, protein at least ${meno} g/kg, and whole soy every day${flexNote?" in a plant-based meal":""}, and up to 2 fruit servings a day.`}</div>}
       <div style={{fontSize:13,color:"#4A5A50",marginBottom:8,lineHeight:1.5}}>{he?"לוחצים על כל ארוחה שרוצים צמחית (🌿). אפשר גם ארוחות מפוזרות — למשל בוקר ביום ב׳ וערב ביום ד׳. אפשר גם בלי ארוחות צמחיות כלל (🍖 כל הארוחות מן החי); כל ארוחה שלא נבחרה תהיה ארוחה מן החי, עם הצעת מנה.":"Tap each meal you want plant-based (🌿). Scattered meals work too — e.g. Mon breakfast and Wed dinner. No plant-based meals at all is fine too (🍖 all meals animal-based); every meal not chosen will be animal-based, with a dish suggestion."}</div>
       <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:10}}>
-        <button style={{...pbtn,border:"1.5px solid #2e7d32",background:"#EEF6EC",color:"#1E5631"}} onClick={()=>preset((d,mk)=>FLEX_DEFAULT_GRID_MEALS.includes(mk))}>⭐ {he?"בוקר וערב בכל יום (מומלץ)":"Breakfast & dinner daily (recommended)"}</button>
+        {IS_DEMO2&&<button data-flex-all-omni style={{...pbtn,border:"1.5px solid #8C6D53",background:"#F7EFE3",color:"#5a3e22"}} onClick={()=>preset(()=>false)}>🍖 {he?"כל הארוחות מן החי":"All meals animal-based"}</button>}
+        <button style={IS_DEMO2?pbtn:{...pbtn,border:"1.5px solid #2e7d32",background:"#EEF6EC",color:"#1E5631"}} onClick={()=>preset((d,mk)=>FLEX_DEFAULT_GRID_MEALS.includes(mk))}>{IS_DEMO2?(he?"בוקר וערב צמחיים בכל יום":"Plant-based breakfast & dinner daily"):(he?"⭐ בוקר וערב בכל יום (מומלץ)":"⭐ Breakfast & dinner daily (recommended)")}</button>
         <button style={pbtn} onClick={()=>preset(()=>true)}>{he?"כל השבוע":"Whole week"}</button>
         <button style={pbtn} onClick={()=>preset(d=>[0,2,4].includes(d))}>{he?"3 ימים מלאים":"3 full days"}</button>
         <button style={pbtn} onClick={()=>preset((d,mk)=>mk==="breakfast")}>{he?"רק בוקר בכל יום":"Breakfast daily"}</button>
         <button style={pbtn} onClick={()=>preset((d,mk)=>mk==="dinner")}>{he?"רק ערב בכל יום":"Dinner daily"}</button>
         <button data-flex-one-snack style={pbtn} onClick={()=>preset((d,mk)=>d===0&&mk==="snack")}>{he?"רק ביניים אחת בשבוע":"Just one snack a week"}</button>
-        <button data-flex-all-omni style={pbtn} onClick={()=>preset(()=>false)}>🍖 {he?"כל הארוחות מן החי":"All meals animal-based"}</button> {/* לבקשת הדיאטנית המחוזית — גם בלי אף ארוחה צמחית */}
+        {!IS_DEMO2&&<button data-flex-all-omni style={pbtn} onClick={()=>preset(()=>false)}>🍖 {he?"כל הארוחות מן החי":"All meals animal-based"}</button>} {/* לבקשת הדיאטנית המחוזית — גם בלי אף ארוחה צמחית */}
       </div>
       <div style={{display:"grid",gridTemplateColumns:"34px repeat(4,1fr)",gap:4,alignItems:"center",marginBottom:10}}>
         <div/>{MK.map(mk=><div key={mk} style={{fontSize:11.5,fontWeight:700,color:"#4A5A50",textAlign:"center"}}>{ML[mk]}</div>)}
@@ -19862,7 +19864,7 @@ function WelcomeModal({lang,onClose,onStartTour}){
     ["💊","ויטמינים ומינרלים — לא רק קלוריות","האפליקציה בודקת שהתפריט מספק חלבון, סידן, ברזל, B12, יוד ועוד, ומציעה מה לחזק."],
     ["🌿","צמחוני או טבעוני, בריא ומאוזן","מבוסס על נתוני משרד הבריאות ועל ההמלצות העדכניות — בלי קיצוניות."],
     ["📝","מתכנן — ואחר כך בודק","יומן של מה שאכלת בפועל, כדי לראות איך את/ה עומד/ת ביעדים לאורך זמן."],
-    ...(IS_VEG?[]:[["🍽","אוכלים גם בשר ודגים?","בשאלון הקצר בוחרים ״🍖 אוכל/ת הכל״, ובכל תפריט לשבוע בוחרים אילו ארוחות יהיו צמחיות — או שכולן יהיו מן החי."]]),
+    ...(IS_VEG?[]:[["🍽","אוכלים גם בשר ודגים?",IS_DEMO2?"בשאלון הקצר בוחרים ״🍖 אוכל/ת הכל״: כל הארוחות מן החי, בתזונה ים-תיכונית. אפשר לשלב ארוחות צמחיות בכל תפריט לשבוע, אם רוצים.":"בשאלון הקצר בוחרים ״🍖 אוכל/ת הכל״, ובכל תפריט לשבוע בוחרים אילו ארוחות יהיו צמחיות — או שכולן יהיו מן החי."]]),
   ] : [
     ["🎯","A whole week's menu — in one tap","Breakfast, lunch, dinner and snacks, matched to your height, weight, age and goal."],
     ["💊","Vitamins and minerals — not just calories","The app checks that the menu provides protein, calcium, iron, B12, iodine and more, and suggests what to boost."],
@@ -21432,7 +21434,7 @@ const omniHasYog=dish=>dish.items.some(([fk])=>/יוגורט|לבן|קוטג|א�
 const omniAddonOk=(dish,a)=>!dish||(!a.items.some(([fk])=>dish.items.some(([d])=>d===fk))&& /* גם חפיפה חלקית (עגבנייה במנה + "עגבנייה ומלפפון") — לא */!(a.id==="bread"&&(omniDishHas(dish,OMNI_BREAD)||dish.items.some(([fk])=>/^(wholeWheatBread|wholePita|omBun|omPita|omWhiteBread)$/.test(fk))))&&!(a.id==="yogurt"&&omniHasYog(dish))&&!(KOSHER&&omniKosherConflict([...dish.items,...a.items])));
 const OMNI_SWAPS={omWhiteRice:"brownRiceCooked",omWhiteBread:"wholeWheatBread",omPita:"wholePita",omPasta:"wholeWPasta"};
 // מצב ים-תיכוני (לבקשת המשתמש, דצמבר 2026 — ברירת המחדל "טיפוסי"): רק מי שסימן במפורש. במחקר עם מרשם פעיל, כשלא נבחר — ים-תיכוני כמו קודם
-function omniMedOn(p){ return !!p&&(p.omniMed===true||(p.omniMed==null&&rxActive(p))); }
+function omniMedOn(p){ return !!p&&(p.omniMed===true||(p.omniMed==null&&(IS_DEMO2||rxActive(p)))); } /* גרסת המרפאה — ים-תיכוני כברירת מחדל (תפריט מן החי באיכות של תפריט עם ארוחות צמחיות: סיבים, נתרן, שומן רווי) */
 // ===== תכנון ים-תיכוני לפי משרד הבריאות (לבקשת המשתמש, אוק' 2026; כבוי כברירת מחדל — profile.omniMed) =====
 // מקור: ההמלצות התזונתיות של משרד הבריאות (2019): בשר אדום עד 300 גרם בשבוע; להימנע מבשר מעובד; עוף/הודו כ-2–3 מנות
 // בשבוע; דג (מקור לאומגה 3, טרי/קפוא) לפחות פעם בשבוע; עד ביצה ביום; מוצרי חלב דלי שומן, עדיף מותססים (2–3 מנות ביום —
@@ -23298,7 +23300,7 @@ function ProfileWizard({profile,setProfile,target,lang,onClose,onFinish,onInfo,o
   const subs=he?["כדי לחשב כמה קלוריות וכמה חלבון, ויטמינים ומינרלים מתאימים לך.","אפשר לשנות בכל רגע בפרופיל.","התפריט ייבנה לפי הבחירה.",IS_RESEARCH?"שאלת בטיחות קצרה לפני שמתחילים.":"האפליקציה מיועדת למבוגרים בריאים."]
     :["To work out the calories, protein, vitamins and minerals that suit you.","You can change this any time in the profile.","The menu is built around your choice.",IS_RESEARCH?"A short safety question before you start.":"The app is intended for healthy adults."];
   const diets=[["vegan","🌱",he?"טבעוני":"Vegan",he?"בלי חלב וביצים":"No dairy or eggs"],["veg","🥚🥛",he?"צמחוני":"Vegetarian",he?"עם חלב וביצים":"With dairy and eggs"],
-    ["omni","🍖",he?"אוכל/ת הכל":"I eat everything",he?"בכל שבוע בוחרים אילו ארוחות יהיו צמחיות (אפשר גם אף אחת); השאר — ארוחות משלך (עם הצעה למנה)":"Each week you pick which meals are plant-based; the rest are your own (with a dish suggestion)"]].filter(d=>!(IS_VEG&&d[0]==="omni"));
+    ["omni","🍖",he?"אוכל/ת הכל":"I eat everything",he?(IS_DEMO2?"כל הארוחות מן החי, בתזונה ים-תיכונית (עם הצעה למנה); אפשר לשלב ארוחות צמחיות":"בכל שבוע בוחרים אילו ארוחות יהיו צמחיות (אפשר גם אף אחת); השאר — ארוחות משלך (עם הצעה למנה)"):"Each week you pick which meals are plant-based; the rest are your own (with a dish suggestion)"]].filter(d=>!(IS_VEG&&d[0]==="omni"));
   const setDiet=k=>setProfile(p=>({...p,flex:k==="omni",eatsDairyEggs:k!=="vegan"}));
   const body=[
     <div key="0" style={{display:"flex",flexDirection:"column",gap:10}}>
@@ -23509,7 +23511,7 @@ function Profile({profile,setProfile,tdee,target,lang,onInfo,rememberProfile,set
             {[["vegan","🌱",lang==="he"?"טבעוני":"Vegan"],["veg","🥚🥛",lang==="he"?"צמחוני":"Vegetarian"],["omni","🍖",lang==="he"?"אוכל/ת הכל":"Everything"]].filter(d=>!(IS_VEG&&d[0]==="omni")).map(([k,e,l])=>{ const on=dietOf(profile)===k; return (
               <button key={k} data-diet={k} onClick={()=>setProfile(p=>({...p,flex:k==="omni",eatsDairyEggs:k!=="vegan"}))} style={{flex:1,padding:"7px 4px",borderRadius:8,border:"none",background:on?"#2e7d32":"#E8EFE9",color:on?"white":"#6B7C72",fontSize:11.5,cursor:"pointer",fontWeight:on?700:400,lineHeight:1.3}}>{e}<br/>{l}</button>); })}
           </div>
-          <div style={{fontSize:11,color:"#6B7C72",marginTop:5,lineHeight:1.45}}>{dietOf(profile)==="omni"?(lang==="he"?"בכל ״תפריט לשבוע״ בוחרים אילו ארוחות יהיו צמחיות (אפשר גם אף אחת); השאר — ארוחות משלך עם הצעה למנה.":"In each 'week menu' you pick which meals are plant-based; the rest are your own, with a dish suggestion.")
+          <div style={{fontSize:11,color:"#6B7C72",marginTop:5,lineHeight:1.45}}>{dietOf(profile)==="omni"?(lang==="he"?(IS_DEMO2?"כל הארוחות מן החי, בתזונה ים-תיכונית, עם הצעה למנה; בכל ״תפריט לשבוע״ אפשר לשלב ארוחות צמחיות.":"בכל ״תפריט לשבוע״ בוחרים אילו ארוחות יהיו צמחיות (אפשר גם אף אחת); השאר — ארוחות משלך עם הצעה למנה."):"In each 'week menu' you pick which meals are plant-based; the rest are your own, with a dish suggestion.")
             :dietOf(profile)==="veg"?(lang==="he"?"התפריט ישלב חלב וביצים.":"The menu includes dairy and eggs."):(lang==="he"?"כל התפריטים טבעוניים.":"All menus are vegan.")}</div>
           {dietOf(profile)==="veg"&&<label data-more-dairy style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer",marginTop:7,fontSize:12.5,fontWeight:700,color:"#1E3A2B"}}><input type="checkbox" checked={!!profile.moreDairy} onChange={e=>setProfile(p=>({...p,moreDairy:e.target.checked}))} style={{width:18,height:18,accentColor:"#2e7d32"}}/>🥛 {lang==="he"?"יותר חלב וביצים — מוצר חלב או ביצה ברוב הארוחות":"More dairy & eggs — a dairy or egg item in most meals"}</label>}
         </div>
@@ -23656,6 +23658,7 @@ function omniMerge(recs){ const z=()=>({n:0,...Object.fromEntries(OMNI_SUM_KEYS.
 function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTotals,onGoal,onMed}){
   const he=lang==="he"; const [det,setDet]=useState(false); const [open,setOpen]=useState(false); /* מקופל כברירת מחדל (לבקשת המשתמש) */ if (!data||!data.omni.n) return null; /* פירוט מקופל (לבקשת המשתמש: לפשט — רוב המשתמשים מסתפקים בתקציר) */
   const P=data.plant, O=data.omni, tot=k=>(P[k]||0)+(O[k]||0), pct=(a,b)=>b>0?Math.round(a/b*100):0;
+  const neutral=IS_DEMO2&&!P.n; /* גרסת המרפאה, שבוע בלי ארוחות צמחיות — בלי "חלק צמחי" ובלי יעד צמחי; הסיכום והפערים מהמומלץ נשארים */
   const d=Math.max(1,days||7), f0=v=>fmtN(v,0), f1=v=>fmtN(v,Math.abs(v)<10?1:0);
   const satPct=tot("kcal")>0?tot("satFat")*9/tot("kcal")*100:0, fibDay=tot("fiber")/d, fibT=fiberTargetsOf(target,profile?.age), naDay=tot("sodium")/d;
   const med=omniMedOn(profile); /* ים-תיכוני (משרד הבריאות) — רשימה אחת, בלי כפילות WCRF */
@@ -23670,19 +23673,19 @@ function OmniSummaryPanel({data,days,target,profile,lang,title,note,trend,wkTota
   const dTxt=he?(d===1?"ביום אחד":`ב־${f0(d)} ימים`):(d===1?"in one day":`in ${f0(d)} days`);
   return(
     <div data-omni-summary style={{background:"#FFFFFF",borderRadius:12,padding:"10px 12px",border:"1px solid #e3cfb2",marginBottom:10}}>
-      <div style={{fontSize:14,fontWeight:800,color:"#1E3A2B",marginBottom:2}}>{title||(he?"🌿 צמחי מול 🍖 מן החי — השבוע":"🌿 Plant vs 🍖 animal-based — this week")}</div>
-      {!open?<button data-omni-open onClick={()=>setOpen(true)} aria-expanded={false} style={{width:"100%",display:"flex",alignItems:"center",gap:8,padding:"7px 9px",marginTop:4,borderRadius:9,border:"1px solid #cfe3cb",background:"#EEF6EC",color:"#1E3A2B",fontSize:13,fontWeight:700,cursor:"pointer",textAlign:"start"}}><span style={{fontSize:18,fontWeight:900,color:"#1E5631"}}>{pct(P.kcal,tot("kcal"))}%</span><span style={{flex:1}}>{he?"🌿 חלק צמחי — מהקלוריות":"🌿 Plant share — of calories"}{(+profile?.plantGoal||0)>0&&<span style={{fontWeight:600,color:"#4A5A50"}}>{he?` · יעד ${profile.plantGoal}%`:` · goal ${profile.plantGoal}%`}</span>}{gapN>0&&<span data-omni-gapn style={{fontWeight:700,color:"#a6440f"}}>{he?` · ⚠ ${gapN} ${gapN===1?"פער":"פערים"} מהמומלץ`:` · ⚠ ${gapN} gap${gapN===1?"":"s"} from recommendations`}</span>}</span><span>▼</span></button>:<>
+      <div style={{fontSize:14,fontWeight:800,color:"#1E3A2B",marginBottom:2}}>{title||(neutral?(he?"🍖 התפריט השבוע — מול ההמלצות":"🍖 This week's menu — vs recommendations"):he?"🌿 צמחי מול 🍖 מן החי — השבוע":"🌿 Plant vs 🍖 animal-based — this week")}</div>
+      {!open?<button data-omni-open onClick={()=>setOpen(true)} aria-expanded={false} style={{width:"100%",display:"flex",alignItems:"center",gap:8,padding:"7px 9px",marginTop:4,borderRadius:9,border:"1px solid #cfe3cb",background:"#EEF6EC",color:"#1E3A2B",fontSize:13,fontWeight:700,cursor:"pointer",textAlign:"start"}}>{!neutral&&<span style={{fontSize:18,fontWeight:900,color:"#1E5631"}}>{pct(P.kcal,tot("kcal"))}%</span>}<span style={{flex:1}}>{neutral?(he?"סיכום תזונתי":"Nutrition summary"):he?"🌿 חלק צמחי — מהקלוריות":"🌿 Plant share — of calories"}{!neutral&&(+profile?.plantGoal||0)>0&&<span style={{fontWeight:600,color:"#4A5A50"}}>{he?` · יעד ${profile.plantGoal}%`:` · goal ${profile.plantGoal}%`}</span>}{gapN>0&&<span data-omni-gapn style={{fontWeight:700,color:"#a6440f"}}>{he?` · ⚠ ${gapN} ${gapN===1?"פער":"פערים"} מהמומלץ`:` · ⚠ ${gapN} gap${gapN===1?"":"s"} from recommendations`}</span>}</span><span>▼</span></button>:<>
       <button onClick={()=>setOpen(false)} aria-expanded={true} style={{border:"none",background:"none",color:"#15507a",fontSize:12,fontWeight:700,cursor:"pointer",padding:"0 0 4px"}}>{he?"▲ קפל":"▲ Collapse"}</button>
       <div style={{fontSize:11.5,color:"#4A5A50",marginBottom:6,lineHeight:1.45}}>{he?`${!P.n?`כל הארוחות מן החי (${O.n})`:`${P.n===1?"ארוחה צמחית אחת":`${P.n} ארוחות צמחיות`} ו־${O.n===1?"ארוחה אחת מן החי":`${O.n} ארוחות מן החי`}`}${note?` ${note}`:""}. ערכי המנות מן החי — הערכה לפי מנות נפוצות (מאגר משרד הבריאות; יוד — ממאגר היוד האמריקאי USDA. ערכים חסרים נספרים כאפס).`:`${P.n} plant-based meals and ${O.n} animal-based meals${note?` ${note}`:""}. Animal-based dish values are estimates from common portions (Ministry of Health database; iodine — from the US USDA iodine database. Missing values count as zero).`}</div>
       {/* חלק צמחי — הנתון המרכזי (המלצת דיאטנית): אחוז הקלוריות מארוחות צמחיות, ומגמה שבועית כשיש היסטוריה */}
-      <div data-plant-share style={{display:"flex",alignItems:"center",gap:10,background:"#EEF6EC",border:"1px solid #cfe3cb",borderRadius:10,padding:"8px 10px",marginBottom:8}}>
+      {!neutral&&<div data-plant-share style={{display:"flex",alignItems:"center",gap:10,background:"#EEF6EC",border:"1px solid #cfe3cb",borderRadius:10,padding:"8px 10px",marginBottom:8}}>
         <div style={{fontSize:26,fontWeight:900,color:"#1E5631",lineHeight:1}}>{pct(P.kcal,tot("kcal"))}%</div>
         <div style={{flex:1,fontSize:12.5,color:"#1E3A2B",lineHeight:1.4}}><b>{he?"🌿 חלק צמחי":"🌿 Plant share"}</b> {he?"— מהקלוריות":"— of calories"}
           {trend&&trend.length>1&&(()=>{ const cur=trend[trend.length-1].v, prev=trend[trend.length-2].v, dlt=cur-prev; return <div style={{fontSize:11.5,color:dlt>0?"#2e7d32":"#4A5A50"}}>{dlt>0?(he?`💚 עלייה של ${dlt} נקודות מהשבוע הקודם (${prev}%)`:`💚 Up ${dlt} points from last week (${prev}%)`):dlt<0?(he?`השבוע הקודם: ${prev}%`:`Last week: ${prev}%`):(he?"כמו בשבוע הקודם":"Same as last week")}</div>; })()}</div>
         {trend&&trend.length>1&&<div title={he?"חלק צמחי לפי שבוע":"Plant share by week"} style={{display:"flex",alignItems:"flex-end",gap:3,height:34}}>{trend.map((t,i)=><div key={i} style={{width:9,height:Math.max(3,Math.round(t.v/100*34)),background:i===trend.length-1?"#2e7d32":"#a5c9a8",borderRadius:2}}/>)}</div>}
-      </div>
+      </div>}
       {/* 🎯 יעד חלק צמחי (לבקשת המשתמש: מעבר הדרגתי — הייעוד של מצב אוכל/ת הכל) */}
-      {onGoal&&(()=>{ const cur=pct(P.kcal,tot("kcal")), goal=+profile?.plantGoal||0; const need=goal>cur?Math.max(1,Math.ceil((goal-cur)/100*d/0.31)):0;
+      {onGoal&&!neutral&&(()=>{ const cur=pct(P.kcal,tot("kcal")), goal=+profile?.plantGoal||0; const need=goal>cur?Math.max(1,Math.ceil((goal-cur)/100*d/0.31)):0;
         return <div data-plant-goal style={{fontSize:12.5,color:"#1E3A2B",background:"#F6FAF3",border:"1px solid #d5e3c4",borderRadius:9,padding:"6px 9px",marginBottom:8,lineHeight:1.5}}>
           <div style={{display:"flex",flexWrap:"wrap",gap:5,alignItems:"center"}}><b>{he?"🎯 יעד חלק צמחי:":"🎯 Plant-share goal:"}</b>{[0,30,40,50,60].map(v=><button key={v} data-plant-goal-opt={v} onClick={()=>onGoal(v)} style={{padding:"2px 8px",borderRadius:12,border:"1px solid "+(goal===v?"#2e7d32":"#D9D3C5"),background:goal===v?"#EEF6EC":"#FFFFFF",color:"#1E3A2B",fontSize:12,fontWeight:700,cursor:"pointer"}}>{v?v+"%":(he?"ללא":"None")}</button>)}</div>
           {goal>0&&<div style={{marginTop:4}}>{cur>=goal?(he?`✓ הגעת ליעד (${cur}%). אפשר להעלות אותו בהדרגה.`:`✓ Goal reached (${cur}%). You can raise it gradually.`):(he?`השבוע ${cur}% — כדי להגיע ל־${goal}% חסרות כ־${need} ארוחות צמחיות עיקריות בשבוע. בתכנון הבא סמנו עוד ${need===1?"ארוחה אחת":need+" ארוחות"} כ־🌿 בחלון "אילו ארוחות יהיו צמחיות". רעיונות להחלפה: שניצל עוף ← שניצל טופו; קציצות בקר ← קציצות עדשים; המבורגר ← בורגר עדשים או שעועית.`:`This week ${cur}% — to reach ${goal}% you need about ${need} more plant-based main meals a week. In the next plan mark ${need} more as 🌿 in "Which meals are plant-based". Swap ideas: chicken schnitzel → tofu schnitzel; beef meatballs → lentil patties; burger → lentil or bean burger.`)}</div>}
