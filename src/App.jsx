@@ -20728,7 +20728,7 @@ function MealBuilder({mealKey,currentIngs,onClose,onSave,lang,recipes=[],exclude
             return <div data-meal-meter style={{background:ok?"#EEF6EC":"#FBFAF7",border:`1px solid ${ok?"#cfe3cb":"#E2DED4"}`,borderRadius:10,padding:"7px 10px",marginBottom:8,fontSize:12.5,color:"#1E3A2B",lineHeight:1.5}}>
               <div>🍽 {he?"הארוחה עד עכשיו: ":"Meal so far: "}<b>{Math.round(calcKcalActual(t))}</b> {he?"קק״ל · חלבון ":"kcal · protein "}<b>{Math.round(pr)}</b>{mealProtT!=null?(he?` מתוך כ־${mealProtT}`:` of ~${mealProtT}`):""}{he?" גר' · סיבים ":" g · fiber "}<b>{Math.round(t.fiber||0)}</b>{he?" גר'":" g"}{mealProtT!=null&&<span style={{fontSize:11,color:"#6B7C72"}}>{he?" (יעד החלבון — כ־30% מהיעד היומי)":" (protein target ~30% of the daily target)"}</span>}</div>
               {mealProtT!=null&&(ok?<div style={{color:"#1b5e20",fontWeight:700}}>✓ {he?"חלבון מספיק לארוחה":"Enough protein for this meal"}</div>
-                :<div style={{color:"#8a5a12"}}>💡 {he?`כדאי להוסיף מקור חלבון — קטנית, טופו, תורמוס או יוגורט סויה${dairy?" (או ביצה, יוגורט או גבינה)":""}`:`Add a protein source — legumes, tofu, lupins or soy yogurt${dairy?" (or egg, yogurt or cheese)":""}`}</div>)}
+                :<div style={{color:"#8a5a12"}}>💡 {profile?.flex&&!IS_VEG?(he?"כדאי להוסיף מקור חלבון — עוף, דג, ביצה, גבינה, יוגורט או קטניות":"Add a protein source — chicken, fish, egg, cheese, yogurt or legumes"):he?`כדאי להוסיף מקור חלבון — קטנית, טופו, תורמוס או יוגורט סויה${dairy?" (או ביצה, יוגורט או גבינה)":""}`:`Add a protein source — legumes, tofu, lupins or soy yogurt${dairy?" (or egg, yogurt or cheese)":""}`}</div>)}
               {(()=>{ const sh=target>0?calcKcalActual(t)/target:0, big=mealKey==="snack"?sh>=0.12:sh>=0.38; /* ארוחה גדולה (לבקשת המשתמש) — הערה בלבד, בלי הגבלה */
                 return big?<div data-meal-big style={{color:"#8a5a12"}}>💡 {he?`ארוחה גדולה — כ־${Math.round(sh*100)}% מהקלוריות של היום (${mealKey==="snack"?"בביניים בדרך כלל כ־6%":"בדרך כלל כשליש לארוחה"})`:`Large meal — about ${Math.round(sh*100)}% of the day's calories (${mealKey==="snack"?"a snack is usually about 6%":"usually about a third per meal"})`}</div>:null; })()}
             </div>; })()}
@@ -20790,6 +20790,7 @@ function MealBuilder({mealKey,currentIngs,onClose,onSave,lang,recipes=[],exclude
         </div>
 
         <div style={{padding:"8px 18px 20px",flexShrink:0,borderTop:"1px solid #2d5a2d33"}}>
+          {profile?.flex&&omniKosherConflict(ings)&&<div data-builder-kosher style={{fontSize:12.5,color:"#8C4A1E",background:"#FBF1E6",border:"1px solid #e3cfb2",borderRadius:9,padding:"6px 9px",marginBottom:8,lineHeight:1.45}}>{lang==="he"?"⚠ בארוחה יש גם בשר וגם מוצר חלב — למי ששומר/ת כשרות.":"⚠ This meal has both meat and dairy — relevant if you keep kosher."}</div>}
           <button onClick={()=>onSave(ings)} style={{width:"100%",padding:"12px 0",borderRadius:13,border:"none",background:"#2e7d32",color:"white",fontSize:14,fontWeight:700,cursor:"pointer"}}>
             {tx.confirm} ({Math.round(calcKcalActual(t))} kcal)
           </button>
@@ -20994,7 +20995,7 @@ function MealCard({mealKey,ings,time,onTimeChange,onBuild,onSaved,onToggleSoak,o
             title={lang==="he"?"החלפה בין ארוחה צמחית לארוחה מן החי":"Switch between plant-based and animal-based"}
             style={{background:own?"#F7EFE3":"#EEF6EC",border:`1px solid ${own?"#D9C7AE":"#cfe3cb"}`,borderRadius:9,color:own?"#8C4A1E":"#1E5631",padding:"5px 8px",fontSize:12,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"}}>{own?"🍖":"🌿"} ⇄</button>}
           {/* שעת האכילה והכפתור 📂 הוסרו (לבקשת המשתמש: לא היו בשימוש; ארוחות שמורות — מתוך "בנה וערוך") */}
-          {!omniId&&<button id={mealKey==="breakfast"?"onboard-build-btn":undefined} onClick={onBuild} style={{background:"#FFFFFF",border:"1.5px solid #6FA07A",borderRadius:9,color:"#1E5631",padding:"6px 12px",fontSize:13,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"}}>{tx.build}</button>}{/* בולט יותר (לבקשת המשתמש: "לא רואים את בנה וערוך") */}
+          {<button data-build-btn={omniId?"omni":undefined} id={mealKey==="breakfast"?"onboard-build-btn":undefined} onClick={onBuild} style={{background:"#FFFFFF",border:"1.5px solid #6FA07A",borderRadius:9,color:"#1E5631",padding:"6px 12px",fontSize:13,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"}}>{tx.build}</button>}{/* גם בארוחה מן החי (לבקשת הדיאטנית המחוזית: להרכיב ארוחה מפריטים בודדים, לא רק מנה שלמה) */}{/* בולט יותר (לבקשת המשתמש: "לא רואים את בנה וערוך") */}
           {/* קלוריות הארוחה — רק בפירוט המלא (לבקשת המשתמש: בתצוגה הפשוטה מספיק הסיכום היומי). העלות — רק בסיכום היומי */}
           {!simple&&ings&&ings.length>0&&<span style={{fontSize:14,fontWeight:800,color:"#8C4A1E",whiteSpace:"nowrap"}}>{Math.round(calcKcalActual(t))} {lang==="he"?"קק״ל":"kcal"}</span>}
         </div>
@@ -21016,6 +21017,12 @@ function MealCard({mealKey,ings,time,onTimeChange,onBuild,onSaved,onToggleSoak,o
             <button data-omni-next onClick={omni.next} style={{flex:2,background:"#F7EFE3",border:"1px solid #D9C7AE",borderRadius:10,color:"#1E3A2B",padding:"7px 0",fontSize:12.5,fontWeight:800,cursor:"pointer"}}>🔄 {lang==="he"?"הצעה אחרת":"Another suggestion"}</button>
           </div>}{omni&&omni.note&&<div data-omni-note role="status" style={{marginTop:6,fontSize:12.5,lineHeight:1.45,borderRadius:9,padding:"6px 9px",background:omni.note.tone==="ok"?"#EEF6EC":"#FDF3E7",color:omni.note.tone==="ok"?"#1E5631":"#8a4a10",border:`1px solid ${omni.note.tone==="ok"?"#cfe3cb":"#E8C9A0"}`}}>{omni.note.text}</div>}{/* סקירת דיאטן: אפשר לשנות כמות, לא רק להחליף מנה */}{/* לבקשת המשתמש: המנה המוצעת נשארה סטטית — אין דרך להחליף */}
           </div>
+        :own&&omni&&ings.some(it=>it&&it._user)?<div data-omni-user-meal>
+          {/* ארוחה מן החי שהמשתמש הרכיב ב"בנה וערוך" — רשימה פשוטה כמו בכרטיס המנה המוצעת (בלי חלוקה לפתיחה/עיקרית/קינוח) */}
+          <div style={{fontSize:13,fontWeight:800,color:"#1E3A2B",marginBottom:4}}>🍖 {lang==="he"?"הארוחה שהרכבת":"Your own meal"}</div>
+          <div data-omni-dish style={{fontSize:13,color:"#1E3A2B",lineHeight:1.65,display:"flex",flexWrap:"wrap",columnGap:12,rowGap:1}}>{omniLines(ings,lang).map((r,i)=><span key={i} style={{maxWidth:"100%"}}>• {r.t}</span>)}</div>
+          {omni.next&&<button data-omni-suggest-meal onClick={omni.next} style={{display:"block",width:"100%",marginTop:8,background:"#F7EFE3",border:"1px solid #D9C7AE",borderRadius:10,color:"#1E3A2B",padding:"8px 0",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>🔄 {lang==="he"?"במקום זה — מנה מוצעת":"Instead — a suggested dish"}</button>}
+        </div>
         :<>
           {/* שורת האימוג'ים הוסרה (לבקשת המשתמש: חוזרת על הפריטים ותופסת מקום) */}
           {/* רשימת רכיבים כ"צ'יפים" נפרדים (במקום שורת טקסט מאוחדת אחת) — נחוץ כדי לאפשר מתג "מושרה" בודד
@@ -28107,7 +28114,9 @@ function AppInner(){
         onClose={()=>setBuilderOpen(null)}
         onSave={ings=>{
           if(builderOpen.mode==="actual"){ setActualMealData(logDate,builderOpen.mk,ings.length?"logged":"unset",ings); }
-          else { setMeal(builderOpen.mk,ings); }
+          else { const cur=getMeal(builderOpen.mk)||[], wasOmni=cur.some(x=>x&&x._omni), sg=a=>JSON.stringify((a||[]).map(x=>[x.fk,Math.round((x.g||0)*10)/10]));
+            /* ארוחה מן החי שנערכה ב"בנה וערוך" — נשמרת כארוחה של המשתמש: בלי סימון המנה המוצעת, והתכנון האוטומטי לא מחליף אותה */
+            setMeal(builderOpen.mk,wasOmni&&sg(ings)!==sg(cur)?ings.map(({_omni,_omniSide,_omniExtra,_omniForce,_omniCut,...x})=>({...x,_user:true})):ings); }
           setBuilderOpen(null);
         }}
         lang={lang} recipes={recipes} excludedFks={userExclFks} onToggleExclude={toggleExcludedFk}/>}
