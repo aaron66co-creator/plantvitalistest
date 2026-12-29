@@ -37,7 +37,7 @@ async function run(mobile) {
     await W.locator("button", { hasText: "המשך" }).click(); await p.waitForTimeout(300); await W.locator("button", { hasText: "ירידה במשקל" }).click();
     await W.locator("button", { hasText: "המשך" }).click(); await p.waitForTimeout(300); await W.locator("button", { hasText: "המשך" }).last().click(); await p.waitForTimeout(300);
     await W.locator("button", { hasText: "אין לי מצב רפואי" }).click(); await W.locator("button", { hasText: "סיום" }).click(); await p.waitForTimeout(1200); });
-  await step("תפריט לשבוע", async () => { await btn("תפריט לשבוע").click(); for (let i = 0; i < 90; i++) { await p.waitForTimeout(1000); if (await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("wfpb_meals") || "{}")).length >= 7)) break; } await p.waitForTimeout(800); });
+  await step("תפריט לשבוע", async () => { await btn("תפריט לשבוע").click(); await p.waitForTimeout(800); { const fp = p.locator("[data-flex-plan]:visible"); if (await fp.count()) { await fp.first().click(); await p.waitForTimeout(500); } } /* אוכל/ת הכל (ברירת המחדל למשתמש חדש) — חלון התפריט לשבוע */ for (let i = 0; i < 90; i++) { await p.waitForTimeout(1000); if (await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("wfpb_meals") || "{}")).length >= 7)) break; } await p.waitForTimeout(800); });
   await step("החלפת מנה 🔄", async () => { const s = p.locator("[data-swap-item]:visible"); if (await s.count()) await s.first().click(); });
   await step("ארוחה אחרת", async () => { const o = p.locator("[data-other-meal]:visible"); if (await o.count()) { await o.first().click(); await p.waitForTimeout(1500); } });
   await step("עוד פעולות", async () => { const m = btn("עוד פעולות"); if (await m.count()) await m.click(); });
