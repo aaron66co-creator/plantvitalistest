@@ -85,7 +85,7 @@ console.log("🔎 בדיקת מאגר המזון");
 { const NOFIB = new Set(["lentilSprouts"]); let badF = 0, badR = 0;
   for (const [k, fd] of Object.entries(T.FDB)) { const p = fd.per100; if (!p || !(p.kcal > 20) || NOFIB.has(k)) continue;
     const a = p.protein * 4 + p.carbs * 4 + p.fat * 9 + (p.fiber || 0) * 2, b = a - (p.fiber || 0) * 4, best = Math.abs(a - p.kcal) < Math.abs(b - p.kcal) ? a : b;
-    if (Math.abs(best - p.kcal) / p.kcal > 0.15 && Math.abs(best - p.kcal) > 15) { badF++; warn(`מאגר: ${fd.he} — ${p.kcal} קק"ל מול ${Math.round(best)} לפי אבות המזון`); } }
+    if (Math.abs(best - p.kcal) / p.kcal > 0.15 && Math.abs(best - p.kcal) > 15 && !/^(יין|בירה|ערק)/.test(fd.he || "")) { /* משקה אלכוהולי — האלכוהול (7 קק"ל לגרם) מסביר את הפער; הקלוריות לפי המאגר נכונות */ badF++; warn(`מאגר: ${fd.he} — ${p.kcal} קק"ל מול ${Math.round(best)} לפי אבות המזון`); } }
   for (const r of T.DEF_RECIPES) { const e = T.TEMP_FDB[r.id]; const n = T.ingNut(r.id, e._servingG); if (n.kcal > 900 || (n.sodium || 0) > 800) { badR++; warn(`מתכון: ${r.name} — מנה ${Math.round(n.kcal)} קק"ל, ${Math.round(n.sodium || 0)} מ"ג נתרן`); } }
   warns += 0; console.log(`  ${badF || badR ? "!" : "✓"} מזונות: ${Object.keys(T.FDB).length}${badF ? ` · אנרגיה לא עקבית ${badF}` : ""} · מתכונים: ${T.DEF_RECIPES.length}${badR ? ` · מנה חריגה ${badR}` : ""}`); }
 console.log("🔎 בדיקת תפריטים — סגנון פשוט");
