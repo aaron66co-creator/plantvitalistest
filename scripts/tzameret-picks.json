@@ -9713,5 +9713,2018 @@
    "enPl": "handfuls",
    "g": 30
   }
+ },
+ {
+  "code": 9767,
+  "sml": 72132210,
+  "g": "salads",
+  "fk": "mz9767",
+  "he": "מלוחיה מבושלת",
+  "heFull": "מלוחיה מבושלת ללא מלח",
+  "en": "Mulukhiyah, cooked",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥬",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 2417,
+  "sml": 53441128,
+  "g": "sweets",
+  "fk": "mz2417",
+  "he": "כנאפה במילוי גבינה",
+  "heFull": "כנאפה במילוי גבינה, קינוח ערבי",
+  "en": "Knafeh with cheese",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten",
+   "nuts"
+  ],
+  "upf": false,
+  "emoji": "🍰",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 100
+  }
+ },
+ {
+  "code": 3066,
+  "sml": 58131778,
+  "g": "bread",
+  "fk": "mz3066",
+  "he": "סמבוסק במילוי תרד",
+  "heFull": "סמבוסק במילוי תרד, אפוי",
+  "en": "Sambusak, spinach",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥟",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 60
+  }
+ },
+ {
+  "code": 3061,
+  "sml": 58131728,
+  "g": "bread",
+  "fk": "mz3061",
+  "he": "סמבוסק במילוי גבינה",
+  "heFull": "סמבוסק במילוי גבינה עם שמרים, אפוי",
+  "en": "Sambusak, cheese",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "gluten",
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥟",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 60
+  }
+ },
+ {
+  "code": 3093,
+  "sml": 58175118,
+  "g": "salads",
+  "fk": "mz3093",
+  "he": "סלט טבולה מבורגול",
+  "heFull": "סלט טבולה מבורגול",
+  "en": "Tabbouleh (bulgur)",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 150
+  }
+ },
+ {
+  "code": 134,
+  "sml": 11443129,
+  "g": "cheese",
+  "fk": "mz134",
+  "he": "לאבנה בשמן זית וזעתר",
+  "heFull": "לאבנה מחלב בקר 5% שומן, עם שמן זית /זעתר,גד",
+  "en": "Labneh in olive oil and za'atar",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3947,
+  "sml": 75211318,
+  "g": "meatdish",
+  "fk": "mz3947",
+  "he": "כרוב ממולא אורז ובשר",
+  "heFull": "כרוב ממולא אורז בשר בקר, עוף וירקות ברוטב טבעי",
+  "en": "Stuffed cabbage, rice and meat",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥬",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 100
+  }
+ },
+ {
+  "code": 2903,
+  "sml": 57604138,
+  "g": "meatdish",
+  "fk": "mz2903",
+  "he": "פריקה עם ירקות ובשר בקר",
+  "heFull": "פריקה, חיטה וירקות עם בשר בקר, מאכל ערבי",
+  "en": "Freekeh with vegetables and beef",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 1480,
+  "sml": 27416308,
+  "g": "meatdish",
+  "fk": "mz1480",
+  "he": "שישברק (כופתאות בשר ברוטב)",
+  "heFull": "כופתאות בשר בקר, ברוטב עגבניות, שישברק, מאכל ערבי",
+  "en": "Shishbarak (meat dumplings in sauce)",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥟",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 3086,
+  "sml": 58160168,
+  "g": "ready",
+  "fk": "mz3086",
+  "he": "מקלובה עם ירקות",
+  "heFull": "מקלובה עם ירקות ללא בשר עם שמן קנולה",
+  "en": "Maqluba with vegetables",
+  "cat": "דגן",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍚",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 9140,
+  "sml": 27141538,
+  "g": "meatdish",
+  "fk": "mz9140",
+  "he": "עוף ממולא אורז",
+  "heFull": "בשר עוף ממולא אורז ועשבי תיבול ושמן קנולה",
+  "en": "Chicken stuffed with rice",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "מנה",
+   "hePl": "מנות",
+   "en": "portion",
+   "enPl": "portions",
+   "g": 200
+  }
+ },
+ {
+  "code": 9137,
+  "sml": 27146438,
+  "g": "poultry",
+  "fk": "mz9137",
+  "he": "שיפודי פרגיות",
+  "heFull": "בשר עוף, שיפודי פרגיות עם שמן קנולה",
+  "en": "Chicken thigh skewers",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍢",
+  "unit": {
+   "he": "שיפוד",
+   "hePl": "שיפודים",
+   "en": "skewer",
+   "enPl": "skewers",
+   "g": 80
+  }
+ },
+ {
+  "code": 3090,
+  "sml": 58160198,
+  "g": "ready",
+  "fk": "mz3090",
+  "he": "מג׳דרה עם בורגול",
+  "heFull": "מג'דרה עם בורגול ושמן זית",
+  "en": "Mujaddara with bulgur",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 1646,
+  "sml": 41205129,
+  "g": "spreads",
+  "fk": "mz1646",
+  "he": "סלט חומוס עם טחינה",
+  "heFull": "סלט חומוס עם טחינה, צבר",
+  "en": "Hummus with tahini",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🥣",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 2049,
+  "sml": 51807058,
+  "g": "bread",
+  "fk": "mz2049",
+  "he": "אינג׳רה מקמח טף",
+  "heFull": "אינג'רה, פיתה אתיופית, מקמח טף",
+  "en": "Injera (teff)",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🫓",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 125
+  }
+ },
+ {
+  "code": 2046,
+  "sml": 51807008,
+  "g": "bread",
+  "fk": "mz2046",
+  "he": "אינג׳רה מקמח חיטה",
+  "heFull": "אינג'רה, פיתה אתיופית, מקמח חיטה",
+  "en": "Injera (wheat)",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🫓",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 125
+  }
+ },
+ {
+  "code": 2047,
+  "sml": 51807018,
+  "g": "bread",
+  "fk": "mz2047",
+  "he": "דאבו (לחם אתיופי)",
+  "heFull": "דאבו, לחם אתיופי",
+  "en": "Dabo (Ethiopian bread)",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 50
+  }
+ },
+ {
+  "code": 1667,
+  "sml": 41303058,
+  "g": "ready",
+  "fk": "mz1667",
+  "he": "וואט עדשים",
+  "heFull": "וואט עדשים אתיופי",
+  "en": "Lentil wat",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 1666,
+  "sml": 41303048,
+  "g": "ready",
+  "fk": "mz1666",
+  "he": "וואט חומוס (שירו)",
+  "heFull": "וואט חומוס אתיופי",
+  "en": "Chickpea wat (shiro)",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 1663,
+  "sml": 41303028,
+  "g": "ready",
+  "fk": "mz1663",
+  "he": "אליצ׳ה אפונה",
+  "heFull": "אליצ'ה אפונה אתיופי",
+  "en": "Pea alicha",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 4143,
+  "sml": 75320008,
+  "g": "salads",
+  "fk": "mz4143",
+  "he": "אליצ׳ה ירקות",
+  "heFull": "אליצ'ה ירקות אתיופי",
+  "en": "Vegetable alicha",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥕",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 150
+  }
+ },
+ {
+  "code": 1462,
+  "sml": 27345258,
+  "g": "meatdish",
+  "fk": "mz1462",
+  "he": "וואט עוף וביצים (דורו וואט)",
+  "heFull": "וואט עוף וביצים אתיופי",
+  "en": "Doro wat (chicken and eggs)",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 728,
+  "sml": 23121058,
+  "g": "meatdish",
+  "fk": "mz728",
+  "he": "וואט כבש",
+  "heFull": "וואט כבש אתיופי",
+  "en": "Lamb wat",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍖",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 548,
+  "sml": 14211248,
+  "g": "cheese",
+  "fk": "mz548",
+  "he": "עייב (גבינה לבנה ביתית)",
+  "heFull": "גבינה לבנה  8-10% שומן, ביתית, עייב אתיופי",
+  "en": "Ayib (homemade cheese)",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 1894,
+  "sml": 43103308,
+  "g": "spreads",
+  "fk": "mz1894",
+  "he": "אילווט (ממרח פול)",
+  "heFull": "אילווט, ממרח פול אתיופי",
+  "en": "Ilwat (fava spread)",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥣",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 3027,
+  "sml": 58126168,
+  "g": "bread",
+  "fk": "mz3027",
+  "he": "עמיזה (מאפה אתיופי)",
+  "heFull": "עמיזה, מאפה אתיופי",
+  "en": "Amiza (Ethiopian pastry)",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥐",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 60
+  }
+ },
+ {
+  "code": 2420,
+  "sml": 53441238,
+  "g": "meatdish",
+  "fk": "mz2420",
+  "he": "קובה סולת בבשר בקר (למרק)",
+  "heFull": "קובה סולת עם בשר בקר למרק ",
+  "en": "Semolina kubbeh with beef (for soup)",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥟",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 40
+  }
+ },
+ {
+  "code": 9218,
+  "sml": 75649078,
+  "g": "ready",
+  "fk": "mz9218",
+  "he": "מרק סלק לקובה (חמוסטה)",
+  "heFull": "מרק סלק לקובה עם שמן סויה",
+  "en": "Beet soup for kubbeh (hamusta)",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 300
+  }
+ },
+ {
+  "code": 1521,
+  "sml": 28310118,
+  "g": "meatdish",
+  "fk": "mz1521",
+  "he": "מרק בשר עם שעועית",
+  "heFull": "מרק בשר עם שעועית ורסק עגבניות, ללא שמן",
+  "en": "Meat soup with beans",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 300
+  }
+ },
+ {
+  "code": 9855,
+  "sml": 72101359,
+  "g": "salads",
+  "fk": "mz9855",
+  "he": "עלי גפן ממולאים באורז (צמחי)",
+  "heFull": "עלי גפן ממולאים באורז, משומרים, וילי פוד",
+  "en": "Vine leaves stuffed with rice",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍃",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 30
+  }
+ },
+ {
+  "code": 9637,
+  "sml": 52420018,
+  "g": "bread",
+  "fk": "mz9637",
+  "he": "קובנה",
+  "heFull": "קובנה עם שמן זית",
+  "en": "Kubaneh",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 100
+  }
+ },
+ {
+  "code": 2070,
+  "sml": 52420008,
+  "g": "bread",
+  "fk": "mz2070",
+  "he": "לחוח",
+  "heFull": "לחוח עם שמן קנולה",
+  "en": "Lahoh",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🫓",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 80
+  }
+ },
+ {
+  "code": 3711,
+  "sml": 74402118,
+  "g": "spreads",
+  "fk": "mz3711",
+  "he": "סחוג ביתי",
+  "heFull": "סחוג ביתי",
+  "en": "Zhug, homemade",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🌶️",
+  "unit": {
+   "he": "כפית",
+   "hePl": "כפיות",
+   "en": "tsp",
+   "enPl": "tsp",
+   "g": 5
+  }
+ },
+ {
+  "code": 1895,
+  "sml": 43103318,
+  "g": "spreads",
+  "fk": "mz1895",
+  "he": "חילבה עם סחוג",
+  "heFull": "חילבה, הוכן עם סחוג",
+  "en": "Hilbe with zhug",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥣",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 20
+  }
+ },
+ {
+  "code": 9587,
+  "sml": 56201558,
+  "g": "milk",
+  "fk": "mz9587",
+  "he": "הריש (דייסת בורגול בחלב)",
+  "heFull": "דייסת בורגול, על בסיס חלב, הריש, מאכל תימני",
+  "en": "Harish (bulgur porridge in milk)",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥣",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 240
+  }
+ },
+ {
+  "code": 3708,
+  "sml": 74402058,
+  "g": "spreads",
+  "fk": "mz3708",
+  "he": "רוטב עגבניות לג׳חנון",
+  "heFull": "רוטב עגבניות טריות לג'חנון עם שמן זית וסחוג",
+  "en": "Tomato sauce for jachnun",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍅",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 20
+  }
+ },
+ {
+  "code": 9633,
+  "sml": 56200528,
+  "g": "milk",
+  "fk": "mz9633",
+  "he": "כוסמת בחלב",
+  "heFull": "כוסמת מבושלת על בסיס חלב",
+  "en": "Buckwheat in milk",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥣",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 240
+  }
+ },
+ {
+  "code": 9705,
+  "sml": 75649318,
+  "g": "ready",
+  "fk": "mz9705",
+  "he": "בורשט צמחוני",
+  "heFull": "מרק בורשט ללא בשר, חמיצה (רוסי) ",
+  "en": "Borscht, vegetarian",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 300
+  }
+ },
+ {
+  "code": 9680,
+  "sml": 28310138,
+  "g": "meatdish",
+  "fk": "mz9680",
+  "he": "בורשט עם בשר בקר",
+  "heFull": "מרק, חמיצת סלק, בורשט עם בשר בקר (רוסי)",
+  "en": "Borscht with beef",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 300
+  }
+ },
+ {
+  "code": 9419,
+  "sml": 75601148,
+  "g": "milk",
+  "fk": "mz9419",
+  "he": "בורשט עם שמנת חמוצה",
+  "heFull": "מרק, חמיצת סלק (בורשט), עם שמנת חמוצה ",
+  "en": "Borscht with sour cream",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 300
+  }
+ },
+ {
+  "code": 1228,
+  "sml": 26119180,
+  "g": "fish",
+  "fk": "mz1228",
+  "he": "הרינג כבוש",
+  "heFull": "דג הרינג, כבוש",
+  "en": "Herring, pickled",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🐟",
+  "unit": {
+   "he": "נתח",
+   "hePl": "נתחים",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 30
+  }
+ },
+ {
+  "code": 584,
+  "sml": 14700108,
+  "g": "cheese",
+  "fk": "mz584",
+  "he": "סירניקי (לביבות גבינה)",
+  "heFull": "לביבות גבינה לבנה 5% וסולת, בשמן קנולה",
+  "en": "Syrniki (cheese pancakes)",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥞",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 50
+  }
+ },
+ {
+  "code": 2934,
+  "sml": 58110448,
+  "g": "cheese",
+  "fk": "mz2934",
+  "he": "בלינצ׳ס גבינה מתוקה",
+  "heFull": "בלינצ'ס גבינה לבנה מתוקה, ביתי",
+  "en": "Cheese blintzes, sweet",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk",
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥞",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 70
+  }
+ },
+ {
+  "code": 520,
+  "sml": 14202169,
+  "g": "cheese",
+  "fk": "mz520",
+  "he": "טבורוג 5% (גבינה לבנה ללא מלח)",
+  "heFull": "גבינה לבנה 5% שומן, טבורוג ללא תוספת מלח, צוריאל",
+  "en": "Tvorog 5%",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🧀",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 9056,
+  "sml": 11411199,
+  "g": "milk",
+  "fk": "mz9056",
+  "he": "משקה יוגורט עזים",
+  "heFull": "משקה יוגורט עזים, המחלבה",
+  "en": "Goat yogurt drink",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 240
+  }
+ },
+ {
+  "code": 1999,
+  "sml": 51201059,
+  "g": "bread",
+  "fk": "mz1999",
+  "he": "לחם בורודינסקי (שיפון)",
+  "heFull": "לחם שיפון וחיטה מלאה, לחם בורודינסקי, מאפית ליבו",
+  "en": "Borodinsky rye bread",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 3857,
+  "sml": 75141018,
+  "g": "salads",
+  "fk": "mz3857",
+  "he": "סלט כרוב גזר ובצל",
+  "heFull": "סלט כרוב גזר ובצל בשמן סויה",
+  "en": "Cabbage, carrot and onion salad",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥗",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 100
+  }
+ },
+ {
+  "code": 9110,
+  "sml": 25112248,
+  "g": "offal",
+  "fk": "mz9110",
+  "he": "כבד קצוץ",
+  "heFull": "כבד עוף קצוץ, עם שמן קנולה",
+  "en": "Chopped liver",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "כף",
+   "hePl": "כפות",
+   "en": "tbsp",
+   "enPl": "tbsp",
+   "g": 30
+  }
+ },
+ {
+  "code": 9847,
+  "sml": 58121088,
+  "g": "bread",
+  "fk": "mz9847",
+  "he": "קניידלך",
+  "heFull": "כופתאות מקמח מצה, קניידלך, מבושלות, מוכן מאבקה",
+  "en": "Kneidlach",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "gluten",
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥟",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 25
+  }
+ },
+ {
+  "code": 2755,
+  "sml": 56207138,
+  "g": "eggs",
+  "fk": "mz2755",
+  "he": "חמין צמחוני עם ביצה",
+  "heFull": "חמין צמחוני עם ביצה,חיטה ותפוחי אדמה",
+  "en": "Vegetarian cholent with egg",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 230
+  }
+ },
+ {
+  "code": 9296,
+  "sml": 71701058,
+  "g": "ready",
+  "fk": "mz9296",
+  "he": "לביבות תפוחי אדמה",
+  "heFull": "לביבות תפוחי אדמה, מטוגנות בשמן קנולה",
+  "en": "Potato latkes",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥔",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 50
+  }
+ },
+ {
+  "code": 9265,
+  "sml": 73102218,
+  "g": "salads",
+  "fk": "mz9265",
+  "he": "צימעס",
+  "heFull": "גזר מבושל מתוק, צימעס, עם שמן קנולה",
+  "en": "Tzimmes",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥕",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 150
+  }
+ },
+ {
+  "code": 4121,
+  "sml": 75316288,
+  "g": "eggs",
+  "fk": "mz4121",
+  "he": "פשטידת קישואים פרווה",
+  "heFull": "פשטידת קישואים פרווה",
+  "en": "Zucchini pie (parve)",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥧",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 9817,
+  "sml": 53520028,
+  "g": "cake",
+  "fk": "mz9817",
+  "he": "סופגניה",
+  "heFull": "סופגניה ביתית, מטוגנת, ללא מילוי",
+  "en": "Sufganiya",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "gluten",
+   "egg",
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🍩",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 70
+  }
+ },
+ {
+  "code": 2608,
+  "sml": 55105308,
+  "g": "bread",
+  "fk": "mz2608",
+  "he": "מופלטה",
+  "heFull": "מופלטה, חביתיה ברוטב דבש",
+  "en": "Mufleta",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥞",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 50
+  }
+ },
+ {
+  "code": 9227,
+  "sml": 56207178,
+  "g": "ready",
+  "fk": "mz9227",
+  "he": "קוסקוס ביתי",
+  "heFull": "קוסקוס ביתי עם שמן קנולה",
+  "en": "Couscous, homemade",
+  "cat": "דגן",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍚",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 160
+  }
+ },
+ {
+  "code": 9674,
+  "sml": 71501098,
+  "g": "meatdish",
+  "fk": "mz9674",
+  "he": "מפרום (תפו״א ממולא בשר)",
+  "heFull": "תפוחי אדמה, ממולאים בשר, מפרום, עם שמן קנולה",
+  "en": "Mafrum (meat-stuffed potato)",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg"
+  ],
+  "upf": false,
+  "emoji": "🥔",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 150
+  }
+ },
+ {
+  "code": 686,
+  "sml": 21810048,
+  "g": "meatdish",
+  "fk": "mz686",
+  "he": "חמין מרוקאי (דפינה)",
+  "heFull": "חמין בקר עם תפוחי אדמה,חומוס,אורז וביצה - מרוקאי",
+  "en": "Moroccan cholent (dafina)",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 230
+  }
+ },
+ {
+  "code": 1629,
+  "sml": 41105010,
+  "g": "ready",
+  "fk": "mz1629",
+  "he": "פול מבושל",
+  "heFull": "פול יבש, מבושל",
+  "en": "Fava beans, cooked",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🫘",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 170
+  }
+ },
+ {
+  "code": 1620,
+  "sml": 41102238,
+  "g": "salads",
+  "fk": "mz1620",
+  "he": "סלט פול",
+  "heFull": "סלט פול ללא שמן",
+  "en": "Fava salad",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🫘",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 150
+  }
+ },
+ {
+  "code": 3639,
+  "sml": 73102229,
+  "g": "salads",
+  "fk": "mz3639",
+  "he": "סלט גזר מרוקאי",
+  "heFull": "סלט גזר מרוקאי, כולל סלטי שמיר",
+  "en": "Moroccan carrot salad",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥕",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 100
+  }
+ },
+ {
+  "code": 2791,
+  "sml": 56230298,
+  "g": "ready",
+  "fk": "mz2791",
+  "he": "אורז אדום",
+  "heFull": "אורז עם רסק עגבניות ובצל מטוגן בשמן סויה, אורז אדום",
+  "en": "Red rice",
+  "cat": "דגן",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍚",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 160
+  }
+ },
+ {
+  "code": 9813,
+  "sml": 53520008,
+  "g": "cake",
+  "fk": "mz9813",
+  "he": "ספינג׳",
+  "heFull": "סופגניה מרוקאית, ספינג'",
+  "en": "Sfenj",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍩",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 60
+  }
+ },
+ {
+  "code": 2437,
+  "sml": 53452188,
+  "g": "cake",
+  "fk": "mz2437",
+  "he": "שבקיה",
+  "heFull": "עוגיות מרוקאיות מטוגנות, שבקיה",
+  "en": "Chebakia",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten",
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🍪",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 20
+  }
+ },
+ {
+  "code": 31,
+  "sml": 11114339,
+  "g": "milk",
+  "fk": "mz31",
+  "he": "חלב 2% דל לקטוז",
+  "heFull": "חלב 2% שומן, כולל דל לקטוז, תנובה",
+  "en": "Milk 2%, low lactose",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 240
+  }
+ },
+ {
+  "code": 9549,
+  "sml": 42401059,
+  "g": "drinks",
+  "fk": "mz9549",
+  "he": "משקה שקדים לא ממותק",
+  "heFull": "משקה שקדים, לא ממותק, ALMOND BREEZE",
+  "en": "Almond drink, unsweetened",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "nuts"
+  ],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 240
+  }
+ },
+ {
+  "code": 4824,
+  "sml": 92205000,
+  "g": "drinks",
+  "fk": "mz4824",
+  "he": "משקה אורז",
+  "heFull": "משקה אורז, אלפרו",
+  "en": "Rice drink",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🥛",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 240
+  }
+ },
+ {
+  "code": 9646,
+  "sml": 56201590,
+  "g": "ready",
+  "fk": "mz9646",
+  "he": "פסטה ללא גלוטן (מבושלת)",
+  "heFull": "פסטה, קמח תירס, ללא גלוטן, מבושל",
+  "en": "Gluten-free pasta, cooked",
+  "cat": "דגן",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍝",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 140
+  }
+ },
+ {
+  "code": 9643,
+  "sml": 56112029,
+  "g": "ready",
+  "fk": "mz9643",
+  "he": "פתיתים ללא גלוטן (מבושלים)",
+  "heFull": "פתיתים אפוים, מבושלים, ללא גלוטן",
+  "en": "Gluten-free ptitim, cooked",
+  "cat": "דגן",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍝",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 160
+  }
+ },
+ {
+  "code": 8755,
+  "sml": 52206069,
+  "g": "snack",
+  "fk": "mz8755",
+  "he": "קרקר ללא גלוטן",
+  "heFull": "קרקר, לחמית ללא גלוטן, אסם",
+  "en": "Gluten-free cracker",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍘",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 10
+  }
+ },
+ {
+  "code": 9639,
+  "sml": 53231639,
+  "g": "snack",
+  "fk": "mz9639",
+  "he": "ביסקוויט ללא גלוטן",
+  "heFull": "ביסקוויט, פתי בר ללא גלוטן",
+  "en": "Gluten-free biscuit",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🍪",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 6
+  }
+ },
+ {
+  "code": 2045,
+  "sml": 51805019,
+  "g": "bread",
+  "fk": "mz2045",
+  "he": "לחם כוסמין מלא",
+  "heFull": "לחם כוסמין מקמח כוסמין מלא אורגני ללא שמרים, ד\"ר מרק",
+  "en": "Whole spelt bread",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 3148,
+  "sml": 61210010,
+  "g": "drinks",
+  "fk": "mz3148",
+  "he": "מיץ תפוזים סחוט",
+  "heFull": "מיץ תפוזים, סחוט טרי",
+  "en": "Orange juice, fresh",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍊",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 240
+  }
+ },
+ {
+  "code": 4814,
+  "sml": 92161000,
+  "g": "milk",
+  "fk": "mz4814",
+  "he": "קפוצ׳ינו",
+  "heFull": "קפה, מוכן קפוצ'ינו",
+  "en": "Cappuccino",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "☕",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 240
+  }
+ },
+ {
+  "code": 4918,
+  "sml": 93101000,
+  "g": "drinks",
+  "fk": "mz4918",
+  "he": "בירה",
+  "heFull": "בירה, כל הסוגים",
+  "en": "Beer",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍺",
+  "unit": {
+   "he": "בקבוק",
+   "hePl": "בקבוקים",
+   "en": "bottle",
+   "enPl": "bottles",
+   "g": 330
+  }
+ },
+ {
+  "code": 8252,
+  "sml": 93401010,
+  "g": "drinks",
+  "fk": "mz8252",
+  "he": "יין אדום",
+  "heFull": "משקה אלכוהולי, יין אדום, כל הסוגים",
+  "en": "Red wine",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍷",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 150
+  }
+ },
+ {
+  "code": 8253,
+  "sml": 93401020,
+  "g": "drinks",
+  "fk": "mz8253",
+  "he": "יין לבן",
+  "heFull": "משקה אלכוהולי, יין לבן, כל הסוגים",
+  "en": "White wine",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🥂",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 150
+  }
+ },
+ {
+  "code": 4947,
+  "sml": 93505000,
+  "g": "drinks",
+  "fk": "mz4947",
+  "he": "ערק / וודקה",
+  "heFull": "וודקה, ערק 40% אלכוהול, proof 80",
+  "en": "Arak / vodka",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [],
+  "upf": true,
+  "emoji": "🥃",
+  "unit": {
+   "he": "כוסית",
+   "hePl": "כוסיות",
+   "en": "shot",
+   "enPl": "shots",
+   "g": 40
+  }
+ },
+ {
+  "code": 9846,
+  "sml": 58121078,
+  "g": "cake",
+  "fk": "mz9846",
+  "he": "פנקייק",
+  "heFull": "פנקייק ביתי עם חמאה",
+  "en": "Pancake",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "gluten",
+   "egg",
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥞",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 50
+  }
+ },
+ {
+  "code": 9701,
+  "sml": 58110278,
+  "g": "cake",
+  "fk": "mz9701",
+  "he": "חביתיות",
+  "heFull": "בלינצ'ס/חביתיות, ללא מילוי, מטוגן",
+  "en": "Crepe",
+  "cat": "מאפה",
+  "vis": "dairy",
+  "alg": [
+   "gluten",
+   "egg",
+   "milk"
+  ],
+  "upf": false,
+  "emoji": "🥞",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 50
+  }
+ },
+ {
+  "code": 4711,
+  "sml": 91716010,
+  "g": "sweets",
+  "fk": "mz4711",
+  "he": "חלבה",
+  "heFull": "חלבה פשוטה",
+  "en": "Halva",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "sesame"
+  ],
+  "upf": false,
+  "emoji": "🍬",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 4355,
+  "sml": 75649248,
+  "g": "meatdish",
+  "fk": "mz4355",
+  "he": "מרק ירקות עם עוף",
+  "heFull": "מרק ירקות עם בשר עוף",
+  "en": "Vegetable soup with chicken",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 300
+  }
+ },
+ {
+  "code": 1784,
+  "sml": 41603018,
+  "g": "ready",
+  "fk": "mz1784",
+  "he": "מרק עדשים",
+  "heFull": "מרק עדשים, ללא תוספת שמן",
+  "en": "Lentil soup",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 300
+  }
+ },
+ {
+  "code": 1776,
+  "sml": 41602038,
+  "g": "ready",
+  "fk": "mz1776",
+  "he": "מרק אפונה",
+  "heFull": "מרק אפונה יבשה עם שמן סויה",
+  "en": "Split pea soup",
+  "cat": "קטנית",
+  "vis": "plant",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍲",
+  "unit": {
+   "he": "קערה",
+   "hePl": "קערות",
+   "en": "bowl",
+   "enPl": "bowls",
+   "g": 300
+  }
+ },
+ {
+  "code": 1460,
+  "sml": 27345218,
+  "g": "meatdish",
+  "fk": "mz1460",
+  "he": "עוף עם אורז וירקות",
+  "heFull": "בשר עוף, עם אורז וירקות ללא שמן",
+  "en": "Chicken with rice and vegetables",
+  "cat": "מן החי",
+  "vis": "meat",
+  "alg": [],
+  "upf": false,
+  "emoji": "🍗",
+  "unit": {
+   "he": "כוס",
+   "hePl": "כוסות",
+   "en": "cup",
+   "enPl": "cups",
+   "g": 200
+  }
+ },
+ {
+  "code": 4164,
+  "sml": 75340168,
+  "g": "eggs",
+  "fk": "mz4164",
+  "he": "פשטידת ירקות",
+  "heFull": "פשטידת ירקות עם שמן זית",
+  "en": "Vegetable pie",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥧",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 4197,
+  "sml": 75412008,
+  "g": "eggs",
+  "fk": "mz4197",
+  "he": "פשטידת חצילים חלבית",
+  "heFull": "פשטידת חצילים חלבית",
+  "en": "Eggplant pie (dairy)",
+  "cat": "מן החי",
+  "vis": "dairy",
+  "alg": [
+   "egg",
+   "milk",
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥧",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 120
+  }
+ },
+ {
+  "code": 2062,
+  "sml": 52401009,
+  "g": "bread",
+  "fk": "mz2062",
+  "he": "לחם אחיד כהה",
+  "heFull": "לחם אחיד, כהה, פרוס",
+  "en": "Dark bread",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🍞",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 30
+  }
+ },
+ {
+  "code": 1932,
+  "sml": 51107079,
+  "g": "bread",
+  "fk": "mz1932",
+  "he": "בגט",
+  "heFull": "לחם בגט, בונז'ור",
+  "en": "Baguette",
+  "cat": "מאפה",
+  "vis": "plant",
+  "alg": [
+   "gluten"
+  ],
+  "upf": false,
+  "emoji": "🥖",
+  "unit": {
+   "he": "פרוסה",
+   "hePl": "פרוסות",
+   "en": "slice",
+   "enPl": "slices",
+   "g": 40
+  }
+ },
+ {
+  "code": 3080,
+  "sml": 58151118,
+  "g": "ready",
+  "fk": "mz3080",
+  "he": "סושי צמחוני",
+  "heFull": "סושי צמחוני עם אורז ואבוקדו",
+  "en": "Vegetarian sushi",
+  "cat": "מעובד",
+  "vis": "plant",
+  "alg": [
+   "soy"
+  ],
+  "upf": false,
+  "emoji": "🍣",
+  "unit": {
+   "he": "יחידה",
+   "hePl": "יחידות",
+   "en": "piece",
+   "enPl": "pieces",
+   "g": 25
+  }
  }
 ]
