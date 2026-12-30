@@ -1213,6 +1213,10 @@ function macros(t){
 // לתצוגה בלבד: ארוחה/יום ריקים — 0% ולא "100% פחמימות" (לבקשת המשתמש). המחולל ממשיך להשתמש ב-macros כמו שהוא
 function macrosShown(t){ const m=macros(t); return (m.pK+m.cK+m.fK+m.fibK)>0?m:{...m,c:0}; }
 function foodName(fk,lang){const fd=FDB[fk]||TEMP_FDB[fk];return fd?(lang==="he"?fd.he:fd.en):fk;}
+// חיפוש מזון לפי מילים (בדיקת בנייה מן החי: "חזה עוף אפוי" לא מצא "בשר עוף, חזה אפוי בשמן זית" — שמות מאגר "צמרת" בסדר אחר):
+// כל מילה בחיפוש מופיעה בשם, בכל סדר, בלי פיסוק
+const normSearch=s=>String(s||"").toLowerCase().replace(/[,.()\-–—/"'׳״`]/g," ").replace(/\s+/g," ").trim();
+function nameMatches(name,q){ const w=normSearch(q).split(" ").filter(Boolean); if (!w.length) return true; const n=normSearch(name); return w.every(x=>n.includes(x)); }
 
 // מנגנון איזון מאקרו לארוחה בודדת (לבקשת המשתמש): מפעיל את אותה לוגיקת "צמצום שומן → הגדלת חלבון" שכבר
 // קיימת בתוך generateDayPlan (שם היא רצה רק על תפריטים שנוצרו אוטומטית), אבל כאן כפונקציה עצמאית שפועלת על
@@ -18396,7 +18400,7 @@ function FoodTableModal({lang,profile,onClose,initialFk}){ const he=lang==="he";
     return {fk,fd,g,n,top,miss:[...miss],label:per100||!su?(he?"100 גרם":"100 g"):itemTextOf(fk,g,lang)}; }),[per100,dri,lang,profile?.flex,vegan]);
   const groups=FT_GROUPS.filter(([k,,,f])=>k==="all"||rows.some(r=>f(r.fd)));
   const fn=(FT_GROUPS.find(x=>x[0]===grp)||FT_GROUPS[0])[3]; const qq=q.trim();
-  const list=rows.filter(r=>fn(r.fd)&&(!qq||foodName(r.fk,lang).includes(qq)||foodName(r.fk,he?"en":"he").toLowerCase().includes(qq.toLowerCase())))
+  const list=rows.filter(r=>fn(r.fd)&&(!qq||nameMatches(foodName(r.fk,lang),qq)||nameMatches(foodName(r.fk,he?"en":"he"),qq)))
     .sort((a,b)=>sort==="name"?foodName(a.fk,lang).localeCompare(foodName(b.fk,lang),he?"he":"en"):(b.n[sort]||0)-(a.n[sort]||0));
   const chip=(on)=>({padding:"5px 10px",borderRadius:20,border:on?"none":"1px solid #D9D3C5",background:on?"#2e7d32":"#FFFFFF",color:on?"#FFFFFF":"#1E3A2B",fontSize:12,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"});
   const g1=v=>fmtN(v,v<10?1:0);
@@ -18581,7 +18585,7 @@ function PriceEditorModal({lang,onClose}){
   const filtered = useMemo(()=>{
     if(!search.trim()) return allFks;
     const q=search.trim().toLowerCase();
-    return allFks.filter(fk=>foodName(fk,lang).toLowerCase().includes(q));
+    return allFks.filter(fk=>nameMatches(foodName(fk,lang),q));
   },[allFks,search,lang]);
   const setPrice=(fk,val)=>{
     setOverrides(prev=>{
@@ -20188,7 +20192,7 @@ function FoodSourcesModal({lang,onClose}){
   const withGaps=FOOD_AUDIT.filter(e=>e.gaps&&e.gaps.length).length, nGaps=FOOD_AUDIT.reduce((s,e)=>s+((e.gaps||[]).length),0), nCmp=FOOD_AUDIT.reduce((s,e)=>s+(e.n||0),0);
   const matched=FOOD_AUDIT.length-cnt("noeq");
   const rows=FOOD_AUDIT.filter(e=>{ if(flt==="gaps"&&!(e.gaps&&e.gaps.length)) return false; if(flt==="changed"&&!(e.st==="updated"||e.st==="label")) return false; if(flt==="noeq"&&e.st!=="noeq") return false; if(flt==="added"&&e.st!=="added") return false;
-    if(!q.trim()) return true; const s=q.trim().toLowerCase(); return (foodName(e.k,"he")+" "+foodName(e.k,"en")+" "+(e.moh||"")+" "+(e.code||"")).toLowerCase().includes(s); })
+    if(!q.trim()) return true; const s=q.trim().toLowerCase(); return nameMatches(foodName(e.k,"he")+" "+foodName(e.k,"en")+" "+(e.moh||"")+" "+(e.code||""),s); })
     .sort((a,b)=>foodName(a.k,lang).localeCompare(foodName(b.k,lang),lang));
   const P=({children})=><p style={{margin:"0 0 8px",fontSize:12.5,lineHeight:1.55,color:"#2F3B34"}}>{children}</p>;
   const chip=(k,l)=>(<button key={k} onClick={()=>setFlt(k)} style={{padding:"5px 10px",borderRadius:20,border:"1px solid "+(flt===k?"#2e7d32":"#D9D3C5"),background:flt===k?"#E8EFE9":"#fff",color:"#1E3A2B",fontSize:12,fontWeight:flt===k?800:500,cursor:"pointer"}}>{l}</button>);
@@ -20567,15 +20571,15 @@ function MealBuilder({mealKey,currentIngs,onClose,onSave,lang,recipes=[],exclude
   const filtered=useMemo(()=>{
     const recipeItems=recipeFdbEntries.filter(([,f])=>{
       const matchCat=catFilter==="הכל"||catFilter==="מתכונים"||f.cat===catFilter||(f.tags&&f.tags.includes(catFilter));
-      return matchCat&&(!search||f.he.toLowerCase().includes(search.toLowerCase()));
+      return matchCat&&(!search||nameMatches(f.he,search));
     });
-    const mealItems=catFilter==="הכל"||catFilter==="ארוחות" ? mealFdbEntries.filter(([,f])=>!search||f.he.toLowerCase().includes(search.toLowerCase())) : [];
+    const mealItems=catFilter==="הכל"||catFilter==="ארוחות" ? mealFdbEntries.filter(([,f])=>!search||nameMatches(f.he,search)) : [];
     const fdbItems=Object.entries(FDB).filter(([,f])=>{
       if(catFilter==="מתכונים"||catFilter==="ארוחות"||(f.logOnly&&!extraVisible(f,profile))||(isVeganProfile(profile)&&(f.cat==="מן החי"||(f.alg||[]).some(a=>a==="milk"||a==="egg"))))return false; /* טבעוני/ת — בלי מזון מן החי בחיפוש */ // מנות מן החי (logOnly = לא בתפריט האוטומטי) — בבנייה העצמית רק לאוכל/ת הכל (לבקשת המשתמש)
       const cok=catFilter==="הכל"||f.cat===catFilter||(f.tags&&f.tags.includes(catFilter));
       const name=lang==="he"?f.he:f.en;
-      return cok&&(!search||name.toLowerCase().includes(search.toLowerCase()));
-    }).sort((a,b)=>{const na=lang==="he"?a[1].he:a[1].en,nb=lang==="he"?b[1].he:b[1].en;return na.localeCompare(nb,lang==="he"?"he":"en");});
+      return cok&&(!search||nameMatches(name,search));
+    }).sort((a,b)=>{const na=lang==="he"?a[1].he:a[1].en,nb=lang==="he"?b[1].he:b[1].en; if (search){ const q=normSearch(search), ra=normSearch(na).includes(q)?0:1, rb=normSearch(nb).includes(q)?0:1; if (ra!==rb) return ra-rb; /* הצירוף המדויק קודם */ } return na.localeCompare(nb,lang==="he"?"he":"en");});
     return [...recipeItems,...mealItems,...fdbItems];
   },[search,catFilter,lang,recipeFdbEntries,mealFdbEntries,profile?.flex,profile?.eatsDairyEggs,profile?.sensitivities]);
 
@@ -20619,6 +20623,7 @@ function MealBuilder({mealKey,currentIngs,onClose,onSave,lang,recipes=[],exclude
           </div>
 
           <div style={{flex:1,overflowY:"auto",padding:"4px 18px 6px"}}>
+            {search&&!filtered.length&&<div data-search-empty style={{fontSize:13,color:"#6B7C72",padding:"14px 4px",lineHeight:1.5}}>{lang==="he"?<>לא נמצא מזון בשם הזה. {isVeganProfile(profile)?"בפרופיל טבעוני לא מוצגים מזונות מן החי.":!profile?.flex?"בפרופיל צמחוני לא מוצגים בשר, עוף ודגים (חלב וביצים — כן). לשינוי: 👤 הפרופיל שלי ← סוג תזונה.":"נסו מילה אחרת או קצרה יותר."}</>:<>No food found. {isVeganProfile(profile)?"Animal foods are hidden in a vegan profile.":!profile?.flex?"Meat, poultry and fish are hidden in a vegetarian profile (dairy and eggs are shown).":"Try a different or shorter word."}</>}</div>}
             {filtered.map(([fk,fd])=>{
               const isActive=pendFk===fk;const isRecipe=!!fd._isRecipe;const isMeal=!!fd._isMeal;
               const name=lang==="he"?fd.he:fd.en;
@@ -20834,14 +20839,14 @@ function MealBuilder({mealKey,currentIngs,onClose,onSave,lang,recipes=[],exclude
                     ?<><button onClick={()=>setG(ing._id,Math.round(Math.max(1,pN-1)*pStep*100)/100)} style={{background:"none",border:"none",color:"#2e7d32",fontSize:16,cursor:"pointer",padding:"0 4px"}}>−</button>
                       <div style={{flex:1,textAlign:"center"}}>
                         <input type="number" min={pu.grid||1} step={pu.grid||1} value={pQty} onChange={e=>{const raw=parseFloat(e.target.value);if(isNaN(raw)||raw<=0)return;const n=Math.max(1,Math.round(raw/(pu.grid||1)));setG(ing._id,Math.round(n*pStep*100)/100);}} onFocus={e=>e.target.select()} style={{width:48,background:"transparent",border:"none",color:"#b8860b",fontSize:15,fontWeight:700,outline:"none",textAlign:"center"}}/>
-                        <div style={{fontSize:8,color:"#6B7C72"}}>{unitWord(pu,pQty,lang)}{simple?"":` = ${Math.round(ing.g)}${lang==="he"?"גר׳":"g"}`}</div>
+                        <div style={{fontSize:8,color:"#6B7C72"}}>{unitWord(pu,1,lang)}{simple?"":` = ${Math.round(pStep)}${lang==="he"?"גר׳":"g"}${Math.abs(ing.g-pStep)>0.5?` · ${lang==="he"?"סה״כ":"total"} ${Math.round(ing.g)}${lang==="he"?"גר׳":"g"}`:""}`}</div> {/* משקל ליחידה אחת (+ סה״כ) — לא "קציצה = 120 גר׳" כשיש 2 קציצות */}
                       </div>
                       <button onClick={()=>setG(ing._id,Math.round((pN+1)*pStep*100)/100)} style={{background:"none",border:"none",color:"#2e7d32",fontSize:16,cursor:"pointer",padding:"0 4px"}}>+</button></>
                     :showUnits&&su
                     ?<><button onClick={()=>{if(fd._isRecipe){setG(ing._id,Math.max(su.g,Math.round((ing.g-su.g)*100)/100));}else{const st=qStepOf(ing.fk),ratio=snapStep(ing.g/su.g,st);setG(ing._id,Math.round(Math.max(st,ratio-st)*su.g*100)/100);}}} style={{background:"none",border:"none",color:"#2e7d32",fontSize:16,cursor:"pointer",padding:"0 4px"}}>−</button>
                       <div style={{flex:1,textAlign:"center"}}>
                         <input type="number" min={fd._isRecipe?"1":qStepOf(ing.fk)} step={fd._isRecipe?"1":qStepOf(ing.fk)} value={fd._isRecipe?Math.max(1,Math.round(ing.g/su.g)):fmtN(ing.g/su.g,qStepOf(ing.fk)<0.25?3:2)} onChange={e=>{const raw=parseFloat(e.target.value);if(isNaN(raw))return;const val=fd._isRecipe?Math.max(1,Math.round(raw)):Math.max(qStepOf(ing.fk),snapStep(raw,qStepOf(ing.fk)));setG(ing._id,Math.round(val*su.g*100)/100);}} onFocus={e=>e.target.select()} style={{width:40,background:"transparent",border:"none",color:"#b8860b",fontSize:15,fontWeight:700,outline:"none",textAlign:"center"}}/>
-                        <div style={{fontSize:8,color:"#6B7C72"}}>{ing.fk==="saltIodized"?`${qtyWithUnit(su,ing.g/su.g,lang)} · ${fmtN(ing.g,2)}${lang==="he"?"גר׳":"g"}`:<>{unitName} = {Math.round(ing.g)}{lang==="he"?"גר׳":"g"}</>}</div>
+                        <div style={{fontSize:8,color:"#6B7C72"}}>{ing.fk==="saltIodized"?`${qtyWithUnit(su,ing.g/su.g,lang)} · ${fmtN(ing.g,2)}${lang==="he"?"גר׳":"g"}`:<>{unitName} = {Math.round(su.g)}{lang==="he"?"גר׳":"g"}{Math.abs(ing.g-su.g)>0.5?` · ${lang==="he"?"סה״כ":"total"} ${Math.round(ing.g)}${lang==="he"?"גר׳":"g"}`:""}</>}</div>
                       </div>
                       <button onClick={()=>{if(fd._isRecipe){setG(ing._id,Math.round((ing.g+su.g)*100)/100);}else{const st=qStepOf(ing.fk),ratio=snapStep(ing.g/su.g,st);setG(ing._id,Math.round((ratio+st)*su.g*100)/100);}}} style={{background:"none",border:"none",color:"#2e7d32",fontSize:16,cursor:"pointer",padding:"0 4px"}}>+</button></>
                     :<><button onClick={()=>setG(ing._id,Math.max(1,ing.g-5))} style={{background:"none",border:"none",color:"#2e7d32",fontSize:16,cursor:"pointer",padding:"0 4px"}}>−</button>
@@ -21875,7 +21880,7 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
       if (!med&&dish&&(tDrink[dk+mk]||tDessert.has(dk+mk)||mk==="breakfast")){ const ex=[];
         if (mk==="breakfast"){ const meatB=dish.items.some(([fk])=>["red","poultry","processed"].includes((OMNI_GROUP[fk]||[])[0])); /* קפה; אחרי בוקר בשרי בכשרות — בלי חלב */
           const hasC=dish.items.some(([fk])=>fk==="omCoffee"); /* "קפה עם חלב ועוגה" — הקפה כבר במנה */
-          if (!hasC&&FDB.omCoffee) ex.push({fk:"omCoffee",g:100}); if (!hasC&&!(KOSHER&&meatB)&&FDB.milk3pct&&!(excl&&excl.has("milk3pct"))) ex.push({fk:"milk3pct",g:100}); if (tSugar.has(dk)&&FDB.mz4500) ex.push({fk:"mz4500",g:5}); }
+          if (!hasC&&FDB.omCoffee) ex.push({fk:"omCoffee",g:100}); if (!hasC&&!(KOSHER&&meatB)&&FDB.milk3pct&&!(excl&&excl.has("milk3pct"))) ex.push({fk:"milk3pct",g:120}); /* ½ כוס בדיוק (120 גר׳) — כך גם בבונה ("½", לא "0.42 כוס") */ if (tSugar.has(dk)&&FDB.mz4500) ex.push({fk:"mz4500",g:5}); }
         if (tDrink[dk+mk]){ const dayFk=new Set(MEAL_KEYS.flatMap(m2=>(out[dk][m2]||[]).map(x=>x.fk))); /* משקה בטעם פרי שכבר מופיע ביום — לא (לבקשת המשתמש: משקה מנגו בצהריים ומנגו בערב) */ for (let t=0;t<OMNI_SWEET_DRINKS.length;t++){ const [fk,g]=OMNI_SWEET_DRINKS[(drinkI+t)%OMNI_SWEET_DRINKS.length]; if (FDB[fk]&&!(excl&&excl.has(fk))&&!dayFk.has(OMNI_DRINK_FRUIT[fk])){ ex.push({fk,g}); drinkI+=t+1; break; } } }
         if (tDessert.has(dk+mk)){ const meat=dish.items.some(([fk])=>["red","poultry","processed"].includes((OMNI_GROUP[fk]||[])[0])); const L=KOSHER&&meat?OMNI_DESSERTS_PAREVE:OMNI_DESSERTS;
           for (let t=0;t<L.length;t++){ const [fk,g]=L[(dessI+t)%L.length]; if (FDB[fk]&&!(excl&&excl.has(fk))&&!(KOSHER&&omniKosherConflict([...dish.items,[fk,g]]))){ ex.push({fk,g}); dessI+=t+1; break; } } }
@@ -22078,7 +22083,7 @@ function QuickAddInline({onAdd,onClose,lang}){
     return Object.entries(FDB).filter(([,f])=>{
       if(f.cat==="תבלינים")return false;
       const name=lang==="he"?f.he:f.en;
-      return name.toLowerCase().includes(s);
+      return nameMatches(name,s);
     }).sort((a,b)=>{const na=lang==="he"?a[1].he:a[1].en,nb=lang==="he"?b[1].he:b[1].en;return na.localeCompare(nb,lang==="he"?"he":"en");}).slice(0,8);
   },[q,lang]);
   return(
@@ -25644,7 +25649,7 @@ function RecipesPanel({recipes,setRecipes,lang,onAddToMeal,profile,isDesktop,sim
     const next=[copy,...recipes];
     setRecipes(next);save(RECIPE_STORAGE,next);
   }
-  const filtered=Object.entries(FDB).filter(([,f])=>{if(f.logOnly)return false;const n=lang==="he"?f.he:f.en;const matchesSearch=!search||n.toLowerCase().includes(search.toLowerCase());const matchesCat=catFilter==="הכל"||f.cat===catFilter||(f.tags&&f.tags.includes(catFilter));return matchesSearch&&matchesCat;}).slice(0,40);
+  const filtered=Object.entries(FDB).filter(([,f])=>{if(f.logOnly)return false;const n=lang==="he"?f.he:f.en;const matchesSearch=!search||nameMatches(n,search);const matchesCat=catFilter==="הכל"||f.cat===catFilter||(f.tags&&f.tags.includes(catFilter));return matchesSearch&&matchesCat;}).slice(0,40);
   const[bookOpen,setBookOpen]=useState(true); // הלשונית נפתחת ישר בספר המתכונים הדיגיטלי (לבקשת המשתמש); סגירת הספר — מסך ניהול המתכונים
   // צפייה במתכון בלי עריכה (לבקשת המשתמש) + חזרה למקום ברשימה אחרי יציאה מעריכה (לא לקפוץ לראש הרשימה)
   const[viewId,setViewId]=useState(null);
@@ -27977,7 +27982,7 @@ function AppInner(){
           <button data-backup-later aria-label={lang==="he"?"אחר כך":"Later"} onClick={()=>{ save("wfpb_backup_snooze",shiftDateKey(todayKey(),7)); setBackupDue(false); }} style={{background:"none",border:"none",color:"#6B7C72",fontSize:12,fontWeight:700,cursor:"pointer",padding:0,whiteSpace:"nowrap"}}>{lang==="he"?"אחר כך":"Later"}</button></div>}
         {/* 🍖 גמיש: יום שאינו צמחי — הסבר קצר, ואפשרות לתכנן בכל זאת יום צמחי */}
         {false&&/* השורה "יום משלי…" הוסרה (לבקשת המשתמש: עמוסה; ההסבר — במדריך ובחלון התפריט לשבוע) */tab==="meals"&&dashSource!=="actual"&&profile.flex&&!omniBannerX&&!flexOwnDay(dayIdx)&&MEAL_KEYS.some(mk=>flexOwnMeal(dayIdx,mk))&&<div style={{display:"flex",gap:6,alignItems:"flex-start",fontSize:12.5,color:"#4A5A50",background:"#F7EFE3",borderRadius:10,padding:"6px 10px",margin:"8px 0",lineHeight:1.45}}><span style={{flex:1}}>{lang==="he"?"🍖 היום יש גם ״ארוחות משלי״ — עם הצעה למנה מן החי (הערכה), שנספרת בסיכום התזונתי. אפשר להחליף אותה בכרטיס.":"🍖 Today also has 'my own meals' — with a suggested animal-based dish (estimate), counted in the nutrition summary. You can change it on the card."}</span><button aria-label={lang==="he"?"סגור":"Close"} onClick={()=>{ setOmniBannerX(true); save("wfpb_omni_banner_x",true); }} style={{background:"transparent",border:"none",color:"#8C6D53",fontSize:15,cursor:"pointer",padding:"0 2px",lineHeight:1}}>✕</button></div>}
-        {tab==="meals"&&dashSource!=="actual"&&flexOwnDay(dayIdx)&&<div style={{fontSize:13.5,color:"#1E3A2B",background:"#F7EFE3",border:"1px solid #e3cfb2",borderRadius:12,padding:"9px 12px",margin:"8px 0",lineHeight:1.5}}>{lang==="he"
+        {false&&/* "יום משלי — לפי מה שבחרתם…" הוסרה (לבקשת המשתמש: השורה העליונה עמוסה; ההסבר — במדריך "אוכל/ת הכל") */tab==="meals"&&dashSource!=="actual"&&flexOwnDay(dayIdx)&&<div style={{fontSize:13.5,color:"#1E3A2B",background:"#F7EFE3",border:"1px solid #e3cfb2",borderRadius:12,padding:"9px 12px",margin:"8px 0",lineHeight:1.5}}>{lang==="he"
           ?<>🍖 <b>יום משלי</b> — לפי מה שבחרתם (״🍖 אני אוכל/ת הכל״), כל ארוחה היום היא הצעה למנה מן החי (נספרת בסיכום התזונתי). רוצים מנה אחרת? ״🔄 הצעה אחרת״ בכרטיס. רוצים בכל זאת תפריט צמחי להיום? ״📅 תפריט חדש ליום״ בראש המסך (או 🍖⇄ לארוחה אחת).</>
           :<>🍖 <b>My own day</b> — per your choice ('🍖 I eat everything'), each meal today is a suggested animal-based dish (counted in the nutrition summary). Want another dish? '🔄 Another suggestion' on the card. Want a plant-based menu today anyway? '📅 New day menu' at the top (or 🍖⇄ for one meal).</>}</div>}
         {tab==="meals"&&dashSource!=="actual"&&!weekIsEmpty&&(cookToday.cook.length+cookToday.ready.length)>0&&(()=>{ const he=lang==="he", n=cookToday.cook.length, r=cookToday.ready.length;
