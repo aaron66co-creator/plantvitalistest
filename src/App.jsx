@@ -10669,7 +10669,7 @@ function omniNutsSeedsWeek(week, ok, med){ if (!week||med===false) return week; 
     nutsSeedsDay(d,ok,+k.slice(1)||0);
     // כף הפשתן/צ'יה שנוספה — אותן קלוריות יורדות מהדגן/תפוח האדמה של המנה באותו יום (עד רבע מהכמות), כדי שהיום יישאר ביעד
     let over=dk()-k0; if (over>10) for (const x of MEAL_KEYS.flatMap(mk=>d[mk]||[]).filter(x=>x&&x._omni&&!isOmniSnap(x.fk)&&(FDB[x.fk]?.cat==="דגן"||/potato|Potato|Rice|rice|bulgur|Pasta|pasta|couscous/i.test(x.fk))&&x.g>=60).sort((a,b)=>b.g-a.g)){
-      if (over<=10) break; const kp=(ingNut(x.fk,100,x.soaked).kcal||0)/100; if (!(kp>0)) continue; const cut=Math.min(x.g*0.25,over/kp); x.g=Math.round(x.g-cut); over-=cut*kp; } }); return week; }
+      if (over<=10) break; const kp=(ingNut(x.fk,100,x.soaked).kcal||0)/100; if (!(kp>0)) continue; const cut=Math.min(x.g*0.25,over/kp); x.g=Math.round(x.g-cut); over-=cut*kp; } toppingHostsDay(d); }); return week; }
 function simpleTrimToTarget(day,target,protMin){ const M4=["breakfast","snack","lunch","dinner"]; if (!target||!day) return day;
   const all=()=>M4.flatMap(m=>day[m]||[]).concat(Object.values(day.__fx||{}).flat()); const N=()=>sumNuts(all().filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked)));
   const T0=N(); if (!(T0.kcal>target)) return day; const pF0=Math.min(T0.protein||0,protMin||0); let pFloor=pF0-(T0.kcal>target*1.03?6:2); /* יום מעל 103% — הקלוריות קודמות: עד 6 גר' חלבון (רק ביחידות שלמות אי אפשר לדייק אחרת) */ /* עד 2 גר' חלבון — פרי ודגן מכילים מעט חלבון; בלי זה יום מתחת ליעד החלבון לא מתקצץ */
@@ -10856,12 +10856,21 @@ function generateSimpleWeekPlan(target, recipes=[], dri=null, wKg=0, hp=null, ex
   { const wkSp=new Set(); Object.keys(week).forEach(k=>MEAL_KEYS.forEach(mk=>(week[k]?.[mk]||[]).forEach(x=>{ if (x&&TEMP_FDB[x.fk]?._isRecipe&&recipeCatOfFk(x.fk)==="ממרחים") wkSp.add(x.fk); })));
     for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) culinaryFixDay(week[key],P.ok,wkSp,+key.slice(1)||0,opts.alaMin);
     varietyFixWeek(week,recipes,excludedFks,P.ok,!!hp?.menopause); }
+  // נבט חיטה, זרעים ואגוזים — רק עם מנה מתאימה (לבקשת המשתמש). תוספת שיצאה מורידה קלוריות — היום מושלם ליעד ברבעי מנה
+  // מתבשיל הצהריים/הערב (עד פי 1.5 מהמנה ועד 103%), לפני הקיצוץ האחרון
+  toppingHostsWeek(week);
+  { const M4=["breakfast","snack","lunch","dinner"], dK=d=>sumNuts(M4.flatMap(m=>d[m]||[]).concat(Object.values(d.__fx||{}).flat()).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))).kcal||0;
+    for (const k of Object.keys(week)) { const d=week[k]; if (!/^d\d$/.test(k)||!d) continue;
+      for (let r=0; r<4 && dK(d)<target*0.97; r++) { const m=["lunch","dinner"].flatMap(mk=>(d[mk]||[]).filter(x=>x&&!x._user&&TEMP_FDB[x.fk]?._isRecipe))
+          .filter(x=>x.g+(TEMP_FDB[x.fk]._servingG||200)*0.25<=(TEMP_FDB[x.fk]._servingG||200)*1.5).sort((x,y)=>x.g/(TEMP_FDB[x.fk]._servingG||200)-y.g/(TEMP_FDB[y.fk]._servingG||200))[0];
+        if (!m) break; const sv=TEMP_FDB[m.fk]._servingG||200; m.g=Math.round((m.g+sv*0.25)*10)/10; if (dK(d)>target*1.03) { m.g=Math.round((m.g-sv*0.25)*10)/10; break; } } } }
   simpleTrimWeek(week,target,wKg&&hp?wKg*hp.protPerKg:0);
   for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) wholeUnitsDay(week[key],target,naHard); /* לחם ופרי ביחידות שלמות */
   simpleTrimWeek(week,target,wKg&&hp?wKg*hp.protPerKg:0);
   for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) capSaltDay(week[key],naHard); /* תקרת הנתרן — אחרי כל שלבי היחידות */ /* קיצוץ אחרון ל-100% (לפני שהארוחות של המשתמש חוזרות — __fx נספר אבל לא מוקטן) */
   if (dri) { const dH={...dri,_naCap:naHard}; for (const key of Object.keys(week)) if (/^d\d$/.test(key)&&week[key]) topUpIodineDay(week[key],dH,P.ok,true); } // הקיצוץ מקטין מנות עם מלח — עוד השלמת מלח מיודד עד התקרה
   if (!SEEDS_ON) for (const k of Object.keys(week)) if (/^d\d$/.test(k)&&week[k]) dropUnneededSeedsDay(week[k],opts.alaMin); /* לא טבעוני/ת — אחרי כל השלבים: צ'יה/פשתן רק אם בלעדיהם ה-ALA חסר */
+  toppingHostsWeek(week); /* נבט חיטה, זרעים ואגוזים — רק עם מנה מתאימה (לבקשת המשתמש) */
   for (const k of Object.keys(week)) { const day=week[k]; if (!day.__fx) continue; Object.entries(day.__fx).forEach(([mk,a])=>{ day[mk]=[...a,...(day[mk]||[])]; }); delete day.__fx; } // ארוחות המשתמש חוזרות למקומן (ותוספות ההשלמה אחריהן)
   return week;
 }
@@ -15703,6 +15712,30 @@ function capVegUnitsPerMeal(day){
 const YOGURT_FKS_ALL=new Set(["soyYogurtPlain","soyYogurtOrgPlain","yogurtPlain3","yogurtGreek"]);
 const WG_HOST_OATS=new Set(["oatsCooked","oatsThinRaw","oatsMedRaw","oatsThickRaw"]);
 function isWheatGermHostFk(fk){ if (YOGURT_FKS_ALL.has(fk)||WG_HOST_OATS.has(fk)) return true; if (isSaladFk(fk)&&courseOf(fk)!=="dessert") return true; const fd=TEMP_FDB[fk]; return !!(fd&&fd._isRecipe&&/דייס|יוגורט/.test(fd.he||"")); }
+// תוספות רק בתוך מנה מתאימה (לבקשת המשתמש: "אף אחד לא אוכל נבט חיטה כרכיב בפני עצמו — שלב אותו במזון מתאים"; בבדיקה
+// כ-150 מ-672 ארוחות במצב הפשוט): נבט חיטה — ליוגורט, דייסה, דגני בוקר או סלט; פשתן/צ'יה/גרעינים/שומשום — ליוגורט,
+// דייסה, סלט, מרק, תבשיל או קערה; אגוזים — בביניים "חופן" לצד פרי (מקובל), ובבוקר/צהריים/ערב רק עם יוגורט, דייסה או סלט.
+// בלי מנה כזו בארוחה — עוברים לארוחה אחרת באותו יום שיש בה (אגוזים — גם לביניים), ואם אין — יוצאים. פריטי המשתמש לא משתנים
+const TOP_SEED_FKS=new Set(["flaxseed","chiaseeds","pumpkinS","sunflowerS","sesame","hempSeeds"]);
+const TOP_NUT_FKS=new Set(["walnuts","almonds","cashews","hazelnuts","pecans","pistachio","peanuts","brazilNuts","macadamia"]);
+const isCerealHostFk=fk=>/granola|cereal|cornflakes|muesli/i.test(fk)||/גרנולה|דגני בוקר|מוזלי|קורנפלקס/.test((FDB[fk]||TEMP_FDB[fk]||{}).he||"");
+const isBreakfastBowlFk=fk=>YOGURT_FKS_ALL.has(fk)||WG_HOST_OATS.has(fk)||isCerealHostFk(fk)||/דייס|יוגורט/.test((TEMP_FDB[fk]||{}).he||"");
+function toppingKindOf(fk){ return fk==="wheatGerm"?"wg":TOP_SEED_FKS.has(fk)?"seed":TOP_NUT_FKS.has(fk)?"nut":null; }
+function toppingHostIn(kind, a, m, self){ if (kind==="nut"&&m==="snack") return true;
+  return (a||[]).some(x=>x&&x!==self&&x.fk&&(kind==="wg"?(isWheatGermHostFk(x.fk)||isCerealHostFk(x.fk)):kind==="seed"?(isSeedHostFk(x.fk)||isBreakfastBowlFk(x.fk)):(isBreakfastBowlFk(x.fk)||(isSaladFk(x.fk)&&courseOf(x.fk)!=="dessert")))); }
+function toppingHostsDay(d){ if (!d) return d; const ALL=["breakfast","snack","lunch","dinner"];
+  for (const m of ALL){ const a=d[m]||[];
+    for (const it of a.filter(x=>x&&!x._user&&!TEMP_FDB[x.fk]?._isRecipe&&toppingKindOf(x.fk))){ const kind=toppingKindOf(it.fk); if (toppingHostIn(kind,d[m],m,it)) continue;
+      d[m]=(d[m]||[]).filter(x=>x!==it);
+      const order=kind==="nut"?["snack","breakfast","lunch","dinner"]:["breakfast","lunch","dinner","snack"];
+      const hasTop=mm=>(d[mm]||[]).some(x=>x&&toppingKindOf(x.fk)); /* אגוז/זרע אחד בארוחה */
+      let to=order.find(mm=>mm!==m&&toppingHostIn(kind,d[mm],mm,null)&&!hasTop(mm));
+      if (!to&&OMEGA_SEED_TBSP_G[it.fk]!=null){ /* פשתן/צ'יה (אומגה 3) קודמים: מחליפים תוספת אחרת בארוחה עם מנה מתאימה */
+        to=order.find(mm=>mm!==m&&toppingHostIn(kind,d[mm],mm,null)&&(d[mm]||[]).some(x=>x&&toppingKindOf(x.fk)&&!x._user&&OMEGA_SEED_TBSP_G[x.fk]==null));
+        if (to) d[to]=(d[to]||[]).filter(x=>!(x&&toppingKindOf(x.fk)&&!x._user&&OMEGA_SEED_TBSP_G[x.fk]==null)); }
+      if (to) d[to]=[...(d[to]||[]),it]; } }
+  return d; }
+function toppingHostsWeek(week){ if (week) for (const k of Object.keys(week)) if (/^d\d$/.test(k)&&week[k]) toppingHostsDay(week[k]); return week; }
 function fullModeTidyWeek(week, target, excl){
   if (!week) return week; const MAIN=["breakfast","lunch","dinner"], ALL=["breakfast","snack","lunch","dinner"];
   const ok=fk=>!!FDB[fk]&&!(excl&&excl.has(fk)); const nut=a=>sumNuts((a||[]).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked)));
@@ -15729,10 +15762,8 @@ function fullModeTidyWeek(week, target, excl){
       if (new Set(veg.map(x=>x.fk)).size<2) continue; const sv=TEMP_FDB[sal.fk]?._servingG||sal.g, g0=sal.g, snap=a.slice();
       d[m]=a.filter(x=>!veg.includes(x)); if (sal.g<sv*2) sal.g=Math.round(sv*2*10)/10;
       if (dK(d)>target*1.05) { sal.g=Math.max(g0,Math.round(sv*1.5*10)/10); if (dK(d)>target*1.05) { sal.g=g0; d[m]=snap; } } }
-    // 3. נבט חיטה ליד סלט, יוגורט או דייסה
-    for (const m of ALL){ const a=d[m]||[]; const wg=a.find(x=>x&&x.fk==="wheatGerm"&&!x._user); if (!wg||a.some(x=>x&&x!==wg&&isWheatGermHostFk(x.fk))) continue;
-      d[m]=a.filter(x=>x!==wg); const to=MAIN.find(mm=>(d[mm]||[]).some(x=>x&&isWheatGermHostFk(x.fk)));
-      if (to) { const ex=d[to].find(x=>x&&x.fk==="wheatGerm"); if (ex) ex.g=Math.min(30,ex.g+wg.g); else d[to].push(wg); } } }
+    // 3. תוספות (נבט חיטה, זרעים, אגוזים) רק בתוך מנה מתאימה — כמו במצב הפשוט
+    toppingHostsDay(d); }
   return week;
 }
 // סידן שבועי במצב המלא (לבקשת המשתמש: "העבר את תוספות הסידן גם למצב המלא") — כמו במצב הפשוט: בימים הדלים ביותר,
