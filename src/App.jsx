@@ -10858,7 +10858,7 @@ function generateSimpleWeekPlan(target, recipes=[], dri=null, wKg=0, hp=null, ex
     varietyFixWeek(week,recipes,excludedFks,P.ok,!!hp?.menopause); }
   // נבט חיטה, זרעים ואגוזים — רק עם מנה מתאימה (לבקשת המשתמש). תוספת שיצאה מורידה קלוריות — היום מושלם ליעד ברבעי מנה
   // מתבשיל הצהריים/הערב (עד פי 1.5 מהמנה ועד 103%), לפני הקיצוץ האחרון
-  toppingHostsWeek(week);
+  toppingHostsWeek(week,P.ok);
   { const M4=["breakfast","snack","lunch","dinner"], dK=d=>sumNuts(M4.flatMap(m=>d[m]||[]).concat(Object.values(d.__fx||{}).flat()).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))).kcal||0;
     for (const k of Object.keys(week)) { const d=week[k]; if (!/^d\d$/.test(k)||!d) continue;
       for (let r=0; r<4 && dK(d)<target*0.97; r++) { const m=["lunch","dinner"].flatMap(mk=>(d[mk]||[]).filter(x=>x&&!x._user&&TEMP_FDB[x.fk]?._isRecipe))
@@ -15736,26 +15736,36 @@ function toppingHostsDay(d){ if (!d) return d; const ALL=["breakfast","snack","l
       if (to) d[to]=[...(d[to]||[]),it]; } }
   return d; }
 // צירופים מקובלים בישראל (בדיקת 448 ארוחות צמחיות; לבקשת המשתמש — פרי, קטנית בבוקר ומשקה סויה מותרים בכל ארוחה):
-// 1. תורמוס/אדממה כפריט נפרד בצהריים/ערב (110 מ-224) — עוברים לביניים כנשנוש; החלבון מפוצה ברבעי מנה מתבשיל/קטנית
-//    שבארוחה (עד פי 1.5) — רק כשהארוחה נשארת עם 2 גר' לאוצין לפחות (או לא פחות משהיה)
+// 1. ביניים — שתי יחידות פרי, או פרי ועוגייה/מאפין (לבקשת המשתמש); משקה, קטנית ואגוזים עוברים לארוחות העיקריות
 // 2. קערת יוגורט/גרנולה/דייסה מתוקה בבוקר — בלי ירקות חיים או סלט ירקות לידה (ארוחת בוקר מתוקה או מלוחה, לא שתיהן)
 // 3. שני לחמים באותה ארוחה — מתאחדים ללחם אחד (אותן קלוריות)
 const SNACK_LEGUME_FKS=new Set(["lupinBeansCooked","edamame"]);
-function israeliCombosDay(d){ if (!d) return d; const leuOf=a=>sumNuts((a||[]).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))).leucine||0; const R=fk=>TEMP_FDB[fk];
-  for (const m of ["lunch","dinner"]){ const a=d[m]||[];
-    for (const it of a.filter(x=>x&&!x._user&&SNACK_LEGUME_FKS.has(x.fk))){ if ((d.snack||[]).some(x=>x&&SNACK_LEGUME_FKS.has(x.fk))) break;
-      const l0=leuOf(d[m]), floor=Math.min(2,l0-0.05), snap=(d[m]||[]).map(x=>({x,g:x.g})); d[m]=(d[m]||[]).filter(x=>x!==it);
-      const host=(d[m]||[]).filter(x=>x&&!x._user&&R(x.fk)?._isRecipe&&(isLegumeDominantGlobal(R(x.fk))||/תבשיל|קערת|מג'דרה|מג׳דרה|חומוס|עדשים|שעועית|טופו|טמפה/.test(R(x.fk).he||""))).sort((p,q)=>(leuOf([q])/(q.g||1))-(leuOf([p])/(p.g||1)))[0];
-      for (let r=0; r<2&&host&&leuOf(d[m])<floor; r++){ const sv=R(host.fk)._servingG||200; if (host.g+sv*0.25>sv*1.5) break; host.g=Math.round((host.g+sv*0.25)*10)/10; }
-      if (leuOf(d[m])<floor-0.01){ snap.forEach(({x,g})=>{ x.g=g; }); d[m]=snap.map(o=>o.x); continue; } /* לא ניתן לשמור על הלאוצין — נשאר */
-      d.snack=[...(d.snack||[]),it]; } }
+function israeliCombosDay(d,ok){ if (!d) return d; ok=ok||(()=>true); const R=fk=>TEMP_FDB[fk];
+  // ביניים אצל טבעונים וצמחונים (לבקשת המשתמש): שתי יחידות פרי, או פרי ועוגייה/מאפין. תורמוס/אדממה — נשארים בארוחות העיקריות
+  { const sn=d.snack||[]; if (sn.length&&!sn.some(x=>x&&(x._omni||x._omniSide))){
+    const isFruit=x=>!R(x.fk)?._isRecipe&&FDB[x.fk]?.cat==="פרי", isCookie=x=>R(x.fk)?._isRecipe&&recipeCatOfFk(x.fk)==="מאפים";
+    const move=(it,to)=>{ d[to]=[...(d[to]||[]),it]; };
+    const DR=/soymilk|oatMilk|almondMilk|riceMilk|milk1pct|milk3pct/;
+    for (const it of sn.filter(x=>x&&!x._user&&!isFruit(x)&&!isCookie(x))){ d.snack=(d.snack||[]).filter(x=>x!==it);
+      if (DR.test(it.fk)){ const soyM=m=>(d[m]||[]).some(x=>x&&(SOY_FKS_ALL.has(x.fk)||/soy/i.test(x.fk)||((R(x.fk)||{})._ings||[]).some(i=>SOY_FKS_ALL.has(i.fk)))); const to=["breakfast","lunch","dinner"].find(m=>!(d[m]||[]).some(x=>x&&DR.test(x.fk))&&!(/soy/i.test(it.fk)&&soyM(m))); if (to) move(it,to); continue; } /* בלי "סויה כפולה" באותה ארוחה */
+      if (SNACK_LEGUME_FKS.has(it.fk)||FDB[it.fk]?.cat==="קטנית"){ const to=["lunch","dinner"].find(m=>!(d[m]||[]).some(x=>x&&x.fk===it.fk)); if (to) move(it,to); continue; }
+      const kind=toppingKindOf(it.fk); if (kind&&kind!=="nut"){ d.snack=[...(d.snack||[]),it]; continue; } /* זרעים/נבט חיטה — לכלל התוספות (פשתן/צ'יה קודמים) */
+      if (kind==="nut"){ const to=["breakfast","lunch","dinner"].find(m=>toppingHostIn("nut",d[m],m,null)&&!(d[m]||[]).some(x=>x&&toppingKindOf(x.fk))); if (to) move(it,to); continue; }
+      /* אחר (ירק וכו') — יוצא מהביניים */ }
+    let fr=(d.snack||[]).filter(isFruit), ck=(d.snack||[]).filter(isCookie);
+    if (ck.length>1){ const drop=ck.slice(1).filter(x=>!x._user); d.snack=d.snack.filter(x=>!drop.includes(x)); ck=ck.filter(x=>!drop.includes(x)); }
+    const max=ck.length?1:2; if (fr.length>max){ const drop=fr.filter(x=>!x._user).slice(0,fr.length-max); d.snack=d.snack.filter(x=>!drop.includes(x)); fr=fr.filter(x=>!drop.includes(x)); }
+    if (fr.length+ck.length<2){ const day=new Set(["breakfast","snack","lunch","dinner"].flatMap(m=>(d[m]||[]).map(x=>x&&x.fk)));
+      const uG=k=>{ const u=displayUnit(k,FDB[k],"he"); return u&&u.g&&!u.weightOnly?u.g:120; };
+      const f=["clementine","plum","kiwi","peach","apple","orange","pear","nectarine","persimmon","banana"].filter(k=>FDB[k]&&ok(k)&&!day.has(k)).sort((a,b)=>(ingNut(a,uG(a)).kcal||0)-(ingNut(b,uG(b)).kcal||0))[0]; /* הפרי הקל ביותר — היום לא עולה על היעד */
+      if (f) d.snack=[...(d.snack||[]),{fk:f,g:uG(f),_id:uid()}]; } } }
   { const b=d.breakfast||[]; const sweet=b.some(x=>x&&(YOGURT_FKS_ALL.has(x.fk)||WG_HOST_OATS.has(x.fk)||isCerealHostFk(x.fk)||/קערת יוגורט|גרנולה|דייס|שייק/.test(R(x.fk)?.he||"")))&&!b.some(x=>x&&/שקשוק|חביתת|טופו מקושקש|חומוס|ממרח|כריך|טוסט/.test((R(x.fk)||FDB[x.fk]||{}).he||""));
     if (sweet) d.breakfast=b.filter(x=>!(x&&!x._user&&((!R(x.fk)?._isRecipe&&["ירק","עלים"].includes(FDB[x.fk]?.cat))||(R(x.fk)?._isRecipe&&isSaladFk(x.fk)&&courseOf(x.fk)!=="dessert")))); }
   for (const m of ["breakfast","snack","lunch","dinner"]){ const a0=d[m]||[]; if (a0.some(x=>x&&R(x.fk)?._isRecipe&&/לחם|פיתה|כריך|טוסט/.test(R(x.fk).he||""))) d[m]=a0.filter(x=>!(x&&!x._user&&RAW_BREAD_RE.test(x.fk))); /* מנה שכבר יש בה לחם — בלי פרוסה נוספת */
     const a=d[m]||[]; const breads=a.filter(x=>x&&!x._user&&RAW_BREAD_RE.test(x.fk)); if (breads.length<2) continue;
     const keep=breads[0]; let kc=0; breads.slice(1).forEach(x=>{ kc+=ingNut(x.fk,x.g).kcal||0; }); const kp=(ingNut(keep.fk,100).kcal||250)/100; keep.g=Math.round((keep.g+kc/kp)*10)/10; d[m]=a.filter(x=>!breads.slice(1).includes(x)); }
   return d; }
-function toppingHostsWeek(week){ if (week) for (const k of Object.keys(week)) if (/^d\d$/.test(k)&&week[k]){ toppingHostsDay(week[k]); israeliCombosDay(week[k]); } return week; }
+function toppingHostsWeek(week,ok){ if (week) for (const k of Object.keys(week)) if (/^d\d$/.test(k)&&week[k]){ israeliCombosDay(week[k],ok); toppingHostsDay(week[k]); } return week; }
 function fullModeTidyWeek(week, target, excl){
   if (!week) return week; const MAIN=["breakfast","lunch","dinner"], ALL=["breakfast","snack","lunch","dinner"];
   const ok=fk=>!!FDB[fk]&&!(excl&&excl.has(fk)); const nut=a=>sumNuts((a||[]).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked)));
@@ -15783,7 +15793,7 @@ function fullModeTidyWeek(week, target, excl){
       d[m]=a.filter(x=>!veg.includes(x)); if (sal.g<sv*2) sal.g=Math.round(sv*2*10)/10;
       if (dK(d)>target*1.05) { sal.g=Math.max(g0,Math.round(sv*1.5*10)/10); if (dK(d)>target*1.05) { sal.g=g0; d[m]=snap; } } }
     // 3. תוספות (נבט חיטה, זרעים, אגוזים) רק בתוך מנה מתאימה, וצירופים מקובלים — כמו במצב הפשוט
-    toppingHostsDay(d); israeliCombosDay(d); }
+    israeliCombosDay(d,ok); toppingHostsDay(d); }
   return week;
 }
 // סידן שבועי במצב המלא (לבקשת המשתמש: "העבר את תוספות הסידן גם למצב המלא") — כמו במצב הפשוט: בימים הדלים ביותר,
