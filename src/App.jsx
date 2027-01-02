@@ -21860,10 +21860,10 @@ function omniPlanFill(week,isOwn,target,excl,fresh,med){ const out={}; const use
   // ערבים "כבדים" (בשר/עוף/דג מבושל): ליל שישי קודם, ועוד ערב אקראי — עד OMNI_HEAVY_DINNERS בשבוע, כולל ערבים שנשמרים
   const heavyDin=new Set(); { let left=OMNI_HEAVY_DINNERS-Object.keys(out).filter(dk=>!todo.some(([x,m])=>x===dk&&m==="dinner")&&omniIsMeatDish(omniById(omniIdOf((out[dk]||{}).dinner)))&&!OMNI_LIGHT_FISH.has(omniIdOf((out[dk]||{}).dinner))).length;
     const dins=todo.filter(([,mk])=>mk==="dinner").map(([dk])=>dk); if (dins.includes("d5")&&left>0){ heavyDin.add("d5"); left--; }
-    dins.filter(dk=>dk!=="d5").sort(()=>Math.random()-0.5).forEach(dk=>{ if (left>0){ heavyDin.add(dk); left--; } }); }
+    dins.filter(dk=>dk!=="d5"&&dk!=="d6").sort(()=>Math.random()-0.5) /* מוצאי שבת — אחרי חמין בצהריים, תמיד ארוחה קלה */.forEach(dk=>{ if (left>0){ heavyDin.add(dk); left--; } }); }
   // בוקר עם בשר/דג (כריך פסטרמה, סרדינים) — בוקר אחד בשבוע לכל היותר, ביום בלי ערב כבד; שאר הבקרים — חלב, ביצים, מאפה
   const meatBf=new Set(); { const bfs=todo.filter(([dk,mk])=>mk==="breakfast"&&dk!=="d6"&&!heavyDin.has(dk)).map(([dk])=>dk); if (bfs.length) meatBf.add(bfs[Math.floor(Math.random()*bfs.length)]); }
-  const lightOnly=(dk,mk)=>(mk==="dinner"&&!heavyDin.has(dk))||(mk==="breakfast"&&dk!=="d6"&&!meatBf.has(dk));
+  const lightOnly=(dk,mk)=>(mk==="dinner"&&!heavyDin.has(dk))||(mk==="breakfast"&&!(dk==="d6"&&!med)&&!meatBf.has(dk));
   const role={}; let redRaw=0, nFish=0, nPoul=0, procN=0; const RED_CAP=300, PROC_CAP=0;
   const isProcDish=x=>x.items.some(([fk])=>(OMNI_GROUP[fk]||[])[0]==="processed");
   for (let d=0; d<7; d++) MEAL_KEYS.forEach(mk=>{ const a=(out[`d${d}`]||{})[mk]; const dd=omniById(omniIdOf(a)); if (!dd||todo.some(([x,m])=>x===`d${d}`&&m===mk)) return; redRaw+=omniRedRawG(a); const k=omniMedKind(dd); if (k==="fish") nFish++; if (k==="poultry") nPoul++; if (isProcDish(dd)) procN++; });
