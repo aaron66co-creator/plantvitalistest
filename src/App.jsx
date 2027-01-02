@@ -15735,7 +15735,27 @@ function toppingHostsDay(d){ if (!d) return d; const ALL=["breakfast","snack","l
         if (to) d[to]=(d[to]||[]).filter(x=>!(x&&toppingKindOf(x.fk)&&!x._user&&OMEGA_SEED_TBSP_G[x.fk]==null)); }
       if (to) d[to]=[...(d[to]||[]),it]; } }
   return d; }
-function toppingHostsWeek(week){ if (week) for (const k of Object.keys(week)) if (/^d\d$/.test(k)&&week[k]) toppingHostsDay(week[k]); return week; }
+// צירופים מקובלים בישראל (בדיקת 448 ארוחות צמחיות; לבקשת המשתמש — פרי, קטנית בבוקר ומשקה סויה מותרים בכל ארוחה):
+// 1. תורמוס/אדממה כפריט נפרד בצהריים/ערב (110 מ-224) — עוברים לביניים כנשנוש; החלבון מפוצה ברבעי מנה מתבשיל/קטנית
+//    שבארוחה (עד פי 1.5) — רק כשהארוחה נשארת עם 2 גר' לאוצין לפחות (או לא פחות משהיה)
+// 2. קערת יוגורט/גרנולה/דייסה מתוקה בבוקר — בלי ירקות חיים או סלט ירקות לידה (ארוחת בוקר מתוקה או מלוחה, לא שתיהן)
+// 3. שני לחמים באותה ארוחה — מתאחדים ללחם אחד (אותן קלוריות)
+const SNACK_LEGUME_FKS=new Set(["lupinBeansCooked","edamame"]);
+function israeliCombosDay(d){ if (!d) return d; const leuOf=a=>sumNuts((a||[]).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked))).leucine||0; const R=fk=>TEMP_FDB[fk];
+  for (const m of ["lunch","dinner"]){ const a=d[m]||[];
+    for (const it of a.filter(x=>x&&!x._user&&SNACK_LEGUME_FKS.has(x.fk))){ if ((d.snack||[]).some(x=>x&&SNACK_LEGUME_FKS.has(x.fk))) break;
+      const l0=leuOf(d[m]), floor=Math.min(2,l0-0.05), snap=(d[m]||[]).map(x=>({x,g:x.g})); d[m]=(d[m]||[]).filter(x=>x!==it);
+      const host=(d[m]||[]).filter(x=>x&&!x._user&&R(x.fk)?._isRecipe&&(isLegumeDominantGlobal(R(x.fk))||/תבשיל|קערת|מג'דרה|מג׳דרה|חומוס|עדשים|שעועית|טופו|טמפה/.test(R(x.fk).he||""))).sort((p,q)=>(leuOf([q])/(q.g||1))-(leuOf([p])/(p.g||1)))[0];
+      for (let r=0; r<2&&host&&leuOf(d[m])<floor; r++){ const sv=R(host.fk)._servingG||200; if (host.g+sv*0.25>sv*1.5) break; host.g=Math.round((host.g+sv*0.25)*10)/10; }
+      if (leuOf(d[m])<floor-0.01){ snap.forEach(({x,g})=>{ x.g=g; }); d[m]=snap.map(o=>o.x); continue; } /* לא ניתן לשמור על הלאוצין — נשאר */
+      d.snack=[...(d.snack||[]),it]; } }
+  { const b=d.breakfast||[]; const sweet=b.some(x=>x&&(YOGURT_FKS_ALL.has(x.fk)||WG_HOST_OATS.has(x.fk)||isCerealHostFk(x.fk)||/קערת יוגורט|גרנולה|דייס|שייק/.test(R(x.fk)?.he||"")))&&!b.some(x=>x&&/שקשוק|חביתת|טופו מקושקש|חומוס|ממרח|כריך|טוסט/.test((R(x.fk)||FDB[x.fk]||{}).he||""));
+    if (sweet) d.breakfast=b.filter(x=>!(x&&!x._user&&((!R(x.fk)?._isRecipe&&["ירק","עלים"].includes(FDB[x.fk]?.cat))||(R(x.fk)?._isRecipe&&isSaladFk(x.fk)&&courseOf(x.fk)!=="dessert")))); }
+  for (const m of ["breakfast","snack","lunch","dinner"]){ const a0=d[m]||[]; if (a0.some(x=>x&&R(x.fk)?._isRecipe&&/לחם|פיתה|כריך|טוסט/.test(R(x.fk).he||""))) d[m]=a0.filter(x=>!(x&&!x._user&&RAW_BREAD_RE.test(x.fk))); /* מנה שכבר יש בה לחם — בלי פרוסה נוספת */
+    const a=d[m]||[]; const breads=a.filter(x=>x&&!x._user&&RAW_BREAD_RE.test(x.fk)); if (breads.length<2) continue;
+    const keep=breads[0]; let kc=0; breads.slice(1).forEach(x=>{ kc+=ingNut(x.fk,x.g).kcal||0; }); const kp=(ingNut(keep.fk,100).kcal||250)/100; keep.g=Math.round((keep.g+kc/kp)*10)/10; d[m]=a.filter(x=>!breads.slice(1).includes(x)); }
+  return d; }
+function toppingHostsWeek(week){ if (week) for (const k of Object.keys(week)) if (/^d\d$/.test(k)&&week[k]){ toppingHostsDay(week[k]); israeliCombosDay(week[k]); } return week; }
 function fullModeTidyWeek(week, target, excl){
   if (!week) return week; const MAIN=["breakfast","lunch","dinner"], ALL=["breakfast","snack","lunch","dinner"];
   const ok=fk=>!!FDB[fk]&&!(excl&&excl.has(fk)); const nut=a=>sumNuts((a||[]).filter(x=>x&&x.fk).map(x=>ingNut(x.fk,x.g,x.soaked)));
@@ -15762,8 +15782,8 @@ function fullModeTidyWeek(week, target, excl){
       if (new Set(veg.map(x=>x.fk)).size<2) continue; const sv=TEMP_FDB[sal.fk]?._servingG||sal.g, g0=sal.g, snap=a.slice();
       d[m]=a.filter(x=>!veg.includes(x)); if (sal.g<sv*2) sal.g=Math.round(sv*2*10)/10;
       if (dK(d)>target*1.05) { sal.g=Math.max(g0,Math.round(sv*1.5*10)/10); if (dK(d)>target*1.05) { sal.g=g0; d[m]=snap; } } }
-    // 3. תוספות (נבט חיטה, זרעים, אגוזים) רק בתוך מנה מתאימה — כמו במצב הפשוט
-    toppingHostsDay(d); }
+    // 3. תוספות (נבט חיטה, זרעים, אגוזים) רק בתוך מנה מתאימה, וצירופים מקובלים — כמו במצב הפשוט
+    toppingHostsDay(d); israeliCombosDay(d); }
   return week;
 }
 // סידן שבועי במצב המלא (לבקשת המשתמש: "העבר את תוספות הסידן גם למצב המלא") — כמו במצב הפשוט: בימים הדלים ביותר,
